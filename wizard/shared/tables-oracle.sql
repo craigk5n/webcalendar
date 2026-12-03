@@ -21,6 +21,7 @@ CREATE TABLE webcal_user (
 CREATE TABLE webcal_entry (
   cal_id INT NOT NULL,
   cal_access CHAR(1) DEFAULT 'P',
+  cal_canceled CHAR(1) DEFAULT 'N',
   cal_completed INT NULL,
   cal_create_by VARCHAR2(25) NOT NULL,
   cal_date INT NOT NULL,

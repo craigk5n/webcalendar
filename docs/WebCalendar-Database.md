@@ -137,6 +137,7 @@
 | cal_priority | INT |   | Y | 5 | event priority: 1=High, 5=Med, 9=Low |
 | cal_type | CHAR | 1 | Y | 'E' | 'E' = Event, 'M' = Repeating event, 'T' = Task |
 | cal_access | CHAR | 1 | Y | 'P' | 'P' = Public, 'R' = Private (others cannot see the event), 'C' = Confidential (others can see time allocated but not what it is) |
+| cal_canceled | CHAR | 1 | Y | 'N' | 'Y' if the event has been canceled by its owner. A canceled event stays on the calendar shown struck through (RFC 5545 VEVENT STATUS:CANCELLED); this is event-level, distinct from a participant's cal_status in webcal_entry_user |
 | cal_name | VARCHAR | 80 | N |   | brief description of event |
 | cal_location | VARCHAR | 100 | Y | NULL | location of event |
 | cal_url | VARCHAR | 255 | Y | NULL | URL of event |

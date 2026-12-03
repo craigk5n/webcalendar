@@ -696,7 +696,7 @@ function export_get_event_entry( $id = 'all', $attachment = false ) {
     we.cal_time, weu.cal_status, we.cal_create_by, we.cal_access, we.cal_duration,
     we.cal_description, weu.cal_percent, we.cal_completed, we.cal_due_date,
     we.cal_due_time, we.cal_location, we.cal_url, we.cal_type, we.cal_mod_date,
-    we.cal_mod_time
+    we.cal_mod_time, we.cal_canceled
     FROM webcal_entry we, webcal_entry_user weu ';
 
   if ( $id == 'all' ) {
@@ -1035,6 +1035,7 @@ function export_ical ( $id = 'all', $attachment = false ) {
     $cal_type = $row[16];
     $moddate = $row[17];
     $modtime = $row[18];
+    $canceled = $row[19];
     // Figure out Categories
     $categories = get_categories_by_id ( $id, $login );
 
@@ -1169,7 +1170,11 @@ function export_ical ( $id = 'all', $attachment = false ) {
     }
 
     /* STATUS */
-    if ( $cal_type == 'E' || $cal_type == 'M' ) {
+    if ( ! empty ( $canceled ) && $canceled == 'Y' ) {
+      // Event-level cancellation (RFC 5545 VEVENT STATUS), independent of the
+      // participant's cal_status, which stays A/W so the event still exports.
+      $Vret .= "STATUS:CANCELLED\r\n";
+    } else if ( $cal_type == 'E' || $cal_type == 'M' ) {
       if ( $status == 'A' ) {
         $Vret .= "STATUS:CONFIRMED\r\n";
       } else if ( $status == 'W' ) {
