@@ -222,7 +222,7 @@ dozen globals. Half the functions indexed here declare at least one.
 | Function | Line | Purpose | Globals |
 |---|---:|---|---|
 | `create_import_instance()` | 849 | _(undocumented)_ | `$login, $prodid` |
-| `curl_download()` | 2101 | _(undocumented)_ | `$errormsg` |
+| `curl_download()` | 2108 | _(undocumented)_ | `$errormsg` |
 | `export_alarm_ical()` | 652 | _(undocumented)_ | `$cal_type` |
 | `export_alarm_vcal()` | 639 | _(undocumented)_ | — |
 | `export_fold_lines()` | 60 | _(undocumented)_ | `$enable_mbstring` |
@@ -236,27 +236,27 @@ dozen globals. Half the functions indexed here declare at least one.
 | `export_time()` | 257 | _(undocumented)_ | `$TIMEZONE, $use_vtimezone, $vtimezone_data` |
 | `export_ts_utc_date()` | 634 | Create a date-time format (e | — |
 | `export_vcal()` | 876 | _(undocumented)_ | `$login` |
-| `fb_export_time()` | 3348 | Generate the FREEBUSY line of text for a single event | — |
-| `format_ical()` | 2732 | Put all ical data into import hash structure | `$login` |
-| `format_vcal()` | 3209 | Put all vcal data into import hash structure | — |
-| `generate_export_select()` | 3381 | Generate export select | — |
+| `fb_export_time()` | 3367 | Generate the FREEBUSY line of text for a single event | — |
+| `format_ical()` | 2739 | Put all ical data into import hash structure | `$login` |
+| `format_vcal()` | 3228 | Put all vcal data into import hash structure | — |
+| `generate_export_select()` | 3400 | Generate export select | — |
 | `generate_prodid()` | 28 | Generate Product ID string | `$PROGRAM_NAME, $PROGRAM_VERSION` |
 | `generate_uid()` | 805 | _(undocumented)_ | `$login` |
-| `get_categories_id_byname()` | 3307 | get_categories_id_byname (needs description) | `$IMPORT_CATEGORIES, $login` |
-| `get_vtimezone()` | 3424 | get_vtimezone (needs description) | — |
-| `icaldate_to_timestamp()` | 2666 | Convert ical format (yyyymmddThhmmssZ) to epoch time | `$calUser, $SERVER_TIMEZONE` |
+| `get_categories_id_byname()` | 3326 | get_categories_id_byname (needs description) | `$IMPORT_CATEGORIES, $login` |
+| `get_vtimezone()` | 3443 | get_vtimezone (needs description) | — |
+| `icaldate_to_timestamp()` | 2673 | Convert ical format (yyyymmddThhmmssZ) to epoch time | `$calUser, $SERVER_TIMEZONE` |
 | `import_data()` | 1301 | _(undocumented)_ | `$ALLOW_CONFLICT_OVERRIDE, $ALLOW_CONFLICTS, $calUser, $count_con, $count_suc, $error_num, $errormsg, $H2COLOR, $importcat, $importMd5, $ImportType, $login, $numDeleted, $single_user_login, $single_user, $sqlLog` |
 | `mb_export_fold_lines()` | 71 | _(undocumented)_ | — |
-| `parse_hcal()` | 2540 | Parse the hcal array | `$errormsg, $tz` |
-| `parse_ical()` | 2149 | Parse the ical file and return the data hash | `$errormsg, $importMd5, $tz` |
-| `parse_ISO8601_duration()` | 3046 | Convert PYMDTHMS format to minutes | — |
-| `parse_tzid()` | 3443 | parse_tzid (needs description) | — |
-| `parse_vcal()` | 3069 | Functions from import_vcal | `$errormsg, $tz` |
-| `RepeatType()` | 2657 | Convert interval to webcal repeat type | — |
-| `rrule_repeat_days()` | 3031 | Figure out days of week for BYDAY values If value has no numeric offset, then set it's corresponding day valu… | `$byday_names` |
+| `parse_hcal()` | 2547 | Parse the hcal array | `$errormsg, $tz` |
+| `parse_ical()` | 2156 | Parse the ical file and return the data hash | `$errormsg, $importMd5, $tz` |
+| `parse_ISO8601_duration()` | 3065 | Convert PYMDTHMS format to minutes | — |
+| `parse_tzid()` | 3462 | parse_tzid (needs description) | — |
+| `parse_vcal()` | 3088 | Functions from import_vcal | `$errormsg, $tz` |
+| `RepeatType()` | 2664 | Convert interval to webcal repeat type | — |
+| `rrule_repeat_days()` | 3050 | Figure out days of week for BYDAY values If value has no numeric offset, then set it's corresponding day valu… | `$byday_names` |
 | `save_uid_for_event()` | 825 | _(undocumented)_ | `$error, $login` |
-| `save_vtimezone()` | 3395 | save_vtimezone (needs description) | — |
+| `save_vtimezone()` | 3414 | save_vtimezone (needs description) | — |
 | `search_users()` | 151 | _(undocumented)_ | — |
-| `vcaldate_to_timestamp()` | 3189 | Convert vcal format (yyyymmddThhmmssZ) to epoch time | — |
+| `vcaldate_to_timestamp()` | 3208 | Convert vcal format (yyyymmddThhmmssZ) to epoch time | — |
 | `wc_export_fold_lines()` | 90 | _(undocumented)_ | — |
-| `webcal_validate_remote_url()` | 2030 | Validate a user-supplied URL before WebCalendar fetches it (remote calendar subscriptions, hCalendar import, … | — |
+| `webcal_validate_remote_url()` | 2037 | Validate a user-supplied URL before WebCalendar fetches it (remote calendar subscriptions, hCalendar import, … | — |

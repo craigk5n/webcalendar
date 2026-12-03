@@ -1500,6 +1500,13 @@ function import_data ( $data, $overwrite, $type, $silent=false ) {
       $names[] = 'cal_priority';
       $values[] = $priority;
 
+      // Event-level cancellation flag (from STATUS:CANCELLED, see format_ical).
+      // Written unconditionally so a re-import reflects the file -- in update
+      // mode this also clears a stale 'Y' when the event is no longer canceled.
+      $names[] = 'cal_canceled';
+      $values[] = ( ! empty ( $Entry['Canceled'] ) && $Entry['Canceled'] == 'Y'
+        ? 'Y' : 'N' );
+
       if ( ! empty ( $Entry['Class'] ) ) {
         $names[] = 'cal_access';
         $entryclass = $Entry['Class'];
@@ -2864,7 +2871,19 @@ function format_ical ( $event ) {
         $fevent['Status'] = 'A';
         break;
       case 'CANCELLED';
-        $fevent['Status'] = 'D';
+        // Event-level cancellation (RFC 5545 VEVENT STATUS): keep the
+        // participant visible (A) and set the event's cal_canceled flag, the
+        // way WebCalendar cancels an event -- shown struck through, not hidden
+        // like a deleted ('D') or declined ('R') participant row.
+        $fevent['Status'] = 'A';
+        $fevent['Canceled'] = 'Y';
+        // Strip the CANCELED: marker added on export (see CANCELED_ICS_PREFIX)
+        // so a WebCalendar round-trip does not accumulate it. Keyed off
+        // STATUS:CANCELLED, so a title that legitimately begins "CANCELED:" in
+        // a calendar without the status is left untouched.
+        if ( strpos ( $fevent['Summary'], CANCELED_ICS_PREFIX ) === 0 )
+          $fevent['Summary'] =
+            substr ( $fevent['Summary'], strlen ( CANCELED_ICS_PREFIX ) );
         break;
       case 'DECLINED':
         $fevent['Status'] = 'R';

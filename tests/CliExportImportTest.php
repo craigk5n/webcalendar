@@ -206,4 +206,42 @@ final class CliExportImportTest extends TestCase
     self::assertLessThan($summary, $prefix,
       'the prefix has to go inside the summary value, before the SUMMARY: name');
   }
+
+  /**
+   * The import side of the CANCELED: marker. parse_ical() stores the VEVENT
+   * STATUS in $event['status']; format_ical() must turn STATUS:CANCELLED into
+   * an event-level cancellation -- the participant stays visible ('A') and a
+   * Canceled flag is set, not the old mapping to a deleted ('D') row -- and it
+   * must strip the CANCELED: export prefix, but only when the status really is
+   * CANCELLED, so a foreign title that happens to begin "CANCELED:" is left
+   * alone. import_data() must then persist that flag to webcal_entry.cal_canceled.
+   */
+  public function testImportTurnsStatusCancelledIntoAnEventLevelCancel(): void
+  {
+    $src = file_get_contents(__DIR__ . '/../includes/xcal.php');
+    self::assertIsString($src);
+
+    $fmt = SourceText::phpFunction($src, 'format_ical');
+    self::assertIsString($fmt, 'includes/xcal.php must define format_ical()');
+
+    // Isolate the CANCELLED arm of the status switch (quirk: the case label
+    // ends in a semicolon in this file), up to its break.
+    $arm = strstr($fmt, "case 'CANCELLED'");
+    self::assertIsString($arm, 'format_ical() must handle STATUS:CANCELLED');
+    $arm = substr($arm, 0, (int) strpos($arm, 'break;'));
+
+    self::assertStringContainsString("\$fevent['Status'] = 'A'", $arm,
+      'an imported canceled event must stay visible, not become a deleted row');
+    self::assertStringContainsString("\$fevent['Canceled'] = 'Y'", $arm,
+      'STATUS:CANCELLED must set the event-level cancel flag');
+    self::assertStringContainsString('CANCELED_ICS_PREFIX', $arm,
+      'the CANCELED: export marker must be stripped on import');
+    self::assertStringContainsString('strpos', $arm,
+      'the strip must be anchored to a leading prefix, not a blind replace');
+
+    $imp = SourceText::phpFunction($src, 'import_data');
+    self::assertIsString($imp, 'includes/xcal.php must define import_data()');
+    self::assertStringContainsString("\$names[] = 'cal_canceled';", $imp,
+      'import_data() must persist the cal_canceled flag');
+  }
 }
