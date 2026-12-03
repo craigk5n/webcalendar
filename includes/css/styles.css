@@ -310,11 +310,13 @@ a#programname {
   text-decoration:none;
 }
 /* A canceled event stays on the calendar but is struck through. Declared
-   after .entry/.layerentry so its line-through wins over their none. */
+   after .entry/.layerentry so its line-through wins over their none. The 2px
+   line in var(--textcolor) matches the `del` style above and stays crisp on
+   high-DPI displays, where a hairline strike was barely visible. */
 .canceled,
 .canceled a {
-  text-decoration: line-through;
-  opacity: .6;
+  text-decoration: line-through 2px var(--textcolor);
+  opacity: .75;
 }
 .layerentry {
   color:#006060;
