@@ -9,6 +9,19 @@
 */
 
 /**
+ * Visible marker prepended to the SUMMARY of a canceled event on export.
+ *
+ * STATUS:CANCELLED is also emitted (the RFC 5545 field), but subscribed
+ * clients handle it inconsistently — Apple Calendar, for example, may hide a
+ * canceled event from a subscription entirely. The title prefix guarantees the
+ * cancellation is visible in any client that shows the event at all. parse_ical()
+ * strips this prefix back off on import, keyed off STATUS:CANCELLED, so a
+ * WebCalendar round-trip neither loses the flag nor accumulates the marker.
+ */
+if ( ! defined ( 'CANCELED_ICS_PREFIX' ) )
+  define ( 'CANCELED_ICS_PREFIX', 'CANCELED: ' );
+
+/**
  *
  * Generate Product ID string
  */
@@ -1122,6 +1135,9 @@ function export_ical ( $id = 'all', $attachment = false ) {
     $description = str_replace ( chr( 10 ), chr( 92 ) . chr( 110 ), $description );
 
     /* SUMMARY of the event (folded to 76 char) */
+    // Mark canceled events in the title; see CANCELED_ICS_PREFIX above.
+    if ( ! empty ( $canceled ) && $canceled == 'Y' )
+      $name = CANCELED_ICS_PREFIX . $name;
     $name = 'SUMMARY:' . $name;
     $array = export_fold_lines ( $name, 'utf8' );
 

@@ -175,4 +175,35 @@ final class CliExportImportTest extends TestCase
     self::assertGreaterThanOrEqual(7, substr_count($call, ',') + 1,
       'WC_Send() takes the sender as its seventh argument');
   }
+
+  /**
+   * A canceled event is sent with STATUS:CANCELLED, but subscribed clients
+   * (Apple Calendar notably) handle that inconsistently and may hide the event
+   * from a subscription. export_ical() also prefixes the SUMMARY so the
+   * cancellation is visible in any client that shows the event at all. The
+   * prefix has to land inside the summary value -- before the 'SUMMARY:'
+   * property name is prepended -- and parse_ical() is meant to strip it back
+   * off on import, so a WebCalendar round-trip neither loses the flag nor
+   * accumulates the marker.
+   */
+  public function testCanceledEventsGetTheSummaryPrefixOnExport(): void
+  {
+    $src = file_get_contents(__DIR__ . '/../includes/xcal.php');
+    self::assertIsString($src);
+
+    self::assertStringContainsString(
+      "define ( 'CANCELED_ICS_PREFIX', 'CANCELED: ' )", $src,
+      'the canceled-event summary prefix constant must be defined');
+
+    $fn = SourceText::phpFunction($src, 'export_ical');
+    self::assertIsString($fn, 'includes/xcal.php must define export_ical()');
+
+    $prefix = strpos($fn, 'CANCELED_ICS_PREFIX . $name');
+    $summary = strpos($fn, "\$name = 'SUMMARY:' . \$name;");
+    self::assertNotFalse($prefix,
+      'export_ical() must prepend CANCELED_ICS_PREFIX to a canceled event');
+    self::assertNotFalse($summary);
+    self::assertLessThan($summary, $prefix,
+      'the prefix has to go inside the summary value, before the SUMMARY: name');
+  }
 }
