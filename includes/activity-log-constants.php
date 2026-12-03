@@ -23,6 +23,9 @@ if (!defined('LOG_APPROVE')) {
   define('LOG_APPROVE_J',     'P');
   define('LOG_APPROVE_T',     'H');
   define('LOG_ATTACHMENT',    'T');
+  define('LOG_CANCEL',        'B');
+  define('LOG_CANCEL_J',      'W');
+  define('LOG_CANCEL_T',      'O');
   define('LOG_COMMENT',       'M');
   define('LOG_CREATE',        'C');
   define('LOG_CREATE_J',      'I');

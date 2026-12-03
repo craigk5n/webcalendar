@@ -611,6 +611,10 @@ $msg = '';
 
 if( empty( $error ) ) {
   $newevent = true;
+  // Event-level canceled flag. Preserved across an edit (which deletes and
+  // re-inserts the webcal_entry row); forced off for a repeating event, which
+  // cannot be canceled in this release.
+  $old_canceled = 'N';
 
   // Now add the entries.
   if( empty( $id ) || $do_override ) {
@@ -624,6 +628,15 @@ if( empty( $error ) ) {
       $id = 1;
   } else {
     $newevent = false;
+    // Remember the canceled flag before the row is deleted below.
+    $res = dbi_execute( 'SELECT cal_canceled FROM webcal_entry
+      WHERE cal_id = ?', [$id] );
+    if( $res ) {
+      $tmprow = dbi_fetch_row( $res );
+      if( $tmprow && ! empty( $tmprow[0] ) )
+        $old_canceled = $tmprow[0];
+      dbi_free_result( $res );
+    }
     // Save old values of participants.
     $res = dbi_execute( 'SELECT cal_login, cal_status, cal_percent
       FROM webcal_entry_user WHERE cal_id = ? ', [$id] );
@@ -684,6 +697,9 @@ if( empty( $error ) ) {
 
   $tmpRpt = ( ! empty( $rpt_type ) && $rpt_type != 'none' );
 
+  // A repeating event is never canceled; otherwise keep the prior flag.
+  $query_params[] = ( $tmpRpt ? 'N' : $old_canceled );
+
   if( $eType == 'event' )
     $query_params[] = ( $tmpRpt ? 'M' : 'E' );
   elseif( $eType == 'journal' )
@@ -705,7 +721,7 @@ if( empty( $error ) ) {
       . ' cal_create_by, cal_date, cal_time,'
       . ( empty( $eventcomplete ) ? '' : ' cal_completed,' )
       . ' cal_due_date, cal_due_time, cal_mod_date, cal_mod_time, cal_duration,
-      cal_priority, cal_access, cal_type, cal_name, cal_description'
+      cal_priority, cal_access, cal_canceled, cal_type, cal_name, cal_description'
       . ( empty( $location ) ? '' : ', cal_location ' )
       . ( empty( $entry_url ) ? '' : ', cal_url ' ) . ' ) VALUES ( ?'
       . str_repeat( ',?', count( $query_params ) - 1 ) . ' )', $query_params ) )

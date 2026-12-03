@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Event cancellation. An event's owner (or an editor) can cancel a
+  non-repeating event from its view page: it stays on the calendar shown with
+  a strikethrough instead of being deleted, and exports as iCalendar
+  `STATUS:CANCELLED`. This is event-level (new `webcal_entry.cal_canceled`
+  column), distinct from a participant rejecting their own invitation.
+  Controlled by two admin settings: `ALLOW_EVENT_CANCEL` (default on) enables
+  the feature, and `SHOW_CANCELED_EVENTS` (default on) keeps canceled events
+  visible everywhere; turning it off hides them like deleted events.
+  Participants can be notified by email, governed by the new
+  `EMAIL_EVENT_CANCELED` preference. Repeating events are not cancelable yet;
+  delete them instead.
+
 ### Changed
 
 ### Fixed

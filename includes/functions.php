@@ -975,6 +975,9 @@ function display_activity_log( $cal_type, $cal_text = '', $break = '<br>&nbsp;' 
     LOG_APPROVE_J => translate ( 'Journal approved' ),
     LOG_APPROVE_T => translate ( 'Task approved' ),
     LOG_ATTACHMENT => translate ( 'Attachment' ),
+    LOG_CANCEL => translate ( 'Event canceled' ),
+    LOG_CANCEL_J => translate ( 'Journal canceled' ),
+    LOG_CANCEL_T => translate ( 'Task canceled' ),
     LOG_COMMENT => translate ( 'Comment' ),
     LOG_CREATE => translate ( 'Event created' ),
     LOG_CREATE_J => translate ( 'Journal created' ),
@@ -3735,6 +3738,9 @@ function html_for_event_day_at_a_glance ( $event, $date ) {
       strstr ( $PHP_SELF, 'view_w.php' ) )
     $class = 'entry';
 
+  if ( $event->isCanceled() )
+    $class .= ' canceled';
+
   if ( $getCat > 0 && file_exists ( $catIcon ) ) {
     $catAlt = translate ( 'Category' ) . ': '
      . htmlspecialchars ( $categories[$getCat]['cat_name'], ENT_QUOTES );
@@ -3885,6 +3891,9 @@ function html_for_event_week_at_a_glance ( $event, $date,
       strstr ( $PHP_SELF, 'view_v.php' ) ||
       strstr ( $PHP_SELF, 'view_w.php' ) )
     $class = 'entry';
+
+  if ( $event->isCanceled() )
+    $class .= ' canceled';
 
   if ( ! empty ( $override_class ) )
     $class .= ' ' . $override_class;
@@ -5067,6 +5076,9 @@ function print_entry ( $event, $date ) {
       strstr ( $PHP_SELF, 'view_w.php' ) )
     $class = 'entry';
 
+  if ( $event->isCanceled() )
+    $class .= ' canceled';
+
   if( $event->getPriority() < 4 )
     $ret .= '<strong>';
 
@@ -5355,7 +5367,8 @@ function query_events ( $user, $want_repeated, $date_filter, $cat_id = '',
   $is_task = false ) {
   global $db_connection_info, $jumpdate, $layers, $login,
   $max_until, $OVERRIDE_PUBLIC_TEXT, $OVERRIDE_PUBLIC,
-  $PUBLIC_ACCESS_DEFAULT_VISIBLE, $result, $thismonth, $thisyear;
+  $PUBLIC_ACCESS_DEFAULT_VISIBLE, $result, $SHOW_CANCELED_EVENTS,
+  $thismonth, $thisyear;
 
   // New multiple categories requires some checking to see if this cat_id is
   // valid for this cal_id. It could be done with nested SQL,
@@ -5391,10 +5404,11 @@ function query_events ( $user, $want_repeated, $date_filter, $cat_id = '',
     ? ', wer.cal_type, wer.cal_end, wer.cal_frequency,
       wer.cal_days, wer.cal_bymonth, wer.cal_bymonthday,
       wer.cal_byday, wer.cal_bysetpos, wer.cal_byweekno,
-      wer.cal_byyearday, wer.cal_wkst, wer.cal_count, wer.cal_endtime
+      wer.cal_byyearday, wer.cal_wkst, wer.cal_count, wer.cal_endtime,
+      we.cal_canceled
       FROM webcal_entry we, webcal_entry_repeats wer, webcal_entry_user weu
       WHERE we.cal_id = wer.cal_id AND '
-    : 'FROM webcal_entry we, webcal_entry_user weu WHERE ' )
+    : ', we.cal_canceled FROM webcal_entry we, webcal_entry_user weu WHERE ' )
    . 'we.cal_id = weu.cal_id AND weu.cal_status IN ( \'A\',\'W\' ) ';
 
   if ( $catlistcnt > 0 ) {
@@ -5450,6 +5464,12 @@ function query_events ( $user, $want_repeated, $date_filter, $cat_id = '',
       if ( $row[9] == 'D' || $row[9] == 'R' )
         continue; // Don't show deleted/rejected ones.
 
+      // cal_canceled is appended as the last SELECT column: index 33 for the
+      // repeating query (after the 13 wer.* columns), 20 for the plain query.
+      $this_canceled = ( $want_repeated ? ( $row[33] ?? 'N' ) : ( $row[20] ?? 'N' ) );
+      if ( $this_canceled == 'Y' && $SHOW_CANCELED_EVENTS == 'N' )
+        continue; // Admin chose to hide canceled events everywhere.
+
       // Get primary category for this event, used for icon and color.
       $categories = get_categories_by_id ( $row[4], $user );
       $cat_keys = array_keys ( $categories );
@@ -5476,6 +5496,8 @@ function query_events ( $user, $want_repeated, $date_filter, $cat_id = '',
           $row[5], $row[6], $row[7], $row[8], $row[9], $row[10], $primary_cat,
           $row[11], $row[12], $row[13], $row[14], $row[15], $row[16], $row[17],
           $row[18], $row[19] );
+
+      $item->setCanceled( $this_canceled );
 
       if( $item->getID() != $checkdup_id ) {
         $checkdup_id = $item->getID();

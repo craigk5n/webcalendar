@@ -309,6 +309,13 @@ a#programname {
   font-size:.75rem;
   text-decoration:none;
 }
+/* A canceled event stays on the calendar but is struck through. Declared
+   after .entry/.layerentry so its line-through wins over their none. */
+.canceled,
+.canceled a {
+  text-decoration: line-through;
+  opacity: .6;
+}
 .layerentry {
   color:#006060;
 }
