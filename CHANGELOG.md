@@ -25,6 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Static stylesheet links (`css/styles.css`, `css/print_styles.css`) now carry
+  a `filemtime` cache-busting query string, so a CSS change reaches returning
+  users without a manual hard refresh. Previously these links had no version
+  marker and browsers cached them indefinitely.
+
 ### Removed
 
 ## [v1.9.29] - 2026-11-13
