@@ -25,6 +25,7 @@ $can_approve = $can_edit = $can_view = false;
 $is_my_event = false; // Is this user owner or participant?
 $is_confidential = $is_private = $rss_view  = false;
 $error = $eType = $event_status = '';
+$event_canceled = 'N';
 $log = getGetValue ( 'log' );
 $show_log = ! empty ( $log );
 $can_email = 'Y';
@@ -99,7 +100,7 @@ WHERE cal_id = ?', [gmdate ( 'Ymd', time() ), $id] );
 $res = dbi_execute ( 'SELECT cal_create_by, cal_date, cal_time, cal_mod_date,
 cal_mod_time, cal_duration, cal_priority, cal_type, cal_access,
 cal_name, cal_description, cal_location, cal_url, cal_due_date,
-cal_due_time, cal_completed FROM webcal_entry WHERE cal_id = ?',
+cal_due_time, cal_completed, cal_canceled FROM webcal_entry WHERE cal_id = ?',
   [$id] );
 if ( ! $res )
   $error = str_replace ('XXX', $id, translate ( 'Invalid entry id XXX.' ) );
@@ -132,6 +133,7 @@ else {
     $due_date = $row[13];
     $due_time = $row[14];
     $cal_completed = $row[15];
+    $event_canceled = ( empty ( $row[16] ) ? 'N' : $row[16] );
   } else
     $error = str_replace ('XXX', $id, translate ( 'Invalid entry id XXX.' ) );
 
@@ -455,6 +457,12 @@ if (!empty($url)) {
   // http(s) URL itself; the surrounding text is emitted as-is).
   echo '<div class="col-9">' . activate_urls(htmlspecialchars($url)) . "</div>\n";
   echo '<div class="w-100"></div></div>' . "\n";
+}
+
+if ($event_canceled == 'Y') {
+  echo '<div class="row"><div class="col-3">' . translate('Status') . "</div>\n";
+  echo '<div class="col-9"><span class="canceled">' . translate('Canceled')
+    . '</span></div><div class="w-100"></div></div>' . "\n";
 }
 
 if ($event_status != 'A' && !empty($event_status)) {
@@ -1106,6 +1114,17 @@ if ( $can_edit && $event_status != 'D' && ! $is_nonuser && $readonly != 'Y' ) {
       ? $deleteAllStr : '' )
      . '\' );">' . $delete_str;
     echo '</a></li>';
+    // Cancel/Uncancel is an event-level action, offered for non-repeating
+    // events only (we are in the non-repeating branch here).
+    if ( $ALLOW_EVENT_CANCEL == 'Y' ) {
+      echo '
+      <li><a class="nav" href="cancel_entry.php?id=' . $id . $u_url
+       . ( $event_canceled == 'Y' ? '&amp;action=uncancel' : '' )
+       . '&amp;csrf_form_key=' . getFormKey () . '">'
+       . ( $event_canceled == 'Y'
+        ? translate ( 'Uncancel event' ) : translate ( 'Cancel event' ) )
+       . '</a></li>';
+    }
   }
   echo '
       <li><a class="nav" href="edit_entry.php?id='

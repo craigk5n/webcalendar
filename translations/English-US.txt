@@ -307,6 +307,7 @@ This event is confidential.: This event is confidential.
 Approved: Approved
 Deleted: Deleted
 Rejected: Rejected
+Canceled: Canceled
 Waiting for approval: Waiting for approval
 Unknown: Unknown
 Invalid report id.: Invalid report id.
@@ -669,6 +670,8 @@ email-event-updated: Specifies whether or not to send email notifications when a
 Events updated on my calendar: Events updated on my calendar
 email-event-deleted: Specifies whether or not to send email notifications when an event is removed from your calendar.
 Events removed from my calendar: Events removed from my calendar
+email-event-canceled: Specifies whether or not to send email notifications when an event on your calendar is canceled.
+Events canceled on my calendar: Events canceled on my calendar
 email-event-rejected: Specifies whether or not to send email notifications when a participant rejects an event that is on your calendar.
 Event rejected by participant: Event rejected by participant
 email-event-create: Specifies whether the creator of entries will receive an email
@@ -722,6 +725,17 @@ Reset Colors: Reset Colors
 System Settings: System Settings
 Allow HTML in Description: Allow HTML in Description
 allow-html-description-help: If enabled, users can enter HTML in the event description field. If not enabled, the HTML tags will be escaped so as to appear as plain text. Warning: Enabling this feature will allow users to reference images on other websites.
+Allow events to be canceled: Allow events to be canceled
+allow-event-cancel-help: If enabled, the event owner can cancel an event. A canceled event stays on the calendar shown with a strikethrough rather than being deleted.
+Show canceled events: Show canceled events
+show-canceled-events-help: If enabled, canceled events remain visible on calendars (struck through). If not enabled, canceled events are hidden like deleted events.
+Cancel event: Cancel event
+Uncancel event: Uncancel event
+Event canceled: Event canceled
+Task canceled: Task canceled
+Journal canceled: Journal canceled
+Uncanceled: Uncanceled
+Repeating events cannot be canceled; delete the event instead.: Repeating events cannot be canceled; delete the event instead.
 Allow users to override conflicts: Allow users to override conflicts
 conflict-check-override-help: Allows users to override event conflicts and schedule two or more events for the same time.
 Allow viewing other users calendars: Allow viewing other user's calendars

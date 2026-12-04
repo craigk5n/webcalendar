@@ -536,6 +536,12 @@ if ( ! $error ) {
     <div class="form-inline mt-1 mb-2"><label title="' . tooltip ( 'allow-html-description-help' )
    . '">' . translate ( 'Allow HTML in Description' ) . ':</label>'
    . print_radio ( 'ALLOW_HTML_DESCRIPTION' ) . '</div>
+    <div class="form-inline mt-1 mb-2"><label title="' . tooltip ( 'allow-event-cancel-help' )
+   . '">' . translate ( 'Allow events to be canceled' ) . ':</label>'
+   . print_radio ( 'ALLOW_EVENT_CANCEL' ) . '</div>
+    <div class="form-inline mt-1 mb-2"><label title="' . tooltip ( 'show-canceled-events-help' )
+   . '">' . translate ( 'Show canceled events' ) . ':</label>'
+   . print_radio ( 'SHOW_CANCELED_EVENTS' ) . '</div>
           </fieldset>
           <fieldset class="border p-2">
             <legend>' . translate ( 'Popups' ) . '</legend>

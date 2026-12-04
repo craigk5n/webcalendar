@@ -142,7 +142,11 @@ final class UpgradeSqlTest extends TestCase
 
     foreach ([1, 2] as $pass) {
       foreach ($statements as $sql) {
-        $db->exec(trim((string) $sql));
+        // Suppress warnings from additive DDL (e.g. the v1.9.28
+        // "ALTER TABLE ... ADD COLUMN cal_canceled") that is not re-runnable:
+        // a real upgrade applies each version once, and this loop runs twice
+        // only to prove the v1.9.24 data correction is idempotent.
+        @$db->exec(trim((string) $sql));
       }
 
       $types = [];

@@ -245,6 +245,9 @@ for ( $d = 0; $d < $DAYS_IN_ADVANCE; $d++ ) {
     if ( ! empty ( $completed_ids[$id] ) )
       continue;
 
+    // Canceled events stay on the calendar but must not send reminders.
+    if ( $ev[$i]->isCanceled() )
+      continue;
     $completed_ids[$id] = 1;
     process_event( $id, $ev[$i]->getName(), $ev[$i]->getDateTimeTS(),
       $ev[$i]->getEndDateTimeTS() );
@@ -260,6 +263,8 @@ for ( $d = 0; $d < $DAYS_IN_ADVANCE; $d++ ) {
     if ( ! empty ( $completed_ids[$id] ) )
       continue;
 
+    if ( $tks[$i]->isCanceled() )
+      continue;
     $completed_ids[$id] = 1;
     $is_task = true;
     process_event( $id, $tks[$i]->getName(), $tks[$i]->getDateTimeTS(),
