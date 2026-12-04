@@ -160,7 +160,7 @@ if ( substr ( $keywords, 0, $plen ) == $phrasedelim &&
   for ( $i = 0; $i < $word_cnt; $i++ ) {
     $sql_params = [];
     // Note: we only search approved/waiting events (not deleted).
-    $sql = 'SELECT we.cal_id, we.cal_name, we.cal_date, weu.cal_login '
+    $sql = 'SELECT we.cal_id, we.cal_name, we.cal_date, weu.cal_login, we.cal_canceled '
       . ( empty( $extra_filter ) ? '' : ', wse.cal_data ' )
       . 'FROM webcal_entry_user weu LEFT JOIN ( webcal_entry we '
       . ( empty( $cat_filter ) ? '' : ', webcal_entry_categories wec ' )
@@ -233,6 +233,12 @@ if ( substr ( $keywords, 0, $plen ) == $phrasedelim &&
       }
     }
 
+    // Canceled events stay findable (consistent with the calendar). Hide them
+    // only when the admin has turned off SHOW_CANCELED_EVENTS, so search and
+    // the calendar obey one rule.
+    if ( ! empty ( $SHOW_CANCELED_EVENTS ) && $SHOW_CANCELED_EVENTS == 'N' )
+      $sql .= " AND ( we.cal_canceled IS NULL OR we.cal_canceled <> 'Y' ) ";
+
     $res = dbi_execute ( $sql . ' ORDER BY we.cal_date ' . $order
      . ', we.cal_name', $sql_params );
     if ( $res ) {
@@ -240,6 +246,7 @@ if ( substr ( $keywords, 0, $plen ) == $phrasedelim &&
         $info[$matches]['id'] = $row[0];
         $info[$matches]['text'] = $row[1] . ' (' . date_to_str( $row[2] ) . ')';
         $info[$matches]['user'] = $row[3];
+        $info[$matches]['canceled'] = ( ! empty ( $row[4] ) && $row[4] == 'Y' );
 
         $matches++;
       }
@@ -269,7 +276,10 @@ if ( empty ( $error ) && empty ( $info ) ) {
   foreach ( $info as $result ) {
     echo '<li class="nav"><a class="nav" href="view_entry.php?id=' . htmlspecialchars ( $result['id'], ENT_QUOTES )
      . '&amp;user=' . htmlspecialchars ( $result['user'], ENT_QUOTES ) . '">'
-     . htmlspecialchars ( $result['text'], ENT_QUOTES ) . '</a></li>' . "\n";
+     . ( empty ( $result['canceled'] ) ? '' : '<del>' )
+     . htmlspecialchars ( $result['text'], ENT_QUOTES )
+     . ( empty ( $result['canceled'] ) ? '' : '</del> (' . translate ( 'Canceled' ) . ')' )
+     . '</a></li>' . "\n";
   }
   echo "</ul>\n";
 }

@@ -81,6 +81,12 @@ class Event
    */
   private string $_status;
   /**
+   * Whether the event has been canceled ('Y'/'N'). Event-level, distinct from
+   * the per-participant $_status: a canceled event stays visible (struck
+   * through) for every participant.
+   */
+  private string $_canceled = 'N';
+  /**
    * The event's owner.
    */
   private string $_owner;
@@ -493,6 +499,30 @@ class Event
   function getStatus()
   {
     return $this->_status;
+  }
+
+  /**
+   * Sets the event's canceled flag.
+   *
+   * @param string $canceled 'Y' if canceled; anything else is treated as 'N'
+   *
+   * @access public
+   */
+  function setCanceled( $canceled )
+  {
+    $this->_canceled = ( $canceled === 'Y' ? 'Y' : 'N' );
+  }
+
+  /**
+   * Gets whether the event has been canceled.
+   *
+   * @return bool True if the event is canceled.
+   *
+   * @access public
+   */
+  function isCanceled()
+  {
+    return ( $this->_canceled === 'Y' );
   }
 
   /**
