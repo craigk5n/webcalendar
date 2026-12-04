@@ -740,4 +740,21 @@ SQL
     'version' => 'v1.9.29',
     'default-sql' => ''
   ],
+  [
+    'version' => 'v1.9.30',
+    // Event cancellation: an event-level flag, separate from the per-
+    // participant webcal_entry_user.cal_status. 'Y' marks the event canceled;
+    // it stays visible (struck through) rather than being hidden like a
+    // deleted ('D') or rejected ('R') participant row. Defaults to 'N' so
+    // every existing event is uncanceled after the upgrade.
+    'default-sql' => <<<'SQL'
+ALTER TABLE webcal_entry ADD cal_canceled CHAR(1) DEFAULT 'N';
+SQL,
+    'postgresql-sql' => <<<'SQL'
+ALTER TABLE webcal_entry ADD COLUMN cal_canceled CHAR(1) DEFAULT 'N';
+SQL,
+    'sqlite3-sql' => <<<'SQL'
+ALTER TABLE webcal_entry ADD COLUMN cal_canceled CHAR(1) DEFAULT 'N';
+SQL
+  ],
 ];

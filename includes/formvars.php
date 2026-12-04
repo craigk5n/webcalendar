@@ -40,7 +40,7 @@ function preventHacking ( $name, $instr ) {
     // No form token needed
   } else if ($_SERVER['REQUEST_METHOD'] === 'POST' ||
     ($_SERVER['REQUEST_METHOD'] === 'GET' &&
-    ($script == 'del_entry.php' ||
+    ($script == 'del_entry.php' || $script == 'cancel_entry.php' ||
     $script == 'add_entry.php' || $script == 'docdel.php' ||
     endsWith($script, "_handler.php")))) {
     // CSRF protection can be disabled in Admin Settings, but

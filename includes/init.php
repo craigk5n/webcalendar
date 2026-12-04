@@ -317,8 +317,13 @@ function print_header ( $includes = '', $HeadX = '', $BodyX = '',
      . '&amp;css_cache=' . $webcalendar_csscache . '" rel="stylesheet">';
     foreach( $cs_ar as $c ) {
       $i = 'includes/' . $c;
+      // Append the file's mtime so browsers refetch when the stylesheet
+      // changes. Without it these static links are cached indefinitely and a
+      // CSS change never reaches returning users (unlike css_cacher.php above,
+      // which is served no-cache). Mirrors the filemtime busting already used
+      // for the JS, RSS and favicon links in this file.
       $ret .= '
-    <link href="' . $i . '" rel="stylesheet"'
+    <link href="' . $i . '?' . filemtime( $i ) . '" rel="stylesheet"'
        . ( $c == 'css/print_styles.css' && empty( $friendly )
          ? ' media="print"' : '' ) . '>' . "\n";
     }
