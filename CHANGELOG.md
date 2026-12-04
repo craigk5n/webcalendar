@@ -9,9 +9,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Event cancellation. An event's owner (or an editor) can cancel a
+  non-repeating event from its view page: it stays on the calendar shown with
+  a strikethrough instead of being deleted, and exports as iCalendar
+  `STATUS:CANCELLED` with a `CANCELED:` title prefix (so the cancellation is
+  visible even in subscribed clients, such as Apple Calendar, that do not honor
+  `STATUS:CANCELLED`). On import, a `STATUS:CANCELLED` event sets the cancel
+  flag (and the `CANCELED:` prefix is stripped back off), so a WebCalendar
+  round-trip is lossless. This is event-level (new `webcal_entry.cal_canceled`
+  column), distinct from a participant rejecting their own invitation.
+  Controlled by two admin settings: `ALLOW_EVENT_CANCEL` (default on) enables
+  the feature, and `SHOW_CANCELED_EVENTS` (default on) keeps canceled events
+  visible everywhere; turning it off hides them like deleted events.
+  Participants can be notified by email, governed by the new
+  `EMAIL_EVENT_CANCELED` preference. Repeating events are not cancelable yet;
+  delete them instead.
+
 ### Changed
 
 ### Fixed
+
+- Static stylesheet links (`css/styles.css`, `css/print_styles.css`) now carry
+  a `filemtime` cache-busting query string, so a CSS change reaches returning
+  users without a manual hard refresh. Previously these links had no version
+  marker and browsers cached them indefinitely.
 
 ### Removed
 

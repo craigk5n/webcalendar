@@ -750,6 +750,11 @@ if ( $SEND_EMAIL == 'Y' ) { ?>
  <?php echo print_radio ( 'EMAIL_EVENT_DELETED' ) ?>
 </td></tr>
 
+<tr><td data-toggle="tooltip" data-placement="top" title="<?php etooltip ("email-event-canceled");?>">
+ <label for="pref_EMAIL_EVENT_CANCELED"><?php etranslate ( 'Events canceled on my calendar' )?>:</label></td><td class="form-inline mt-1">
+ <?php echo print_radio ( 'EMAIL_EVENT_CANCELED' ) ?>
+</td></tr>
+
 <tr><td data-toggle="tooltip" data-placement="top" title="<?php etooltip ("email-event-rejected");?>">
  <label for="pref_EMAIL_EVENT_REJECTED"><?php etranslate ( 'Event rejected by participant' )?>:</label></td><td class="form-inline mt-1">
  <?php echo print_radio ( 'EMAIL_EVENT_REJECTED' ) ?>

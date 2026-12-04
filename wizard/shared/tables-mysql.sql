@@ -103,6 +103,8 @@ CREATE TABLE webcal_entry (
   /* 'R' = Private (others cannot see the event), */
   /* 'C' = Confidential (others can see time allocated but not what it is) */
   cal_access CHAR(1) DEFAULT 'P',
+  /* 'Y' if the event has been canceled (still shown, struck through) */
+  cal_canceled CHAR(1) DEFAULT 'N',
   /* brief description of event */
   cal_name VARCHAR(80) NOT NULL,
   /* location of event */
