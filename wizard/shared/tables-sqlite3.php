@@ -38,6 +38,7 @@ return [
         cal_priority INT DEFAULT 5,
         cal_type CHAR(1) DEFAULT 'E',
         cal_access CHAR(1) DEFAULT 'P',
+        cal_canceled CHAR(1) DEFAULT 'N',
         cal_name VARCHAR(80) NOT NULL,
         cal_description TEXT,
         PRIMARY KEY (cal_id)

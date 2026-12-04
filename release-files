@@ -18,6 +18,7 @@ catsel.php
 CODE_OF_CONDUCT.md
 composer.json
 composer.lock
+cancel_entry.php
 css_cacher.php
 day.php
 del_entry.php
