@@ -132,4 +132,27 @@ final class EventTest extends TestCase {
         $event->setClone('20250801');
         $this->assertEquals('20250801', $event->getClone());
     }
+
+    public function testNotCanceledByDefault(): void {
+        $event = $this->createSampleEvent();
+        $this->assertFalse($event->isCanceled());
+    }
+
+    public function testSetCanceledYes(): void {
+        $event = $this->createSampleEvent();
+        $event->setCanceled('Y');
+        $this->assertTrue($event->isCanceled());
+    }
+
+    public function testSetCanceledNormalizesNonYToNo(): void {
+        $event = $this->createSampleEvent();
+        $event->setCanceled('Y');
+        // Anything other than the exact 'Y' means not canceled.
+        $event->setCanceled('N');
+        $this->assertFalse($event->isCanceled());
+        $event->setCanceled('');
+        $this->assertFalse($event->isCanceled());
+        $event->setCanceled('y');
+        $this->assertFalse($event->isCanceled());
+    }
 }

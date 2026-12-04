@@ -9,6 +9,19 @@
 */
 
 /**
+ * Visible marker prepended to the SUMMARY of a canceled event on export.
+ *
+ * STATUS:CANCELLED is also emitted (the RFC 5545 field), but subscribed
+ * clients handle it inconsistently — Apple Calendar, for example, may hide a
+ * canceled event from a subscription entirely. The title prefix guarantees the
+ * cancellation is visible in any client that shows the event at all. parse_ical()
+ * strips this prefix back off on import, keyed off STATUS:CANCELLED, so a
+ * WebCalendar round-trip neither loses the flag nor accumulates the marker.
+ */
+if ( ! defined ( 'CANCELED_ICS_PREFIX' ) )
+  define ( 'CANCELED_ICS_PREFIX', 'CANCELED: ' );
+
+/**
  *
  * Generate Product ID string
  */
@@ -696,7 +709,7 @@ function export_get_event_entry( $id = 'all', $attachment = false ) {
     we.cal_time, weu.cal_status, we.cal_create_by, we.cal_access, we.cal_duration,
     we.cal_description, weu.cal_percent, we.cal_completed, we.cal_due_date,
     we.cal_due_time, we.cal_location, we.cal_url, we.cal_type, we.cal_mod_date,
-    we.cal_mod_time
+    we.cal_mod_time, we.cal_canceled
     FROM webcal_entry we, webcal_entry_user weu ';
 
   if ( $id == 'all' ) {
@@ -1035,6 +1048,7 @@ function export_ical ( $id = 'all', $attachment = false ) {
     $cal_type = $row[16];
     $moddate = $row[17];
     $modtime = $row[18];
+    $canceled = $row[19];
     // Figure out Categories
     $categories = get_categories_by_id ( $id, $login );
 
@@ -1121,6 +1135,9 @@ function export_ical ( $id = 'all', $attachment = false ) {
     $description = str_replace ( chr( 10 ), chr( 92 ) . chr( 110 ), $description );
 
     /* SUMMARY of the event (folded to 76 char) */
+    // Mark canceled events in the title; see CANCELED_ICS_PREFIX above.
+    if ( ! empty ( $canceled ) && $canceled == 'Y' )
+      $name = CANCELED_ICS_PREFIX . $name;
     $name = 'SUMMARY:' . $name;
     $array = export_fold_lines ( $name, 'utf8' );
 
@@ -1169,7 +1186,11 @@ function export_ical ( $id = 'all', $attachment = false ) {
     }
 
     /* STATUS */
-    if ( $cal_type == 'E' || $cal_type == 'M' ) {
+    if ( ! empty ( $canceled ) && $canceled == 'Y' ) {
+      // Event-level cancellation (RFC 5545 VEVENT STATUS), independent of the
+      // participant's cal_status, which stays A/W so the event still exports.
+      $Vret .= "STATUS:CANCELLED\r\n";
+    } else if ( $cal_type == 'E' || $cal_type == 'M' ) {
       if ( $status == 'A' ) {
         $Vret .= "STATUS:CONFIRMED\r\n";
       } else if ( $status == 'W' ) {
@@ -1478,6 +1499,13 @@ function import_data ( $data, $overwrite, $type, $silent=false ) {
       $values[] = sprintf ( "%d", $Entry['Duration'] );
       $names[] = 'cal_priority';
       $values[] = $priority;
+
+      // Event-level cancellation flag (from STATUS:CANCELLED, see format_ical).
+      // Written unconditionally so a re-import reflects the file -- in update
+      // mode this also clears a stale 'Y' when the event is no longer canceled.
+      $names[] = 'cal_canceled';
+      $values[] = ( ! empty ( $Entry['Canceled'] ) && $Entry['Canceled'] == 'Y'
+        ? 'Y' : 'N' );
 
       if ( ! empty ( $Entry['Class'] ) ) {
         $names[] = 'cal_access';
@@ -2843,7 +2871,19 @@ function format_ical ( $event ) {
         $fevent['Status'] = 'A';
         break;
       case 'CANCELLED';
-        $fevent['Status'] = 'D';
+        // Event-level cancellation (RFC 5545 VEVENT STATUS): keep the
+        // participant visible (A) and set the event's cal_canceled flag, the
+        // way WebCalendar cancels an event -- shown struck through, not hidden
+        // like a deleted ('D') or declined ('R') participant row.
+        $fevent['Status'] = 'A';
+        $fevent['Canceled'] = 'Y';
+        // Strip the CANCELED: marker added on export (see CANCELED_ICS_PREFIX)
+        // so a WebCalendar round-trip does not accumulate it. Keyed off
+        // STATUS:CANCELLED, so a title that legitimately begins "CANCELED:" in
+        // a calendar without the status is left untouched.
+        if ( strpos ( $fevent['Summary'], CANCELED_ICS_PREFIX ) === 0 )
+          $fevent['Summary'] =
+            substr ( $fevent['Summary'], strlen ( CANCELED_ICS_PREFIX ) );
         break;
       case 'DECLINED':
         $fevent['Status'] = 'R';
