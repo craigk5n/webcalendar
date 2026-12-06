@@ -89,6 +89,7 @@ final class ApiIntegrationTest extends TestCase
 
   protected function setUp(): void
   {
+    self::$db->exec('DELETE FROM webcal_access_function');
     self::$db->exec('DELETE FROM webcal_access_user');
     self::$db->exec("DELETE FROM webcal_config WHERE cal_setting = 'SERVER_TIMEZONE'");
     self::$db->exec('DELETE FROM webcal_asst');
