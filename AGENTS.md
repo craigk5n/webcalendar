@@ -75,6 +75,9 @@ optional, local, and ignored by Git. Keep shared instructions here; a local
   still use the Mobile API deletion mutex. Rebuild TinyMCE 8.10.2 from the lock
   file rather than merging individual bundled files. The wizard advances the
   installation version from v1.9.25 without schema SQL.
+- The December 2026 audit follow-up updates only Laravel, PHPMailer and four
+  Symfony runtime packages in `composer.lock`. After bumping PHPMailer, run
+  `make -B _phpmailer` so Composer-free releases ship the audited source.
 
 - Mobile event deletion is a transactional soft delete: it marks the sole
   accepted owner participant as deleted and logs the action. Keep `can_delete`

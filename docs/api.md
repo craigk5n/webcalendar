@@ -126,11 +126,11 @@ are independent mechanisms.
 
 ### Dependency security updates
 
-The November 2026 security update locks `symfony/http-foundation`,
-`symfony/http-kernel`, `symfony/routing` and the development-only
-`symfony/filesystem` to 7.4.23. It resolves seven upstream advisories, including
-CVE-2026-118514, CVE-2026-118516 and the joined-script-path parsing issue
-GHSA-3h27-hjv7-fqjx. Install from the updated lock file on each API host:
+The December 2026 security update locks Laravel to 12.75.0,
+`symfony/http-foundation` and `symfony/http-kernel` to 7.4.25, and
+`symfony/mailer` and `symfony/routing` to 7.4.24. It also updates the bundled
+PHPMailer to 7.4.1. These versions retain the November fixes for request-header
+handling and joined script paths. Install from the updated lock file on each API host:
 
 ```sh
 composer install --no-dev --optimize-autoloader
