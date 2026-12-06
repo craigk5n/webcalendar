@@ -27,7 +27,7 @@ if ( $id > 0 ) {
     dbi_free_result ( $res );
   }
   // Now lets make sure the user is allowed to add the event (not private).
-  $res = dbi_execute ( 'SELECT cal_access, cal_create_by
+  $res = dbi_execute ( 'SELECT cal_access, cal_create_by, cal_type
   FROM webcal_entry
   WHERE cal_id = ?', [$id] );
   if ( ! $res ) {
@@ -37,6 +37,9 @@ if ( $id > 0 ) {
   $mayNotAddStr =
   translate ( 'a XXX event may not be added to your calendar' );
   $row = dbi_fetch_row ( $res );
+  dbi_free_result ( $res );
+  if ( ! $row )
+    exit;
 
   if ( ! $is_my_event ) {
     if ( $row[0] == 'C' && ! $is_assistant && ! $is_nonuser_admin ) {
@@ -52,10 +55,10 @@ if ( $id > 0 ) {
     }
     // A public event on another user's calendar still requires view
     // authorization; adding yourself as a participant would otherwise bypass
-    // the ALLOW_VIEW_OTHER/group checks. access_user_calendar() returns the
-    // string 'N' (truthy) under UAC-off, so test for an explicit allow value.
-    $acc = access_user_calendar ( 'view', $row[1] );
-    if ( ! ( $is_admin || $acc === 'Y' || ( is_int ( $acc ) && $acc > 0 ) ) ) {
+    // the calendar's view policy.
+    $acc = $row[1] !== WEBCAL_NO_OWNER
+      ? access_user_calendar ( 'view', $row[1], '', $row[2], $row[0] ) : 0;
+    if ( ! $is_admin && ( ! calendar_grant_allows( $acc ) || calendar_has_time_only_access( $row[1] ) ) ) {
       echo print_not_auth();
       exit;
     }

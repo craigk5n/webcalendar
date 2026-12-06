@@ -170,6 +170,11 @@ Run these from the repository root unless specified otherwise:
   Classify development-only files in `release-files-excluded`.
 
 ## Authentication boundaries
+- Normalize legacy calendar grants with `calendar_grant_allows()`; a time-only
+  flag has separate semantics. Only supported user preferences can become
+  globals. Keep the allowlist aligned with Preferences and leave remember-me
+  rows on their dedicated path. Deleted database accounts leave `WEBCAL_NO_OWNER`
+  in surviving ownership references because Oracle treats empty strings as NULL.
 - Wizard API actions are default-deny; only explicit public setup/auth actions
   may run anonymously. Initial password creation requires an unconfigured
   installation, checked against settings/environment before session overrides.

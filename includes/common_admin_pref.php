@@ -312,11 +312,12 @@ function save_pref ( $prefs, $src ) {
           }
         }
       } else {
+        $setting = strtoupper ( $setting );
+        if ( is_system_only_setting ( $setting ) || ! is_string ( $value ) )
+          continue;
         dbi_execute ( 'DELETE FROM webcal_user_pref WHERE cal_login = ?
           AND cal_setting = ?', array ( $prefuser, $setting ) );
         if ( strlen ( $value ) > 0 ) {
-          $setting = strtoupper ( $setting );
-
           $sql = 'INSERT INTO webcal_user_pref ( cal_login, cal_setting,
             cal_value ) VALUES ( ?, ?, ? )';
           if ( ! dbi_execute ( $sql, array ( $prefuser, $setting, $value ) ) ) {

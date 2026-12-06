@@ -22,7 +22,7 @@ final class CalendarEventAccess
   public function calendarPermission(string $action, string $calendar, string $type = '', string $access = ''): bool
   {
     if (!access_is_enabled() || $calendar === $GLOBALS['login']) { return true; }
-    return (bool) access_user_calendar($action, $calendar, $GLOBALS['login'], $type, $access);
+    return calendar_grant_allows(access_user_calendar($action, $calendar, $GLOBALS['login'], $type, $access));
   }
 
   public function refreshPermissions(): void
@@ -34,9 +34,7 @@ final class CalendarEventAccess
 
   public function canViewDetails(string $calendar): bool
   {
-    if (!access_is_enabled() || $calendar === $GLOBALS['login']) { return true; }
-    if (($GLOBALS['is_admin'] ?? false) === true && ($GLOBALS['ADMIN_OVERRIDE_UAC'] ?? 'N') === 'Y') { return true; }
-    return access_user_calendar('time', $calendar, $GLOBALS['login']) === 'N';
+    return !calendar_has_time_only_access($calendar);
   }
 
   public function canViewEvent(string $calendar, array $row): bool

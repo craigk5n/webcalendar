@@ -35,9 +35,14 @@ final class EventsAjaxAuthTest extends TestCase
 
   public function test_view_check_does_not_treat_N_as_allow(): void
   {
-    self::assertStringContainsString("\$acc === 'Y'", $this->src,
-      'the view check must treat only Y / positive-int as allow, not the '
-        . 'truthy string N.');
+    self::assertStringContainsString('calendar_grant_allows( $acc )', $this->src);
+    require_once __DIR__ . '/../includes/access.php';
+    foreach (['Y', 1, '1', '511'] as $grant) {
+      self::assertTrue(calendar_grant_allows($grant));
+    }
+    foreach (['N', '0', 0, -1, '-1', null, true, '1e2'] as $denial) {
+      self::assertFalse(calendar_grant_allows($denial));
+    }
   }
 
   public function test_public_cannot_add_events_here(): void

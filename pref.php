@@ -29,14 +29,14 @@ function save_pref( $prefs, $src) {
     //echo "Setting = $setting, key = $key, prefix = $prefix<br>\n";
     // Never store a preference that would override an admin-only system
     // setting (also neutralized at read time in load_user_preferences).
-    if ( is_system_only_setting ( strtoupper ( $setting ) ) )
+    $setting = strtoupper ( $setting );
+    if ( is_system_only_setting ( $setting ) || ! is_string ( $value ) )
       continue;
     if ( strlen ( $setting ) > 0 && $prefix == 'pref_' ) {
       $sql = 'DELETE FROM webcal_user_pref WHERE cal_login = ? ' .
         'AND cal_setting = ?';
       dbi_execute ( $sql, [$prefuser, $setting] );
       if ( strlen ( $value ) > 0 ) {
-      $setting = strtoupper ( $setting );
         $sql = 'INSERT INTO webcal_user_pref ' .
           '( cal_login, cal_setting, cal_value ) VALUES ' .
           '( ?, ?, ? )';
@@ -149,7 +149,8 @@ $res = dbi_execute ( 'SELECT cal_setting, cal_value FROM webcal_user_pref
   WHERE cal_login = ?', [$prefuser] );
 if ( $res ) {
   while ( $row = dbi_fetch_row ( $res ) ) {
-    $prefarray[$row[0]] = $row[1];
+    if ( ! is_system_only_setting ( $row[0] ) )
+      $prefarray[$row[0]] = $row[1];
   }
   dbi_free_result ( $res );
 }

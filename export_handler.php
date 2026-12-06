@@ -19,7 +19,8 @@ $user = getPostValue ( 'user' );
 if ( ! empty ( $user ) && $user != $login ) {
   // Exporting another user's calendar requires admin or a UAC view grant;
   // otherwise this leaks that user's events, including private ones.
-  if ( ! $is_admin && ! access_user_calendar ( 'view', $user ) )
+  if ( ! $is_admin && ( ! calendar_grant_allows( access_user_calendar ( 'view', $user ) )
+      || calendar_has_time_only_access( $user ) ) )
     die_miserable_death ( print_not_auth () );
 } else {
   $user = '';
@@ -260,6 +261,7 @@ if ( empty ( $id ) )
   $id = 'all';
 
 load_global_settings(); // Need server URL
+$browser_calendar_export = true;
 
 $outputName = 'webcalendar-' . "$login-$id";
 if ( substr ( $format, 0, 4 ) == 'ical' ) {

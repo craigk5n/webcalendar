@@ -36,7 +36,8 @@ final class ConfigTrustTest extends TestCase
   {
     return [['UAC_ENABLED'], ['ALLOW_VIEW_OTHER'], ['PUBLIC_ACCESS'],
       ['REQUIRE_APPROVALS'], ['ALLOW_EXTERNAL_HEADER'], ['SERVER_URL'],
-      ['USER_SEES_ONLY_HIS_GROUPS']];
+      ['USER_SEES_ONLY_HIS_GROUPS'], ['CSRF_PROTECTION'], ['is_admin'],
+      ['REMEMBER_TOKEN_deadbeef']];
   }
 
   /** @dataProvider userPrefs */

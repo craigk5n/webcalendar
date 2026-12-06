@@ -53,16 +53,18 @@ if ( empty ( $action ) )
 $user    = getValue ( 'user', '[A-Za-z0-9_\.=@,\-]*', true );
 if ( ! empty ( $user ) && $user != $login ) {
   // Make sure this user may view the other user's calendar.
-  // access_user_calendar() returns the string 'N' (truthy) when UAC is off,
-  // so test for an explicit allow value rather than for truthiness.
   $acc = access_user_calendar( 'view', $user );
-  if ( ! ( $is_admin || $acc === 'Y' || ( is_int( $acc ) && $acc > 0 ) ) ) {
+  if ( ! ( $is_admin || calendar_grant_allows( $acc ) ) ) {
      ajax_send_error ( translate('Not authorized') );
      exit;
   }
 }
 if ( empty ( $user ) )
   $user = $login;
+if ( ! $is_admin && calendar_has_time_only_access( $user ) ) {
+  ajax_send_error ( translate('Not authorized') );
+  exit;
+}
 $get_unapproved = true;
 
 $format = getValue ( 'format' );
@@ -101,7 +103,7 @@ if ( $readonly == 'Y' || $is_nonuser ) {
 }
 // Allow user access control to override permissions
 if ( $can_edit && access_is_enabled () ) {
-  if ( ! access_user_calendar ( 'edit', $user, $login ) )
+  if ( ! calendar_grant_allows( access_user_calendar ( 'edit', $user, $login ) ) )
     $can_edit = false;
 }
 
@@ -117,6 +119,11 @@ if ( $action == 'get' ) {
   $events = read_events ( $user, $startTime, $endTime );
   if ( $DISPLAY_TASKS_IN_GRID == 'Y' )
     $tasks = read_tasks ( $user, $enddate );
+  if ( ! $is_admin ) {
+    $events = array_values( array_filter( $events, 'ajax_calendar_event_visible' ) );
+    $repeated_events = array_values( array_filter( $repeated_events, 'ajax_calendar_event_visible' ) );
+    $tasks = array_values( array_filter( $tasks, 'ajax_calendar_event_visible' ) );
+  }
   // Gather the category IDs for each
   for ( $i = 0; $i < count ( $events ); $i++ ) {
     $id = $events[$i]->getID();
@@ -165,14 +172,8 @@ if ( $action == 'get' ) {
   $task_list = query_events ( $user, false, '', '', true );
 
   foreach ( $task_list as $E ) {
-    // Check UAC.
-    $task_owner = $E->getLogin();
-    if ( access_is_enabled() ) {
-      $can_access = access_user_calendar ( 'view', $task_owner, '',
-        $E->getCalType(), $E->getAccess() );
-      if ( $can_access == 0 )
-        continue;
-    }
+    if ( ! $is_admin && ! ajax_calendar_event_visible( $E ) )
+      continue;
     $tasks[] = $E;
     $id = $E->getID();
     $ids[$id] = $id;
@@ -205,19 +206,13 @@ if ( $action == 'get' ) {
     }
     dbi_free_result ( $evinfo );
   }
-  $ev_allowed = ( $is_admin || ( ! empty ( $ev_create_by ) && $ev_create_by == $login ) );
-  if ( ! $ev_allowed ) {
-    $pr = dbi_execute ( 'SELECT 1 FROM webcal_entry_user
-      WHERE cal_id = ? AND cal_login = ?', [$id, $login] );
-    if ( $pr ) {
-      if ( dbi_fetch_row ( $pr ) )
-        $ev_allowed = true;
-      dbi_free_result ( $pr );
-    }
-  }
-  if ( ! $ev_allowed && ! empty ( $ev_create_by ) )
-    $ev_allowed = (bool) access_user_calendar ( 'view', $ev_create_by, $login,
-      $ev_type, $ev_access );
+  $ev_allowed = $ev_type !== '' && ( $is_admin || $ev_create_by === $login
+    || user_is_participant( $id, $login ) );
+  if ( ! $ev_allowed && ! empty ( $ev_create_by ) && $ev_create_by !== WEBCAL_NO_OWNER
+      && ! calendar_has_time_only_access( $ev_create_by )
+      && ( access_is_enabled() || $ev_access === 'P' ) )
+    $ev_allowed = calendar_grant_allows( access_user_calendar ( 'view', $ev_create_by, $login,
+      $ev_type, $ev_access ) );
   if ( ! $ev_allowed ) {
     ajax_send_error ( translate('Not authorized') );
     exit;
@@ -389,9 +384,17 @@ if ( $action == 'get' ) {
   ajax_send_error ( translate('Unknown error.') );
 }
 
-// For each event in our list, also set the local time for the current
-// user. This way, the client-side javascript will not need to worry
-// about converting times between timezones.
+function ajax_calendar_event_visible( $event ): bool {
+  global $login;
+  $calendar = $event->getLogin();
+  return $calendar === $login
+    || ( ! empty( $calendar ) && ! calendar_has_time_only_access( $calendar )
+      && ( access_is_enabled() || $event->getAccess() === 'P' )
+      && calendar_grant_allows( access_user_calendar( 'view', $calendar, $login,
+        $event->getCalType(), $event->getAccess() ) ) );
+}
+
+// Send local times so the client does not have to convert timezones.
 function setLocalTimes ( $eventList )
 {
   for ( $i = 0; $i < count ( $eventList ); $i++ ) {

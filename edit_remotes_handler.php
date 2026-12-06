@@ -12,7 +12,6 @@ $layer_found = false;
 $save = getPostValue ( 'Save' );
 $add = getPostValue ( 'Add' );
 $delete = getPostValue ( 'delete' );
-$reload = getPostValue ( 'reload' );
 $nid = getPostValue ( 'nid' );
 $nfirstname = getPostValue ( 'nfirstname' );
 $nlastname = getPostValue ( 'nlastname' );
@@ -22,19 +21,27 @@ $reload = getPostValue ( 'reload' );
 $nlayer = getPostValue ( 'nlayer' );
 $nlayercolor = getPostValue ( 'layercolor' );
 
-// Authorization: every operation except creating a brand-new calendar (Add)
-// acts on an existing nonuser calendar, so the caller must be an admin or
-// that calendar's cal_admin. A non-admin may only ever set themselves as the
-// calendar admin, so they cannot self-grant nonuser-admin on another id.
-if ( empty ( $add ) ) {
-  $nucAdmin = nonuser_load_variables ( $nid, 'nuc_' ) ? $GLOBALS['nuc_admin'] : null;
-  if ( ! remote_calendar_edit_allowed ( $is_admin, $nucAdmin, $login ) )
+$actions = array_filter ( ['add' => $add, 'save' => $save, 'delete' => $delete, 'reload' => $reload],
+  static fn ( $value ) => $value !== null );
+if ( count ( $actions ) !== 1 || ! is_string ( $nid ) || $nid === '' )
+  die_miserable_death ( translate ( 'Invalid form request' ) );
+$action = array_key_first ( $actions );
+if ( ! is_string ( $actions[$action] ) || empty ( $actions[$action] ) )
+  die_miserable_death ( translate ( 'Invalid form request' ) );
+$previousAdmin = null;
+if ( $action !== 'add' ) {
+  $result = dbi_execute ( 'SELECT cal_admin FROM webcal_nonuser_cals WHERE cal_login = ?', [$nid] );
+  $calendar = $result ? dbi_fetch_row ( $result ) : false;
+  if ( $result )
+    dbi_free_result ( $result );
+  if ( ! $calendar || ! remote_calendar_edit_allowed ( $is_admin, $calendar[0], $login ) )
     die_miserable_death ( print_not_auth() );
+  $previousAdmin = $calendar[0];
 }
-if ( ! $is_admin )
+if ( ! $is_admin || empty ( $nadmin ) )
   $nadmin = $login;
 
-if ( ! empty ( $delete ) ) {
+if ( $action === 'delete' ) {
   // Delete events from this remote calendar.
   delete_events ( $nid );
 
@@ -54,8 +61,9 @@ if ( ! empty ( $delete ) ) {
   if ( ! dbi_execute ( 'DELETE FROM webcal_nonuser_cals WHERE cal_login = ?',
      [$nid] ) )
     $error = db_error();
-} else {
-  if ( ! empty ( $nid ) && ! empty ( $save ) ) {
+} elseif ( $action === 'save' || $action === 'add' ) {
+  $saved = false;
+  if ( $action === 'save' ) {
     // Updating
     $query_params = [];
     $sql = 'UPDATE webcal_nonuser_cals SET ';
@@ -74,24 +82,25 @@ if ( ! empty ( $delete ) ) {
     $query_params[] = $nadmin;
     $query_params[] = $nid;
 
-    if ( ! dbi_execute ( $sql, $query_params ) )
+    $saved = (bool) dbi_execute ( $sql, $query_params, false, false );
+    if ( ! $saved )
       $error = db_error();
-  } else
-  if ( ! empty ( $add ) ) {
+  } else {
     // Adding
     if ( preg_match ( '/^[\w]+$/', $nid ) ) {
       $nid = $NONUSER_PREFIX . $nid;
-      if ( ! dbi_execute ( 'INSERT INTO webcal_nonuser_cals ( cal_login,
+      $saved = (bool) dbi_execute ( 'INSERT INTO webcal_nonuser_cals ( cal_login,
         cal_firstname, cal_lastname, cal_admin, cal_is_public, cal_url )
         VALUES ( ?, ?, ?, ?, ?, ? )',
-        [$nid, $nfirstname, $nlastname, $nadmin, 'N', $nurl] ) )
+        [$nid, $nfirstname, $nlastname, $nadmin, 'N', $nurl], false, false );
+      if ( ! $saved )
         $error = db_error();
     } else
       $error = translate( 'Calendar ID' )
         . translate( 'word characters only' );
 
     // Add new layer if requested.
-    if ( ! empty ( $nlayer ) && $nlayer == 'Y' ) {
+    if ( $saved && $nlayer === 'Y' ) {
       $res = dbi_execute ( 'SELECT MAX( cal_layerid ) FROM webcal_user_layers' );
       $layerid = 1;
       if ( $res ) {
@@ -101,23 +110,21 @@ if ( ! empty ( $delete ) ) {
 
       dbi_execute ( 'INSERT INTO webcal_user_layers ( cal_layerid, cal_login,
         cal_layeruser, cal_color, cal_dups ) VALUES ( ?, ?, ?, ?, ? )',
-        [$layerid, $login, $nid, $layercolor, 'N'] );
+        [$layerid, $login, $nid, $nlayercolor, 'N'] );
       $layer_found = true;
     }
   }
-  // Add entry in UAC access table for new admin and remove for old admin.
-  // First delete any record for this user/nuc combo.
-  dbi_execute ( 'DELETE FROM webcal_access_user WHERE cal_login = ?
-    AND cal_other_user = ?', [$nadmin, $nid] );
-  if ( ! dbi_execute ( 'INSERT INTO webcal_access_user ( cal_login,
-    cal_other_user, cal_can_view, cal_can_edit, cal_can_approve, cal_can_invite,
-    cal_can_email, cal_see_time_only ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )',
-      [$nadmin, $nid, 511, 511, 511, 'Y', 'Y', 'N'] ) )
-    die_miserable_death ( translate ( 'Database error' ) . ': '
-       . dbi_error() );
+  if ( $saved ) {
+    dbi_execute ( 'DELETE FROM webcal_access_user WHERE cal_login IN (?, ?)
+      AND cal_other_user = ?', [$nadmin, $previousAdmin ?? $nadmin, $nid] );
+    dbi_execute ( 'INSERT INTO webcal_access_user ( cal_login,
+      cal_other_user, cal_can_view, cal_can_edit, cal_can_approve, cal_can_invite,
+      cal_can_email, cal_see_time_only ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )',
+      [$nadmin, $nid, CAN_DOALL, CAN_DOALL, CAN_DOALL, 'Y', 'Y', 'N'] );
+  }
 }
 
-if ( ! empty ( $reload ) ) {
+if ( $action === 'reload' ) {
   $data = [];
   $calUser = $nid;
   $overwrite = true;

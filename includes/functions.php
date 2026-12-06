@@ -31,6 +31,8 @@ require_once __DIR__ . '/../app/Helpers/DateDisplay.php';
 
 use WebCalendar\Helpers\DateDisplay;
 
+const WEBCAL_NO_OWNER = ':deleted-owner:';
+
 $tzInitSet = false;
 
 /**
@@ -6065,6 +6067,8 @@ function update_status ( $status, $user, $id, $type = 'E' ) {
  * @return bool  True if the user is the administrator for the nonuser calendar.
  */
 function user_is_nonuser_admin ( $login, $nonuser ) {
+  if ( $login === WEBCAL_NO_OWNER )
+    return false;
   $rows = dbi_get_cached_rows ( 'SELECT cal_admin FROM webcal_nonuser_cals
   WHERE cal_login = ?
     AND cal_admin = ?', [$nonuser, $login] );
@@ -7752,7 +7756,7 @@ function remote_calendar_edit_allowed ( $isAdmin, $calAdmin, $login ) {
   if ( $isAdmin )
     return true;
 
-  return ! empty ( $calAdmin ) && $calAdmin == $login;
+  return ! empty ( $calAdmin ) && $calAdmin !== WEBCAL_NO_OWNER && $calAdmin === $login;
 }
 
 /**
@@ -7874,35 +7878,34 @@ function template_external_file ( $file, $fromSystem, $allowExternalHeader ) {
 }
 
 /**
- * Whether a setting name is an administrator-only system setting that a user
- * preference (webcal_user_pref) must never override for the session.
- *
- * pref.php wrote any pref_<NAME> into webcal_user_pref, and the preference
- * loaders assigned every row to its global, so a user could set, for example,
- * pref_ALLOW_VIEW_OTHER=Y or pref_UAC_ENABLED=N and change access decisions
- * for their own session. These security-relevant settings live in
- * webcal_config and are not user-overridable.
+ * Whether a setting is outside the supported user preferences.
+ * Internal preference-table records are not user preferences.
  *
  * @param string $name the setting name
  */
 function is_system_only_setting ( $name ) {
-  static $systemOnly = null;
-  if ( $systemOnly === null )
-    $systemOnly = array_flip ( [
-      'UAC_ENABLED', 'ALLOW_VIEW_OTHER', 'USER_SEES_ONLY_HIS_GROUPS',
-      'GROUPS_ENABLED', 'PUBLIC_ACCESS', 'PUBLIC_ACCESS_CAN_ADD',
-      'PUBLIC_ACCESS_OTHERS', 'PUBLIC_ACCESS_VIEW_PART',
-      'PUBLIC_ACCESS_ADD_NEEDS_APPROVAL', 'PUBLIC_ACCESS_DEFAULT_VISIBLE',
-      'PUBLIC_ACCESS_FULLNAME', 'REQUIRE_APPROVALS', 'ALLOW_EXTERNAL_HEADER',
-      'ALLOW_EXTERNAL_HEADER_PHP',
-      'ALLOW_USER_HEADER', 'ALLOW_HTML_DESCRIPTION', 'READONLY', 'readonly',
-      'SINGLE_USER', 'SINGLE_USER_LOGIN', 'SELF_REGISTRATION',
-      'SELF_REGISTRATION_FULL', 'REMOTES_ENABLED', 'ENABLE_CAPTCHA',
-      'MCP_SERVER_ENABLED', 'MCP_WRITE_ACCESS', 'MCP_RATE_LIMIT',
-      'SERVER_URL', 'mode',
-    ] );
+  static $userPreferences = null;
+  $userPreferences ??= array_flip ( [
+    'LANGUAGE', 'TIMEZONE', 'DATE_FORMAT', 'DATE_FORMAT_MY', 'DATE_FORMAT_MD',
+    'DATE_FORMAT_TASK', 'DEFAULT_VISIBILITY', 'TIME_FORMAT', 'WEEK_START',
+    'WEEKEND_START', 'WORK_DAY_START_HOUR', 'WORK_DAY_END_HOUR', 'STARTVIEW',
+    'FONTS', 'DISPLAY_SM_MONTH', 'DISPLAY_WEEKENDS', 'DISPLAY_LONG_DAYS',
+    'DISPLAY_MINUTES', 'DISPLAY_END_TIMES', 'DISPLAY_ALL_DAYS_IN_MONTH',
+    'DISPLAY_WEEKNUMBER', 'DISPLAY_TASKS', 'DISPLAY_TASKS_IN_GRID',
+    'DISPLAY_MOON_PHASES', 'DISPLAY_UNAPPROVED', 'TIMED_EVT_LEN', 'CATEGORY_VIEW',
+    'DISABLE_CROSSDAY_EVENTS', 'DISPLAY_DESC_PRINT_DAY', 'ENTRY_SLOTS',
+    'TIME_SLOTS', 'AUTO_REFRESH', 'AUTO_REFRESH_TIME', 'LAYERS_STATUS',
+    'EMAIL_HTML', 'EMAIL_ATTACH_ICS', 'EMAIL_REMINDER', 'EMAIL_EVENT_ADDED',
+    'EMAIL_EVENT_UPDATED', 'EMAIL_EVENT_DELETED', 'EMAIL_EVENT_REJECTED',
+    'EMAIL_EVENT_CREATE', 'EMAIL_ASSISTANT_EVENTS', 'APPROVE_ASSISTANT_EVENT',
+    'DISPLAY_CREATED_BYPROXY', 'USER_REMOTE_ACCESS', 'USER_PUBLISH_ENABLED',
+    'USER_PUBLISH_RW_ENABLED', 'USER_RSS_ENABLED', 'FREEBUSY_ENABLED',
+    'BGCOLOR', 'H2COLOR', 'TEXTCOLOR', 'MYEVENTS', 'TABLEBG', 'THBG', 'THFG',
+    'CELLBG', 'TODAYCELLBG', 'HASEVENTSBG', 'WEEKENDBG', 'OTHERMONTHBG',
+    'WEEKNUMBER', 'POPUP_BG', 'POPUP_FG',
+  ] );
 
-  return isset ( $systemOnly[$name] );
+  return ! isset ( $userPreferences[$name] );
 }
 
 /**

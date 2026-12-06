@@ -477,6 +477,19 @@ function get_default_function_access( $page_id, $user ) {
   }
 }
 
+function calendar_grant_allows( $grant ): bool {
+  return $grant === 'Y' || ( is_int( $grant ) && $grant > 0 )
+    || ( is_string( $grant ) && ctype_digit( $grant ) && (int) $grant > 0 );
+}
+
+function calendar_has_time_only_access( $calendar ): bool {
+  global $is_admin, $ADMIN_OVERRIDE_UAC, $login;
+
+  return access_is_enabled() && $calendar !== $login
+    && !( $is_admin && ( $ADMIN_OVERRIDE_UAC ?? 'N' ) === 'Y' )
+    && access_user_calendar( 'time', $calendar ) !== 'N';
+}
+
 function access_user_calendar( $cal_can_xxx, $other_user, $cur_user = '',
   $type = '', $access = '' ) {
 

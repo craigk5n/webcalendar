@@ -689,7 +689,7 @@ function export_alarm_ical ( $id, $date, $description, $task_complete = true ) {
 function export_get_event_entry( $id = 'all', $attachment = false ) {
   global $cat_filter, $DISPLAY_UNAPPROVED, $enddate, $include_deleted,
   $include_layers, $layers, $login, $moddate, $startdate,
-  $type, $user, $USER_REMOTE_ACCESS, $use_all_dates;
+  $type, $user, $USER_REMOTE_ACCESS, $use_all_dates, $browser_calendar_export;
 
   $sql_params = [];
   $sql = 'SELECT we.cal_id, we.cal_name, we.cal_priority, we.cal_date,
@@ -751,6 +751,24 @@ function export_get_event_entry( $id = 'all', $attachment = false ) {
   if ( ! empty ( $user ) && $user != $login && empty ( $GLOBALS['is_admin'] ) ) {
     $sql .= " AND ( weu.cal_login = ? OR we.cal_access = 'P' )";
     $sql_params[] = $login;
+  }
+
+  if ( $browser_calendar_export && empty ( $GLOBALS['is_admin'] ) ) {
+    $calendars = $user && $user !== $login ? [$user]
+      : ( $include_layers && $layers ? array_column( $layers, 'cal_layeruser' ) : [] );
+    $visible = ['weu.cal_login = ?'];
+    $sql_params[] = $login;
+    foreach ( array_unique( $calendars ) as $calendar ) {
+      if ( $calendar === $login || calendar_has_time_only_access( $calendar ) )
+        continue;
+      foreach ( ['E', 'M', 'T', 'N', 'J', 'O'] as $eventType ) {
+        if ( calendar_grant_allows( access_user_calendar( 'view', $calendar, $login, $eventType, 'P' ) ) ) {
+          $visible[] = "( weu.cal_login = ? AND we.cal_type = ? AND we.cal_access = 'P' )";
+          array_push( $sql_params, $calendar, $eventType );
+        }
+      }
+    }
+    $sql .= ' AND ( ' . implode( ' OR ', $visible ) . ' )';
   }
 
   // Which participation statuses the export accepts. del_entry.php deletes an

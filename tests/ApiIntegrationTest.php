@@ -594,8 +594,23 @@ final class ApiIntegrationTest extends TestCase
     [$status, $other] = $this->request('POST', '/v1/tokens', ['username' => 'admin', 'password' => 'admin', 'device_name' => 'Unaffected account']);
     self::assertSame(201, $status);
     try {
+      $this->event(81, 'Shared after deletion', 'alice');
+      self::sql("INSERT INTO webcal_entry_user (cal_id, cal_login, cal_status) VALUES (81, 'admin', 'A')");
+      self::sql("INSERT INTO webcal_nonuser_cals (cal_login, cal_admin, cal_is_public)
+        VALUES ('resource_delete_test', 'alice', 'N')");
       self::command([PHP_BINARY, '-r', $this->legacyScript(
         'user_delete_user("alice"); user_add_user("alice", "replacement", "New", "Owner", "", "N", "Y");'
+      )]);
+      foreach ([
+        'SELECT cal_create_by FROM webcal_entry WHERE cal_id = 81',
+        "SELECT cal_admin FROM webcal_nonuser_cals WHERE cal_login = 'resource_delete_test'",
+      ] as $query) {
+        $owner = self::$db->query($query)->fetchColumn();
+        self::assertSame(':deleted-owner:', $owner);
+      }
+      self::command([PHP_BINARY, '-r', $this->legacyScript(
+        'if (user_is_nonuser_admin("alice", "resource_delete_test")
+          || user_add_user(WEBCAL_NO_OWNER, "password", "Reserved", "Owner", "", "N", "Y")) { exit(1); }'
       )]);
       foreach ([$first, $second] as $token) {
         [$status] = $this->request('GET', '/v1/users/current', [], $token);
@@ -608,6 +623,7 @@ final class ApiIntegrationTest extends TestCase
       [$status] = $this->request('POST', '/v1/tokens', ['username' => 'alice', 'password' => 'replacement', 'device_name' => 'Replacement']);
       self::assertSame(201, $status);
     } finally {
+      self::sql("DELETE FROM webcal_nonuser_cals WHERE cal_login = 'resource_delete_test'");
       self::sql('UPDATE webcal_user SET cal_passwd = ?, cal_firstname = ?, cal_lastname = ? WHERE cal_login = ?',
         [password_hash('secret', PASSWORD_DEFAULT), 'Alice', 'Example', 'alice']);
     }
@@ -946,6 +962,88 @@ final class ApiIntegrationTest extends TestCase
     self::assertSame('D', self::$db->query('SELECT cal_status FROM webcal_entry_user WHERE cal_id = 1')->fetchColumn());
     self::assertSame('Edited in the browser', self::$db->query('SELECT cal_name FROM webcal_entry WHERE cal_id = 1')->fetchColumn());
     self::assertSame('Separate appointment', self::$db->query('SELECT cal_name FROM webcal_entry WHERE cal_id = 2')->fetchColumn());
+  }
+
+  public function testBrowserCalendarDetailsAndExportsRespectPermissions(): void
+  {
+    $this->event(1, 'Alice appointment', 'alice');
+    $this->event(2, 'Admin appointment', 'admin');
+    $this->event(3, 'Admin task', 'admin');
+    self::sql("UPDATE webcal_entry SET cal_type = 'T' WHERE cal_id = 3");
+    [$fields, $cookie] = $this->browserEditForm();
+    $exportFields = ['csrf_form_key' => $fields['csrf_form_key'], 'user' => 'admin',
+      'format' => 'ical', 'use_all_dates' => 'Y'];
+    $details = '/events_ajax.php?action=eventinfo&id=2';
+
+    self::sql("UPDATE webcal_config SET cal_value = 'N' WHERE cal_setting = 'ALLOW_VIEW_OTHER'");
+    try {
+      self::assertStringNotContainsString('participants', $this->browserRequest($details, null, $cookie)[1]);
+      self::assertStringNotContainsString('Admin appointment',
+        $this->browserRequest('/export_handler.php', $exportFields, $cookie)[1]);
+
+      self::sql("UPDATE webcal_config SET cal_value = 'Y' WHERE cal_setting = 'UAC_ENABLED'");
+      self::sql("INSERT INTO webcal_access_user (cal_login, cal_other_user, cal_can_view, cal_see_time_only)
+        VALUES ('alice', 'admin', 1, 'Y')");
+      self::assertStringNotContainsString('participants', $this->browserRequest($details, null, $cookie)[1]);
+      self::assertStringNotContainsString('Admin appointment',
+        $this->browserRequest('/export_handler.php', $exportFields, $cookie)[1]);
+
+      self::sql("UPDATE webcal_access_user SET cal_see_time_only = 'N' WHERE cal_login = 'alice'");
+      self::assertArrayHasKey('participants', json_decode($this->browserRequest($details, null, $cookie)[1], true));
+      self::assertStringNotContainsString('participants',
+        $this->browserRequest('/events_ajax.php?action=eventinfo&id=3', null, $cookie)[1]);
+      $export = $this->browserRequest('/export_handler.php', $exportFields, $cookie)[1];
+      self::assertStringContainsString('Admin appointment', $export);
+      self::assertStringNotContainsString('Admin task', $export);
+    } finally {
+      self::sql("UPDATE webcal_config SET cal_value = 'Y' WHERE cal_setting = 'ALLOW_VIEW_OTHER'");
+    }
+  }
+
+  public function testRemoteCalendarChangesRequireAnUnambiguousAuthorizedAction(): void
+  {
+    $this->event(1, 'Alice appointment', 'alice');
+    [$fields, $cookie] = $this->browserEditForm();
+    self::sql("INSERT INTO webcal_nonuser_cals (cal_login, cal_admin, cal_is_public)
+      VALUES ('remote_fixture', 'admin', 'N')");
+    $request = ['csrf_form_key' => $fields['csrf_form_key'], 'nid' => 'remote_fixture',
+      'nfirstname' => 'Remote', 'nlastname' => 'Fixture', 'nurl' => 'https://example.test/calendar.ics'];
+    $this->browserRequest('/edit_remotes_handler.php', $request + ['Add' => '1', 'delete' => '1'], $cookie);
+    self::assertSame('admin', self::$db->query("SELECT cal_admin FROM webcal_nonuser_cals
+      WHERE cal_login = 'remote_fixture'")->fetchColumn());
+    $create = array_replace($request, ['nid' => 'new_fixture']);
+    [, $body] = $this->browserRequest('/edit_remotes_handler.php', $create + ['Add' => '1'], $cookie);
+    self::assertStringContainsString('Changes successfully saved', $body);
+    self::assertSame(1, (int) self::$db->query("SELECT COUNT(*) FROM webcal_access_user WHERE cal_login = 'alice'")->fetchColumn());
+    $createdId = self::$db->query("SELECT cal_login FROM webcal_nonuser_cals WHERE cal_admin = 'alice'")->fetchColumn();
+    self::sql("UPDATE webcal_nonuser_cals SET cal_admin = 'admin' WHERE cal_login = ?", [$createdId]);
+    self::sql("DELETE FROM webcal_access_user WHERE cal_login = 'alice'");
+    $this->browserRequest('/edit_remotes_handler.php', $create + ['Add' => '1', 'nlayer' => 'Y'], $cookie);
+    self::assertSame(0, (int) self::$db->query("SELECT COUNT(*) FROM webcal_access_user WHERE cal_login = 'alice'")->fetchColumn());
+    self::assertSame(0, (int) self::$db->query("SELECT COUNT(*) FROM webcal_user_layers WHERE cal_layeruser = "
+      . self::$db->quote($createdId))->fetchColumn());
+  }
+
+  public function testPreferenceSaveCannotOverrideCsrfPolicy(): void
+  {
+    $this->event(1, 'Alice appointment', 'alice');
+    [$fields, $cookie] = $this->browserEditForm();
+    $this->browserRequest('/pref.php', ['csrf_form_key' => $fields['csrf_form_key'],
+      'pref_CSRF_PROTECTION' => 'N', 'pref_WEEK_START' => '1'], $cookie);
+    $preferences = self::$db->query("SELECT cal_setting, cal_value FROM webcal_user_pref
+      WHERE cal_login = 'alice'")->fetchAll(PDO::FETCH_KEY_PAIR);
+    self::assertSame('1', $preferences['WEEK_START']);
+    self::assertArrayNotHasKey('CSRF_PROTECTION', $preferences);
+    self::sql("INSERT INTO webcal_user_pref VALUES ('alice', 'CSRF_PROTECTION', 'N')");
+    self::sql("INSERT INTO webcal_user_pref VALUES ('resource_fixture', 'CSRF_PROTECTION', 'N')");
+    self::command([PHP_BINARY, '-r', $this->legacyScript(
+      '$GLOBALS["CSRF_PROTECTION"] = "Y"; load_nonuser_preferences("resource_fixture");
+        if ($GLOBALS["CSRF_PROTECTION"] !== "Y") { exit(1); }'
+    )]);
+    unset($fields['csrf_form_key']);
+    self::assertStringContainsString('Invalid form request',
+      $this->browserRequest('/edit_entry_handler.php', $fields, $cookie)[1]);
+    self::assertSame('Alice appointment', self::$db->query('SELECT cal_name FROM webcal_entry WHERE cal_id = 1')->fetchColumn());
   }
 
   /** @dataProvider browserNotificationOutcomes */

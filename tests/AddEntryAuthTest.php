@@ -40,11 +40,11 @@ final class AddEntryAuthTest extends TestCase
   public function test_view_authorization_required_for_other_users_event(): void
   {
     self::assertMatchesRegularExpression(
-      "/access_user_calendar\s*\(\s*'view'\s*,\s*\\\$row\[1\]\s*\)/",
+      "/access_user_calendar\s*\(\s*'view'\s*,\s*\\\$row\[1\]\s*,/",
       $this->src,
       'a non-owned event must be view-authorized before it can be added.'
     );
-    self::assertStringContainsString("\$acc === 'Y'", $this->src,
+    self::assertStringContainsString('calendar_grant_allows( $acc )', $this->src,
       'the view check must not treat the truthy string N as allow.');
   }
 }
