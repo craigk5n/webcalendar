@@ -29,6 +29,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- HTTP authentication (`use_http_auth`) works again (issue #829). Two defects
+  broke it: `do_config()` declared the `$use_http_auth` global but never
+  assigned it from the settings, so the HTTP-auth login path was never taken;
+  and even once that global is set, the HTTP-auth branch of
+  `WebCalendar::_initValidate()` started no PHP session, so the CSRF token
+  (which lives in the session) was absent and every form submission failed
+  with "Invalid form request". Sites behind HTTP Basic auth or `REMOTE_USER`
+  can now log in and submit forms.
 - Static stylesheet links (`css/styles.css`, `css/print_styles.css`) now carry
   a `filemtime` cache-busting query string, so a CSS change reaches returning
   users without a manual hard refresh. Previously these links had no version
