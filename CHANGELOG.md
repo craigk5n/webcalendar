@@ -41,6 +41,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   a `filemtime` cache-busting query string, so a CSS change reaches returning
   users without a manual hard refresh. Previously these links had no version
   marker and browsers cached them indefinitely.
+- "My Profile" works for non-administrators again (issue #829). The
+  `userlist` AJAX action rejected every non-admin, so the self-service profile
+  page never loaded; it now returns the caller's own entry (and only that),
+  while administrators still get the full user directory. Separately, with
+  User Access Control enabled, `user_mgmt.php` was gated as an administrator
+  page and turned away self-service users before the page could show their
+  profile; it is now treated as a dual-use self-gating page (`$page_lookup_ex`)
+  so a user granted account-info access can view and edit their own account.
 
 ### Removed
 
