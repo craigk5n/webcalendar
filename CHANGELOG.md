@@ -49,6 +49,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   page and turned away self-service users before the page could show their
   profile; it is now treated as a dual-use self-gating page (`$page_lookup_ex`)
   so a user granted account-info access can view and edit their own account.
+- iCalendar export: the attendee `MAILTO` fallback to `EMAIL_FALLBACK_FROM`
+  never fired, because `strpos()` was called with its needle and haystack
+  reversed; attendees with no email address now get the configured fallback
+  address. Separately, exporting an event with no description no longer emits
+  a PHP 8.1+ deprecation (a NULL description is now coalesced before
+  `preg_replace()`). (Spotted in #811.)
 
 ### Removed
 
