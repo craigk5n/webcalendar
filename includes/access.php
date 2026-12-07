@@ -86,7 +86,15 @@ $GLOBALS['page_lookup_ex'] = [
   'index.php' => 1,
   'js_cacher.php' => 1,
   'nulogin.php' => 1,
-  'register.php' => 1
+  'register.php' => 1,
+  // user_mgmt.php is dual-use: the admin "Users" manager and the non-admin
+  // "My Profile" self-service page. It decides its two modes internally
+  // ($doUsers for management vs $doUser for self-service), and users_ajax.php
+  // authorizes each action, so the page-view check must not block a
+  // self-service user. Mapping it to ACCESS_USER_MANAGEMENT did exactly that:
+  // a non-admin with only ACCESS_ACCOUNT_INFO was turned away before the page
+  // could show them their own profile (issue #829).
+  'user_mgmt.php' => 1
 ];
 
 /* The following array provides a way to convert a page filename into a numeric
