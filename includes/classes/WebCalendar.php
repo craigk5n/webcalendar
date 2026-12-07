@@ -469,6 +469,15 @@ class WebCalendar {
 
     // Catch-all for getting the username when using HTTP-authentication.
     if ( $use_http_auth ) {
+      // The HTTP server authenticates the user, but WebCalendar still needs a
+      // PHP session: form submissions carry a CSRF token kept in $_SESSION
+      // (see getFormKey()/preventHacking() in formvars.php), so without a
+      // session every POST fails with "Invalid form request". Start it the
+      // same way the web-login branch below does.
+      session_name ( getSessionName() );
+      if ( function_exists ( 'harden_php_session' ) )
+        harden_php_session();
+      @session_start();
       if ( empty ( $PHP_AUTH_USER ) ) {
         if ( ! empty ( $_SERVER ) && isset ( $_SERVER['PHP_AUTH_USER'] ) )
           $PHP_AUTH_USER = $_SERVER['PHP_AUTH_USER'];

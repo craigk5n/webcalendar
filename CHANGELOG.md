@@ -29,10 +29,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- HTTP authentication (`use_http_auth`) works again (issue #829). Two defects
+  broke it: `do_config()` declared the `$use_http_auth` global but never
+  assigned it from the settings, so the HTTP-auth login path was never taken;
+  and even once that global is set, the HTTP-auth branch of
+  `WebCalendar::_initValidate()` started no PHP session, so the CSRF token
+  (which lives in the session) was absent and every form submission failed
+  with "Invalid form request". Sites behind HTTP Basic auth or `REMOTE_USER`
+  can now log in and submit forms.
 - Static stylesheet links (`css/styles.css`, `css/print_styles.css`) now carry
   a `filemtime` cache-busting query string, so a CSS change reaches returning
   users without a manual hard refresh. Previously these links had no version
   marker and browsers cached them indefinitely.
+- "My Profile" works for non-administrators again (issue #829). The
+  `userlist` AJAX action rejected every non-admin, so the self-service profile
+  page never loaded; it now returns the caller's own entry (and only that),
+  while administrators still get the full user directory. Separately, with
+  User Access Control enabled, `user_mgmt.php` was gated as an administrator
+  page and turned away self-service users before the page could show their
+  profile; it is now treated as a dual-use self-gating page (`$page_lookup_ex`)
+  so a user granted account-info access can view and edit their own account.
+- iCalendar export: the attendee `MAILTO` fallback to `EMAIL_FALLBACK_FROM`
+  never fired, because `strpos()` was called with its needle and haystack
+  reversed; attendees with no email address now get the configured fallback
+  address. Separately, exporting an event with no description no longer emits
+  a PHP 8.1+ deprecation (a NULL description is now coalesced before
+  `preg_replace()`). (Spotted in #811.)
 
 ### Removed
 
