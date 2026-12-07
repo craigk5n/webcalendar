@@ -350,6 +350,12 @@ function do_config($callingFromInstall=false)
   // Type of user authentication.
   $user_inc = $settings['user_inc'] ?? 'user.php';
 
+  // Whether the HTTP server performs authentication (HTTP Basic / REMOTE_USER).
+  // 'use_http_auth' is a boolean-typed setting, so $settings always holds a
+  // real bool here; without this assignment the global stayed empty and the
+  // HTTP-auth login path in WebCalendar::_initValidate() never ran.
+  $use_http_auth = $settings['use_http_auth'] ?? false;
+
   // If SQLite, the db file is in the includes directory.
   if ($db_type == 'sqlite' || $db_type == 'sqlite3') {
     if (substr($db_database, 0, 1) != '/' && !file_exists($db_database))
