@@ -23,7 +23,7 @@ require_once 'phpmailer/SMTP.php';
 use phpmailer\PHPMailer;
 
 class WebCalMailer {
-  private $mail;
+  protected $mail;
 
   /**
    * Constructor
@@ -61,6 +61,33 @@ class WebCalMailer {
   function WC_Send($from_name, $to_email,
     $to_name, $subject, $msg, $html = 'N', $from_email = '', $id = '' ) {
 
+    $this->compose( $from_name, $to_email, $to_name, $subject, $msg,
+      $html, $from_email, $id );
+
+    $ret = true;
+    if ( ! $this->mail->Send() ) {
+      # TODO: log this...
+      #echo "Mail Error:\n" . $this->mail->ErrorInfo . "\n";
+      #print_r ( $this->mail );
+      $ret = false;
+    }
+    $this->ClearAll();
+    return $ret;
+  }
+
+  /**
+   * Assemble the message (sender, recipient, subject, body, optional ICS
+   * attachment) on the underlying PHPMailer, without sending it.
+   *
+   * Split out of WC_Send() so the composed message can be built and inspected
+   * without actually sending (tests/PhpMailerComposeTest.php drives it through
+   * a subclass): our confidence check that WebCalendar still drives PHPMailer
+   * correctly after a PHPMailer upgrade. WC_Send()'s behaviour is unchanged --
+   * it calls this and then Send().
+   */
+  protected function compose($from_name, $to_email,
+    $to_name, $subject, $msg, $html = 'N', $from_email = '', $id = '' ) {
+
     if( strlen( $from_email ) ) {
       $this->mail->SetFrom ( $from_email, $from_name );
       #$this->mail->From = $from_email;
@@ -77,16 +104,6 @@ class WebCalMailer {
 
     if( ! empty( $id ) )
       $this->IcsAttach( $id );
-
-    $ret = true;
-    if ( ! $this->mail->Send() ) {
-      # TODO: log this...
-      #echo "Mail Error:\n" . $this->mail->ErrorInfo . "\n";
-      #print_r ( $this->mail );
-      $ret = false;
-    }
-    $this->ClearAll();
-    return $ret;
   }
 
   /**
