@@ -25,7 +25,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `EMAIL_EVENT_CANCELED` preference. Repeating events are not cancelable yet;
   delete them instead.
 
+- **Our use of PHPMailer is covered by two upgrade-confidence tests**, so a
+  future PHPMailer release can be vetted before it ships.
+  `tests/PhpMailerApiContractTest.php` reflects over the bundled copy and fails
+  the build if any method or property `WebCalMailer` depends on — `setFrom`,
+  `addAddress`, `isHTML`, `addStringAttachment`, `preSend`,
+  `getSentMIMEMessage`, the SMTP and content properties, and the rest — stops
+  existing or changes shape. `tests/PhpMailerComposeTest.php` exercises the
+  mailer with no network and no database: it asks `WebCalMailer` to assemble a
+  real notification, plain and with an `.ics` attachment, and checks that the
+  MIME it hands back carries the right From/To/Subject, escapes HTML in the
+  body (`<script>` becomes `&lt;script&gt;`), and builds the `multipart/mixed`
+  calendar attachment. The second test needed a behavior-preserving split of
+  `WebCalMailer::WC_Send()` into a `compose()` step plus the send, with `$mail`
+  made `protected`, so a message can be built and inspected without being sent.
+  With `tests/BundledPhpMailerVersionTest.php` (which pins the bundled copy to
+  the version in `composer.lock`), the next bump is checked three ways: the
+  version cannot drift, the API cannot vanish unnoticed, and a message is
+  proven to compose. (#834, #835)
+
 ### Changed
+
+- **The bundled PHPMailer copy is upgraded from 7.0.2 to 7.5.0**, clearing the
+  `phpmailer/phpmailer` advisories that `composer audit` reported. WebCalendar
+  does not load PHPMailer from `vendor/`; it ships and runs the copy in
+  `includes/classes/phpmailer/`, regenerated here from the 7.5.0 release the
+  way `make` produces it. An earlier bump of the Composer dependency (#832)
+  updated only `composer.json` and `composer.lock`, so `composer audit` passed
+  while the code that actually ships stayed at 7.0.2; this is the change that
+  reaches a running install. (#832, #834)
 
 ### Fixed
 
