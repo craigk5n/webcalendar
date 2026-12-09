@@ -18,21 +18,21 @@ dozen globals. Half the functions indexed here declare at least one.
 
 | Function | Line | Purpose | Globals |
 |---|---:|---|---|
-| `access_grant_pair()` | 7831 | Resolve the (cal_login, cal_other_user) pair for an access | — |
+| `access_grant_pair()` | 7840 | Resolve the (cal_login, cal_other_user) pair for an access | — |
 | `activate_urls()` | 58 | Looks for URLs in the given text, and makes them into links | — |
 | `activity_log()` | 100 | Adds something to the activity log for an event | — |
 | `add_dstfree_time()` | 163 | Get the corrected timestamp after adding or subtracting ONE_HOUR to compensate for DST | — |
 | `add_duration()` | 187 | Return the time in HHMMSS format of input time + duration | — |
-| `boss_must_approve_event()` | 6252 | Checks the boss user preferences to see if the boss must approve events added to their calendar | — |
-| `boss_must_be_notified()` | 6268 | Checks the boss user preferences to see if the boss wants to be notified via email on changes to their calend… | — |
+| `boss_must_approve_event()` | 6261 | Checks the boss user preferences to see if the boss must approve events added to their calendar | — |
+| `boss_must_be_notified()` | 6277 | Checks the boss user preferences to see if the boss wants to be notified via email on changes to their calend… | — |
 | `build_entry_label()` | 227 | Builds the HTML for the event label | `$eventinfo, $login, $SUMMARY_LENGTH, $UAC_ENABLED, $user` |
-| `build_entry_popup()` | 6365 | Builds the HTML for the entry popup | `$ALLOW_HTML_DESCRIPTION, $DISABLE_POPUPS, $login, $PARTICIPANTS_IN_POPUP, $popup_fullnames, $popuptemp_fullname, $PUBLIC_ACCESS_VIEW_PART, $SUMMARY_LENGTH, $tempfullname` |
+| `build_entry_popup()` | 6374 | Builds the HTML for the entry popup | `$ALLOW_HTML_DESCRIPTION, $DISABLE_POPUPS, $login, $PARTICIPANTS_IN_POPUP, $popup_fullnames, $popuptemp_fullname, $PUBLIC_ACCESS_VIEW_PART, $SUMMARY_LENGTH, $tempfullname` |
 | `bump_local_timestamp()` | 212 | Bump UNIX local timestamp with the given duration | — |
 | `calc_time_slot()` | 301 | Calculates which row/slot this time represents | `$TIME_SLOTS` |
-| `category_icon_safe_path()` | 7747 | Resolve a category icon request to a safe file inside the icon directory | — |
-| `cdata_escape()` | 7974 | Make a string safe to place inside an XML CDATA section | — |
+| `category_icon_safe_path()` | 7756 | Resolve a category icon request to a safe file inside the icon directory | — |
+| `cdata_escape()` | 7983 | Make a string safe to place inside an XML CDATA section | — |
 | `check_for_conflicts()` | 339 | Checks for conflicts | `$is_assistant, $is_nonuser_admin, $jumpdate, $LIMIT_APPTS_NUMBER, $LIMIT_APPTS, $repeated_events, $single_user_login, $single_user` |
-| `check_mcp_rate_limit()` | 6923 | Checks if a user has exceeded the MCP rate limit | — |
+| `check_mcp_rate_limit()` | 6932 | Checks if a user has exceeded the MCP rate limit | — |
 | `clean_html()` | 501 | Replaces unsafe characters with HTML encoded equivalents | — |
 | `clean_int()` | 516 | Removes non-digits from the specified text | — |
 | `clean_whitespace()` | 527 | Removes whitespace from the specified text | — |
@@ -44,150 +44,150 @@ dozen globals. Half the functions indexed here declare at least one.
 | `date_to_str()` | 892 | Converts a date in YYYYMMDD format into "Friday, December 31, 1999", "Friday, 12-31-1999" or whatever format … | `$DATE_FORMAT` |
 | `datesel_Print()` | 796 | Date selection via DHTML | — |
 | `decode_string()` | 950 | Extracts a user's name from a session id | `$offsets` |
-| `determineServerUrl()` | 4081 | _(undocumented)_ | — |
+| `determineServerUrl()` | 4090 | _(undocumented)_ | — |
 | `display_activity_log()` | 972 | Display a text for a single activity log entry | — |
 | `display_admin_link()` | 1022 | Display the <<Admin link on pages if menus are not enabled | `$MENU_ENABLED` |
 | `display_month()` | 1038 | Generate HTML to create a month display | `$DISPLAY_ALL_DAYS_IN_MONTH, $DISPLAY_LONG_DAYS, $DISPLAY_WEEKNUMBER, $is_admin, $is_nonuser, $login, $PUBLIC_ACCESS, $PUBLIC_ACCESS_CAN_ADD, $readonly, $today, $user, $WEEKENDBG, $WEEK_START` |
 | `display_navigation()` | 1180 | Generate the HTML for the navigation bar | `$cat_id, $CATEGORIES_ENABLED, $caturl, $DATE_FORMAT_MY, $DISPLAY_SM_MONTH, $DISPLAY_TASKS, $DISPLAY_WEEKNUMBER, $is_admin, $is_assistant, $is_nonuser_admin, $login, $nextYmd, $nowYmd, $prevYmd, $single_user, $spacer, $thisday, $thismonth, $thisyear, $user, $user_fullname, $wkend, $wkstart` |
 | `display_small_month()` | 1255 | Prints out a minicalendar for a month | `$boldDays, $caturl, $DATE_FORMAT_MY, $DISPLAY_ALL_DAYS_IN_MONTH, $DISPLAY_TASKS, $DISPLAY_WEEKNUMBER, $get_unapproved, $login, $MINI_TARGET, $SCRIPT, $SHOW_EMPTY_WEEKENDS, $thisday, $today, $use_http_auth, $user, $WEEK_START` |
 | `display_small_tasks()` | 1420 | Prints small task list for this $login user | `$caturl, $DATE_FORMAT_TASK, $eventinfo, $is_assistant, $login, $task_filter, $user` |
-| `display_time()` | 1552 | Displays a time in either 12 or 24 hour format | `$SERVER_TIMEZONE, $TIME_FORMAT` |
-| `display_unapproved_events()` | 1620 | Checks for any unapproved events | `$is_admin, $is_nonuser, $login, $MENU_ENABLED, $NONUSER_ENABLED, $PUBLIC_ACCESS` |
+| `display_time()` | 1561 | Displays a time in either 12 or 24 hour format | `$SERVER_TIMEZONE, $TIME_FORMAT` |
+| `display_unapproved_events()` | 1629 | Checks for any unapproved events | `$is_admin, $is_nonuser, $login, $MENU_ENABLED, $NONUSER_ENABLED, $PUBLIC_ACCESS` |
 | `do_debug()` | 39 | Logs a debug message | — |
-| `do_redirect()` | 1731 | Sends a redirect to the specified page | `$_SERVER, $c, $SERVER_SOFTWARE, $SERVER_URL` |
-| `encode_string()` | 1773 | Takes an input string and encode it into a slightly encoded hexval that we can use as a session cookie | `$offsets` |
-| `end_of_day()` | 3372 | Gets the timestamp for the last second of a day | — |
-| `error_check()` | 1797 | Check for errors and return required HTML for display | `$error` |
-| `event_get_external_users()` | 1829 | Gets the list of external users for an event from the webcal_entry_ext_user table in HTML format | — |
-| `fake_mail()` | 1862 | Fakes an email for testing purposes | — |
-| `format_site_extras()` | 6479 | Formats site_extras for display according to their type | `$site_extras` |
-| `full_url()` | 1707 | Get the full URL of the current request | — |
-| `generate_activity_log()` | 1878 | Generate activity log | `$GENERAL_USE_GMT, $nextpage, $PAGE_SIZE` |
-| `generate_application_name()` | 1967 | Generate Application Name | `$APPLICATION_NAME, $fullname` |
-| `generate_printer_friendly()` | 1992 | Generate HTML to add Printer Friendly Link | `$_SERVER, $MENU_ENABLED, $SCRIPT, $show_printer` |
-| `generate_refresh_meta()` | 2022 | Generate Refresh Meta Tag | `$AUTO_REFRESH, $AUTO_REFRESH_TIME, $REQUEST_URI` |
-| `get_all_dates()` | 2058 | Returns all the dates a specific event will fall on accounting for the repeating | `$byday_names, $byday_values, $CONFLICT_REPEAT_MONTHS` |
-| `get_byday()` | 2391 | Get the dates the correspond to the byday values | `$byday_values` |
-| `get_bymonthday()` | 2483 | Get the dates the correspond to the bymonthday values | — |
-| `get_categories_by_id()` | 2519 | Get categories for a given event id Global categories are changed to negative numbers | `$login` |
-| `get_category_icon_url()` | 5018 | Get the HTML for the category icons | `$categories` |
-| `get_entries()` | 2554 | Gets all the events for a specific date | `$events` |
-| `get_event_count_for_user()` | 2943 | _(undocumented)_ | — |
-| `get_groups()` | 2580 | Gets all the groups a user is authorized to see | `$GROUPS_ENABLED, $is_admin, $is_assistant, $is_nonuser_admin, $login, $NONUSER_PREFIX, $PUBLIC_ACCESS_FULLNAME, $USER_SEES_ONLY_HIS_GROUPS` |
-| `get_last_view()` | 2660 | Gets the last page stored using {@link remember_this_view()} | — |
-| `get_mcp_rate_limit()` | 6903 | _(undocumented)_ | — |
-| `get_mcp_tool_schema()` | 7218 | Returns the inputSchema for a single MCP tool | — |
-| `get_my_nonusers()` | 2690 | Gets a list of nonusers | `$GROUPS_ENABLED, $is_admin, $is_nonuser, $is_nonuser_admin, $login, $my_nonuser_array, $my_user_array, $PUBLIC_ACCESS, $PUBLIC_ACCESS_FULLNAME, $USER_SEES_ONLY_HIS_GROUPS, $USER_SORT_ORDER` |
-| `get_my_users()` | 2798 | Gets a list of users | `$GROUPS_ENABLED, $is_admin, $is_nonuser, $is_nonuser_admin, $login, $my_user_array, $USER_SEES_ONLY_HIS_GROUPS, $USER_SORT_ORDER` |
-| `get_nonuser_cals()` | 2891 | Gets a list of nonuser calendars and return info in an array | `$is_admin, $USER_SORT_ORDER` |
-| `get_plugin_list()` | 3072 | Gets the list of active plugins | `$error` |
-| `get_pref_setting()` | 3111 | Gets a preference setting for the specified user | — |
-| `get_preferred_view()` | 3147 | Gets user's preferred view | `$ALLOW_VIEW_OTHER, $is_admin, $STARTVIEW, $thisdate, $views` |
-| `get_remote_calendar_last_checked()` | 2970 | _(undocumented)_ | — |
-| `get_remote_calendar_last_md5()` | 2982 | _(undocumented)_ | — |
-| `get_remote_calendar_last_update()` | 2958 | _(undocumented)_ | — |
-| `get_repeating_entries()` | 3214 | Gets all the repeating events for the specified date | `$repeated_events` |
-| `get_site_extra_fields()` | 6530 | Gets any site-specific fields for an entry that are stored in the database in the webcal_site_extras table | — |
-| `get_site_extras_names()` | 6557 | Extract the names of all site_extras | `$site_extras` |
-| `get_tasks()` | 3240 | Gets all the tasks for a specific date | `$tasks` |
-| `get_user_plugin_list()` | 3272 | Get plugins available to the current user | — |
-| `get_users_event_ids()` | 3287 | Get event ids for all events this user is a participant | — |
-| `get_web_browser()` | 3312 | Identify user's browser | — |
-| `get_weekday_before()` | 3338 | Gets the previous weekday of the week containing the specified date | `$DISPLAY_WEEKENDS, $WEEK_START, $weekday_names` |
-| `getMoonPhases()` | 3389 | Get the moonphases for a given year and month | `$DISPLAY_MOON_PHASES` |
-| `getOverLap()` | 3422 | Calculate event rollover to next day and add partial event as needed | `$DISABLE_CROSSDAY_EVENTS, $result` |
-| `getReminders()` | 3486 | Get the reminder data for a given entry id | — |
-| `getServerUrl()` | 4063 | _(undocumented)_ | `$SERVER_URL, $HTTP_HOST, $REQUEST_URI` |
-| `getShortTime()` | 3556 | Remove :00 from times based on $DISPLAY_MINUTES value | `$DISPLAY_MINUTES` |
-| `gregorianToISO()` | 3578 | Converts from Gregorian Year-Month-Day to ISO YearNumber-WeekNumber-WeekDay | `$WEEK_START` |
-| `harden_php_session()` | 6685 | Apply secure parameters to the PHP session cookie before session_start() | — |
-| `hextoint()` | 3647 | Converts a hexadecimal digit to an integer | — |
-| `html2rgb()` | 6614 | _(undocumented)_ | — |
-| `html_for_event_day_at_a_glance()` | 3682 | Generates the HTML for an event to be viewed in the day-at-glance (day | `$ALLOW_HTML_DESCRIPTION, $categories, $DISPLAY_DESC_PRINT_DAY, $DISPLAY_END_TIMES, $first_slot, $hour_arr, $last_slot, $layers, $login, $PHP_SELF, $rowspan, $rowspan_arr` |
-| `html_for_event_week_at_a_glance()` | 3839 | Generates the HTML for an event to be viewed in the week-at-glance (week | `$categories, $DISPLAY_ICONS, $DISPLAY_TZ, $eventinfo, $first_slot, $hour_arr, $is_assistant, $is_nonuser_admin, $last_slot, $layers, $login, $PHP_SELF, $rowspan, $rowspan_arr, $TIME_SPACER, $user` |
-| `html_to_8bits()` | 4004 | Converts HTML entities in 8bit | — |
-| `is_mcp_available()` | 6913 | Checks if MCP SDK dependencies are available | — |
-| `is_mcp_enabled()` | 6850 | _(undocumented)_ | — |
-| `is_mcp_write_enabled()` | 6898 | Check if MCP write access is enabled | — |
-| `is_system_only_setting()` | 7916 | Whether a setting name is an administrator-only system setting that a user preference (webcal_user_pref) must… | — |
-| `is_weekend()` | 4017 | Determine if date is a weekend | `$WEEKEND_START` |
-| `isLeapYear()` | 4047 | Is this a leap year? | — |
-| `isSecure()` | 6654 | Is the current connection using HTTPS rather than HTTP? | — |
-| `load_global_settings()` | 4118 | Loads default system settings (which can be updated via admin | `$_SERVER, $APPLICATION_NAME, $FONTS, $HTTP_HOST, $LANGUAGE, $REQUEST_URI, $SERVER_PORT, $SERVER_URL` |
-| `load_nonuser_preferences()` | 4222 | Loads nonuser preferences from the webcal_user_pref table if on a nonuser admin page | `$DATE_FORMAT, $DATE_FORMAT_MD, $DATE_FORMAT_MY, $prefarray` |
-| `load_remote_calendar()` | 3016 | Load or reload a remote calendar if and only if it has been modified since the last time it was imported | `$calUser, $count_suc, $error_num, $errormsg, $importMd5, $login, $numDeleted` |
-| `load_settings()` | 6833 | Load system settings into an array | — |
-| `load_template()` | 4270 | Returns a custom header, stylesheet or trailer | `$ALLOW_EXTERNAL_HEADER, $ALLOW_USER_HEADER, $ALLOW_EXTERNAL_HEADER_PHP` |
-| `load_user_categories()` | 4350 | Loads current user's category info and stuff it into category global variable | `$categories, $CATEGORIES_ENABLED, $is_admin, $is_assistant, $login, $user` |
-| `load_user_layers()` | 4392 | Loads current user's layer info into layer global variable | `$ALLOW_VIEW_OTHER, $layers, $LAYERS_STATUS, $login` |
-| `load_user_preferences()` | 4433 | Loads the current user's preferences as global variables from the webcal_user_pref table | `$ALLOW_COLOR_CUSTOMIZATION, $browser, $DATE_FORMAT, $DATE_FORMAT_MD, $DATE_FORMAT_MY, $DATE_FORMAT_TASK, $has_boss, $is_assistant, $is_nonuser, $is_nonuser_admin, $lang_file, $LANGUAGE, $login, $prefarray, $user, $views` |
+| `do_redirect()` | 1740 | Sends a redirect to the specified page | `$_SERVER, $c, $SERVER_SOFTWARE, $SERVER_URL` |
+| `encode_string()` | 1782 | Takes an input string and encode it into a slightly encoded hexval that we can use as a session cookie | `$offsets` |
+| `end_of_day()` | 3381 | Gets the timestamp for the last second of a day | — |
+| `error_check()` | 1806 | Check for errors and return required HTML for display | `$error` |
+| `event_get_external_users()` | 1838 | Gets the list of external users for an event from the webcal_entry_ext_user table in HTML format | — |
+| `fake_mail()` | 1871 | Fakes an email for testing purposes | — |
+| `format_site_extras()` | 6488 | Formats site_extras for display according to their type | `$site_extras` |
+| `full_url()` | 1716 | Get the full URL of the current request | — |
+| `generate_activity_log()` | 1887 | Generate activity log | `$GENERAL_USE_GMT, $nextpage, $PAGE_SIZE` |
+| `generate_application_name()` | 1976 | Generate Application Name | `$APPLICATION_NAME, $fullname` |
+| `generate_printer_friendly()` | 2001 | Generate HTML to add Printer Friendly Link | `$_SERVER, $MENU_ENABLED, $SCRIPT, $show_printer` |
+| `generate_refresh_meta()` | 2031 | Generate Refresh Meta Tag | `$AUTO_REFRESH, $AUTO_REFRESH_TIME, $REQUEST_URI` |
+| `get_all_dates()` | 2067 | Returns all the dates a specific event will fall on accounting for the repeating | `$byday_names, $byday_values, $CONFLICT_REPEAT_MONTHS` |
+| `get_byday()` | 2400 | Get the dates the correspond to the byday values | `$byday_values` |
+| `get_bymonthday()` | 2492 | Get the dates the correspond to the bymonthday values | — |
+| `get_categories_by_id()` | 2528 | Get categories for a given event id Global categories are changed to negative numbers | `$login` |
+| `get_category_icon_url()` | 5027 | Get the HTML for the category icons | `$categories` |
+| `get_entries()` | 2563 | Gets all the events for a specific date | `$events` |
+| `get_event_count_for_user()` | 2952 | _(undocumented)_ | — |
+| `get_groups()` | 2589 | Gets all the groups a user is authorized to see | `$GROUPS_ENABLED, $is_admin, $is_assistant, $is_nonuser_admin, $login, $NONUSER_PREFIX, $PUBLIC_ACCESS_FULLNAME, $USER_SEES_ONLY_HIS_GROUPS` |
+| `get_last_view()` | 2669 | Gets the last page stored using {@link remember_this_view()} | — |
+| `get_mcp_rate_limit()` | 6912 | _(undocumented)_ | — |
+| `get_mcp_tool_schema()` | 7227 | Returns the inputSchema for a single MCP tool | — |
+| `get_my_nonusers()` | 2699 | Gets a list of nonusers | `$GROUPS_ENABLED, $is_admin, $is_nonuser, $is_nonuser_admin, $login, $my_nonuser_array, $my_user_array, $PUBLIC_ACCESS, $PUBLIC_ACCESS_FULLNAME, $USER_SEES_ONLY_HIS_GROUPS, $USER_SORT_ORDER` |
+| `get_my_users()` | 2807 | Gets a list of users | `$GROUPS_ENABLED, $is_admin, $is_nonuser, $is_nonuser_admin, $login, $my_user_array, $USER_SEES_ONLY_HIS_GROUPS, $USER_SORT_ORDER` |
+| `get_nonuser_cals()` | 2900 | Gets a list of nonuser calendars and return info in an array | `$is_admin, $USER_SORT_ORDER` |
+| `get_plugin_list()` | 3081 | Gets the list of active plugins | `$error` |
+| `get_pref_setting()` | 3120 | Gets a preference setting for the specified user | — |
+| `get_preferred_view()` | 3156 | Gets user's preferred view | `$ALLOW_VIEW_OTHER, $is_admin, $STARTVIEW, $thisdate, $views` |
+| `get_remote_calendar_last_checked()` | 2979 | _(undocumented)_ | — |
+| `get_remote_calendar_last_md5()` | 2991 | _(undocumented)_ | — |
+| `get_remote_calendar_last_update()` | 2967 | _(undocumented)_ | — |
+| `get_repeating_entries()` | 3223 | Gets all the repeating events for the specified date | `$repeated_events` |
+| `get_site_extra_fields()` | 6539 | Gets any site-specific fields for an entry that are stored in the database in the webcal_site_extras table | — |
+| `get_site_extras_names()` | 6566 | Extract the names of all site_extras | `$site_extras` |
+| `get_tasks()` | 3249 | Gets all the tasks for a specific date | `$tasks` |
+| `get_user_plugin_list()` | 3281 | Get plugins available to the current user | — |
+| `get_users_event_ids()` | 3296 | Get event ids for all events this user is a participant | — |
+| `get_web_browser()` | 3321 | Identify user's browser | — |
+| `get_weekday_before()` | 3347 | Gets the previous weekday of the week containing the specified date | `$DISPLAY_WEEKENDS, $WEEK_START, $weekday_names` |
+| `getMoonPhases()` | 3398 | Get the moonphases for a given year and month | `$DISPLAY_MOON_PHASES` |
+| `getOverLap()` | 3431 | Calculate event rollover to next day and add partial event as needed | `$DISABLE_CROSSDAY_EVENTS, $result` |
+| `getReminders()` | 3495 | Get the reminder data for a given entry id | — |
+| `getServerUrl()` | 4072 | _(undocumented)_ | `$SERVER_URL, $HTTP_HOST, $REQUEST_URI` |
+| `getShortTime()` | 3565 | Remove :00 from times based on $DISPLAY_MINUTES value | `$DISPLAY_MINUTES` |
+| `gregorianToISO()` | 3587 | Converts from Gregorian Year-Month-Day to ISO YearNumber-WeekNumber-WeekDay | `$WEEK_START` |
+| `harden_php_session()` | 6694 | Apply secure parameters to the PHP session cookie before session_start() | — |
+| `hextoint()` | 3656 | Converts a hexadecimal digit to an integer | — |
+| `html2rgb()` | 6623 | _(undocumented)_ | — |
+| `html_for_event_day_at_a_glance()` | 3691 | Generates the HTML for an event to be viewed in the day-at-glance (day | `$ALLOW_HTML_DESCRIPTION, $categories, $DISPLAY_DESC_PRINT_DAY, $DISPLAY_END_TIMES, $first_slot, $hour_arr, $last_slot, $layers, $login, $PHP_SELF, $rowspan, $rowspan_arr` |
+| `html_for_event_week_at_a_glance()` | 3848 | Generates the HTML for an event to be viewed in the week-at-glance (week | `$categories, $DISPLAY_ICONS, $DISPLAY_TZ, $eventinfo, $first_slot, $hour_arr, $is_assistant, $is_nonuser_admin, $last_slot, $layers, $login, $PHP_SELF, $rowspan, $rowspan_arr, $TIME_SPACER, $user` |
+| `html_to_8bits()` | 4013 | Converts HTML entities in 8bit | — |
+| `is_mcp_available()` | 6922 | Checks if MCP SDK dependencies are available | — |
+| `is_mcp_enabled()` | 6859 | _(undocumented)_ | — |
+| `is_mcp_write_enabled()` | 6907 | Check if MCP write access is enabled | — |
+| `is_system_only_setting()` | 7925 | Whether a setting name is an administrator-only system setting that a user preference (webcal_user_pref) must… | — |
+| `is_weekend()` | 4026 | Determine if date is a weekend | `$WEEKEND_START` |
+| `isLeapYear()` | 4056 | Is this a leap year? | — |
+| `isSecure()` | 6663 | Is the current connection using HTTPS rather than HTTP? | — |
+| `load_global_settings()` | 4127 | Loads default system settings (which can be updated via admin | `$_SERVER, $APPLICATION_NAME, $FONTS, $HTTP_HOST, $LANGUAGE, $REQUEST_URI, $SERVER_PORT, $SERVER_URL` |
+| `load_nonuser_preferences()` | 4231 | Loads nonuser preferences from the webcal_user_pref table if on a nonuser admin page | `$DATE_FORMAT, $DATE_FORMAT_MD, $DATE_FORMAT_MY, $prefarray` |
+| `load_remote_calendar()` | 3025 | Load or reload a remote calendar if and only if it has been modified since the last time it was imported | `$calUser, $count_suc, $error_num, $errormsg, $importMd5, $login, $numDeleted` |
+| `load_settings()` | 6842 | Load system settings into an array | — |
+| `load_template()` | 4279 | Returns a custom header, stylesheet or trailer | `$ALLOW_EXTERNAL_HEADER, $ALLOW_USER_HEADER, $ALLOW_EXTERNAL_HEADER_PHP` |
+| `load_user_categories()` | 4359 | Loads current user's category info and stuff it into category global variable | `$categories, $CATEGORIES_ENABLED, $is_admin, $is_assistant, $login, $user` |
+| `load_user_layers()` | 4401 | Loads current user's layer info into layer global variable | `$ALLOW_VIEW_OTHER, $layers, $LAYERS_STATUS, $login` |
+| `load_user_preferences()` | 4442 | Loads the current user's preferences as global variables from the webcal_user_pref table | `$ALLOW_COLOR_CUSTOMIZATION, $browser, $DATE_FORMAT, $DATE_FORMAT_MD, $DATE_FORMAT_MY, $DATE_FORMAT_TASK, $has_boss, $is_assistant, $is_nonuser, $is_nonuser_admin, $lang_file, $LANGUAGE, $login, $prefarray, $user, $views` |
 | `login_recent_failure_count()` | 139 | Count recent failed login attempts for a given login name | — |
-| `mcp_datetime_to_min()` | 7490 | Convert a GMT date/time to an absolute minute count, for interval math in the availability/conflict tools | — |
-| `mcp_dispatch_request()` | 7564 | Dispatch a decoded JSON-RPC request to the appropriate MCP method and build the JSON-RPC response array | — |
-| `mcp_find_conflicts()` | 7517 | Return the subset of $events that overlaps the proposed [start,end) interval | — |
-| `mcp_gmt_to_local()` | 7254 | Convert a stored event date/time to a viewing user's local timezone | — |
-| `mcp_initialize_result()` | 6965 | Returns the MCP "initialize" result payload (protocol version, server capabilities and server info) | — |
-| `mcp_intervals_overlap()` | 7505 | Whether two half-open intervals [s1,e1) and [s2,e2) overlap | — |
-| `mcp_list_tools()` | 6987 | Returns the MCP tool definitions (name, description, inputSchema) advertised by the server's tools/list respo… | — |
-| `mcp_merge_intervals()` | 7533 | Merge a list of [start,end] intervals into sorted, non-overlapping busy blocks | — |
-| `mcp_rrule_to_repeat_columns()` | 7446 | Map validated RRULE parts to webcal_entry_repeats column values, matching how xcal | — |
-| `mcp_run_stdio_loop()` | 7693 | Runs the MCP STDIO transport loop | — |
-| `mcp_shift_date()` | 7290 | Shift a YYYYMMDD date string by a whole number of days | — |
-| `mcp_validate_rrule()` | 7319 | Validate a client-supplied RRULE against the subset WebCalendar can store and correctly expand (see the sched… | — |
-| `month_name()` | 4575 | Returns the either the full name or the abbreviation of the specified month | `$lang` |
-| `nonuser_load_variables()` | 4637 | Loads nonuser variables (login, firstname, etc | `$error, $nuloadtmp_email` |
-| `pref_resolve_target()` | 7803 | Resolve whose preferences pref | — |
-| `print_category_menu()` | 4674 | Prints dropdown HTML for categories | `$CATEGORIES_ENABLED, $categories, $login, $user` |
-| `print_checkbox()` | 4724 | Generates HTML for checkbox form controls | `$prefarray, $s, $SCRIPT` |
-| `print_color_input_html()` | 4772 | Generates color input type, now supported in HTML | `$prefarray, $s, $SCRIPT` |
-| `print_date_entries()` | 4813 | Prints all the calendar entries for the specified user for the specified date | `$cat_id, $DISPLAY_TASKS_IN_GRID, $DISPLAY_UNAPPROVED, $events, $is_admin, $is_nonuser, $login, $PUBLIC_ACCESS, $PUBLIC_ACCESS_CAN_ADD, $readonly, $tasks, $WEEK_START` |
-| `print_day_at_a_glance()` | 4896 | Prints all the calendar entries for the specified user for the specified date in day-at-a-glance format | `$CELLBG, $DISPLAY_TASKS_IN_GRID, $DISPLAY_UNAPPROVED, $first_slot, $hour_arr, $last_slot, $rowspan, $rowspan_arr, $TABLEBG, $THBG, $THFG, $TIME_SLOTS, $today, $TODAYCELLBG, $WORK_DAY_END_HOUR, $WORK_DAY_START_HOUR` |
-| `print_entry()` | 5037 | Prints the HTML for one event in the month view | `$categories, $DISPLAY_END_TIMES, $DISPLAY_LOCATION, $DISPLAY_TASKS_IN_GRID, $eventinfo, $is_assistant, $is_nonuser_admin, $layers, $login, $PHP_SELF, $TIME_SPACER, $user` |
-| `print_error()` | 5183 | Generate standardized error message | — |
-| `print_error_box()` | 6602 | _(undocumented)_ | — |
-| `print_error_header()` | 5192 | An h2 header error message | — |
-| `print_not_auth()` | 5206 | Generate standardized Not Authorized message | — |
-| `print_radio()` | 5224 | Generates HTML for radio buttons | `$prefarray, $s, $SCRIPT` |
-| `print_success()` | 5268 | Generate standardized Success message | — |
-| `print_timezone_select_html()` | 5285 | Prints Timezone select for use on forms | — |
-| `query_events()` | 5366 | Reads events visible to a user | `$db_connection_info, $jumpdate, $layers, $login, $max_until, $OVERRIDE_PUBLIC_TEXT, $OVERRIDE_PUBLIC, $PUBLIC_ACCESS_DEFAULT_VISIBLE, $result, $SHOW_CANCELED_EVENTS, $thismonth, $thisyear` |
-| `read_events()` | 5665 | Reads all the events for a user for the specified range of dates | `$login` |
-| `read_repeated_events()` | 5704 | Reads all the repeated events for a user | `$jumpdate, $login, $max_until` |
-| `read_tasks()` | 5735 | Reads all the tasks for a user with due date within the specified date range | — |
-| `remember_this_view()` | 5754 | Generates a cookie that saves the last calendar view | `$REQUEST_URI` |
-| `reminder_web_trigger_allowed()` | 6886 | Decides whether an HTTP request may run the reminder script | — |
-| `reminder_web_trigger_presented_token()` | 6863 | Reads the reminder web-trigger token presented with an HTTP request | — |
-| `remote_calendar_edit_allowed()` | 7779 | Whether $login may edit/delete/repoint a remote (nonuser) calendar | — |
-| `rgb2html()` | 6633 | _(undocumented)_ | — |
-| `safe_return_path()` | 7949 | Constrain a return_path to a safe, same-origin relative page reference | — |
-| `send_doctype()` | 5776 | This just sends the DOCTYPE used in a lot of places in the code | `$charset, $lang, $LANGUAGE` |
-| `send_http_login()` | 5800 | Sends an HTTP login request to the browser and stops execution | `$lang_file` |
-| `send_no_cache_header()` | 5833 | Sends HTTP headers that tell the browser not to cache this page | — |
-| `send_to_preferred_view()` | 5851 | Sends a redirect to the user's preferred view | — |
-| `sendCookie()` | 6660 | _(undocumented)_ | — |
-| `set_env()` | 5863 | Set an environment variable if system allows it | `$tzInitSet, $tzOffset` |
-| `set_today()` | 5912 | Determines what the day is and sets it globally | `$day, $month, $thisdate, $thisday, $thismonth, $thisyear, $today, $year` |
-| `site_extras_for_popup()` | 6582 | Generates the HTML used in an event popup for the site_extras fields | `$SITE_EXTRAS_IN_POPUP` |
-| `sort_events()` | 5936 | Sorts the combined event arrays by timestamp then name | — |
-| `sort_events_insensitive()` | 5957 | Sorts the combined event arrays by timestamp then name (case insensitive) | — |
-| `sort_users()` | 5975 | Sort user array based on $USER_SORT_ORDER | `$USER_SORT_ORDER` |
-| `template_edit_allowed()` | 7856 | Whether $login may edit the custom template (header/script/trailer) owned by $user | — |
-| `template_external_file()` | 7886 | Resolve an external header/trailer/stylesheet file to a real path, or false | — |
-| `time_to_minutes()` | 5998 | Converts a time format HHMMSS (like 130000 for 1PM) into number of minutes past midnight | — |
-| `times_overlap()` | 6012 | Checks to see if two events overlap | — |
-| `update_import_check_date()` | 2997 | _(undocumented)_ | — |
-| `update_status()` | 6045 | Updates event status and logs activity | `$error, $login` |
-| `update_webcalendar_version_in_db()` | 6762 | Updates the WebCalendar version in the database and logs the update activity | `$user` |
-| `upgrade_requires_db_changes()` | 6711 | Determines if a software upgrade requires database changes based on the database type and version range | `$updates` |
-| `url_origin()` | 1692 | Get the request origin | — |
-| `user_get_boss_list()` | 6310 | Gets a list of an assistant's boss from the webcal_asst table | `$bosstemp_fullname` |
-| `user_has_boss()` | 6337 | Is this user an assistant? | — |
-| `user_is_assistant()` | 6283 | Is this user an assistant of this boss? | — |
-| `user_is_nonuser_admin()` | 6092 | Checks the webcal_nonuser_cals table to determine if the user is the administrator for the nonuser calendar | — |
-| `user_is_participant()` | 6106 | Determine if the specified user is a participant in the event | — |
-| `validate_domain()` | 6134 | Checks to see if user's IP in in the IP Domain specified by the /includes/blacklist | `$SELF_REGISTRATION_BLACKLIST` |
-| `validate_mcp_token()` | 6782 | Validates an MCP API token and returns the associated user login | — |
-| `weekday_name()` | 6196 | Returns either the full name or the abbreviation of the day | `$lang` |
+| `mcp_datetime_to_min()` | 7499 | Convert a GMT date/time to an absolute minute count, for interval math in the availability/conflict tools | — |
+| `mcp_dispatch_request()` | 7573 | Dispatch a decoded JSON-RPC request to the appropriate MCP method and build the JSON-RPC response array | — |
+| `mcp_find_conflicts()` | 7526 | Return the subset of $events that overlaps the proposed [start,end) interval | — |
+| `mcp_gmt_to_local()` | 7263 | Convert a stored event date/time to a viewing user's local timezone | — |
+| `mcp_initialize_result()` | 6974 | Returns the MCP "initialize" result payload (protocol version, server capabilities and server info) | — |
+| `mcp_intervals_overlap()` | 7514 | Whether two half-open intervals [s1,e1) and [s2,e2) overlap | — |
+| `mcp_list_tools()` | 6996 | Returns the MCP tool definitions (name, description, inputSchema) advertised by the server's tools/list respo… | — |
+| `mcp_merge_intervals()` | 7542 | Merge a list of [start,end] intervals into sorted, non-overlapping busy blocks | — |
+| `mcp_rrule_to_repeat_columns()` | 7455 | Map validated RRULE parts to webcal_entry_repeats column values, matching how xcal | — |
+| `mcp_run_stdio_loop()` | 7702 | Runs the MCP STDIO transport loop | — |
+| `mcp_shift_date()` | 7299 | Shift a YYYYMMDD date string by a whole number of days | — |
+| `mcp_validate_rrule()` | 7328 | Validate a client-supplied RRULE against the subset WebCalendar can store and correctly expand (see the sched… | — |
+| `month_name()` | 4584 | Returns the either the full name or the abbreviation of the specified month | `$lang` |
+| `nonuser_load_variables()` | 4646 | Loads nonuser variables (login, firstname, etc | `$error, $nuloadtmp_email` |
+| `pref_resolve_target()` | 7812 | Resolve whose preferences pref | — |
+| `print_category_menu()` | 4683 | Prints dropdown HTML for categories | `$CATEGORIES_ENABLED, $categories, $login, $user` |
+| `print_checkbox()` | 4733 | Generates HTML for checkbox form controls | `$prefarray, $s, $SCRIPT` |
+| `print_color_input_html()` | 4781 | Generates color input type, now supported in HTML | `$prefarray, $s, $SCRIPT` |
+| `print_date_entries()` | 4822 | Prints all the calendar entries for the specified user for the specified date | `$cat_id, $DISPLAY_TASKS_IN_GRID, $DISPLAY_UNAPPROVED, $events, $is_admin, $is_nonuser, $login, $PUBLIC_ACCESS, $PUBLIC_ACCESS_CAN_ADD, $readonly, $tasks, $WEEK_START` |
+| `print_day_at_a_glance()` | 4905 | Prints all the calendar entries for the specified user for the specified date in day-at-a-glance format | `$CELLBG, $DISPLAY_TASKS_IN_GRID, $DISPLAY_UNAPPROVED, $first_slot, $hour_arr, $last_slot, $rowspan, $rowspan_arr, $TABLEBG, $THBG, $THFG, $TIME_SLOTS, $today, $TODAYCELLBG, $WORK_DAY_END_HOUR, $WORK_DAY_START_HOUR` |
+| `print_entry()` | 5046 | Prints the HTML for one event in the month view | `$categories, $DISPLAY_END_TIMES, $DISPLAY_LOCATION, $DISPLAY_TASKS_IN_GRID, $eventinfo, $is_assistant, $is_nonuser_admin, $layers, $login, $PHP_SELF, $TIME_SPACER, $user` |
+| `print_error()` | 5192 | Generate standardized error message | — |
+| `print_error_box()` | 6611 | _(undocumented)_ | — |
+| `print_error_header()` | 5201 | An h2 header error message | — |
+| `print_not_auth()` | 5215 | Generate standardized Not Authorized message | — |
+| `print_radio()` | 5233 | Generates HTML for radio buttons | `$prefarray, $s, $SCRIPT` |
+| `print_success()` | 5277 | Generate standardized Success message | — |
+| `print_timezone_select_html()` | 5294 | Prints Timezone select for use on forms | — |
+| `query_events()` | 5375 | Reads events visible to a user | `$db_connection_info, $jumpdate, $layers, $login, $max_until, $OVERRIDE_PUBLIC_TEXT, $OVERRIDE_PUBLIC, $PUBLIC_ACCESS_DEFAULT_VISIBLE, $result, $SHOW_CANCELED_EVENTS, $thismonth, $thisyear` |
+| `read_events()` | 5674 | Reads all the events for a user for the specified range of dates | `$login` |
+| `read_repeated_events()` | 5713 | Reads all the repeated events for a user | `$jumpdate, $login, $max_until` |
+| `read_tasks()` | 5744 | Reads all the tasks for a user with due date within the specified date range | — |
+| `remember_this_view()` | 5763 | Generates a cookie that saves the last calendar view | `$REQUEST_URI` |
+| `reminder_web_trigger_allowed()` | 6895 | Decides whether an HTTP request may run the reminder script | — |
+| `reminder_web_trigger_presented_token()` | 6872 | Reads the reminder web-trigger token presented with an HTTP request | — |
+| `remote_calendar_edit_allowed()` | 7788 | Whether $login may edit/delete/repoint a remote (nonuser) calendar | — |
+| `rgb2html()` | 6642 | _(undocumented)_ | — |
+| `safe_return_path()` | 7958 | Constrain a return_path to a safe, same-origin relative page reference | — |
+| `send_doctype()` | 5785 | This just sends the DOCTYPE used in a lot of places in the code | `$charset, $lang, $LANGUAGE` |
+| `send_http_login()` | 5809 | Sends an HTTP login request to the browser and stops execution | `$lang_file` |
+| `send_no_cache_header()` | 5842 | Sends HTTP headers that tell the browser not to cache this page | — |
+| `send_to_preferred_view()` | 5860 | Sends a redirect to the user's preferred view | — |
+| `sendCookie()` | 6669 | _(undocumented)_ | — |
+| `set_env()` | 5872 | Set an environment variable if system allows it | `$tzInitSet, $tzOffset` |
+| `set_today()` | 5921 | Determines what the day is and sets it globally | `$day, $month, $thisdate, $thisday, $thismonth, $thisyear, $today, $year` |
+| `site_extras_for_popup()` | 6591 | Generates the HTML used in an event popup for the site_extras fields | `$SITE_EXTRAS_IN_POPUP` |
+| `sort_events()` | 5945 | Sorts the combined event arrays by timestamp then name | — |
+| `sort_events_insensitive()` | 5966 | Sorts the combined event arrays by timestamp then name (case insensitive) | — |
+| `sort_users()` | 5984 | Sort user array based on $USER_SORT_ORDER | `$USER_SORT_ORDER` |
+| `template_edit_allowed()` | 7865 | Whether $login may edit the custom template (header/script/trailer) owned by $user | — |
+| `template_external_file()` | 7895 | Resolve an external header/trailer/stylesheet file to a real path, or false | — |
+| `time_to_minutes()` | 6007 | Converts a time format HHMMSS (like 130000 for 1PM) into number of minutes past midnight | — |
+| `times_overlap()` | 6021 | Checks to see if two events overlap | — |
+| `update_import_check_date()` | 3006 | _(undocumented)_ | — |
+| `update_status()` | 6054 | Updates event status and logs activity | `$error, $login` |
+| `update_webcalendar_version_in_db()` | 6771 | Updates the WebCalendar version in the database and logs the update activity | `$user` |
+| `upgrade_requires_db_changes()` | 6720 | Determines if a software upgrade requires database changes based on the database type and version range | `$updates` |
+| `url_origin()` | 1701 | Get the request origin | — |
+| `user_get_boss_list()` | 6319 | Gets a list of an assistant's boss from the webcal_asst table | `$bosstemp_fullname` |
+| `user_has_boss()` | 6346 | Is this user an assistant? | — |
+| `user_is_assistant()` | 6292 | Is this user an assistant of this boss? | — |
+| `user_is_nonuser_admin()` | 6101 | Checks the webcal_nonuser_cals table to determine if the user is the administrator for the nonuser calendar | — |
+| `user_is_participant()` | 6115 | Determine if the specified user is a participant in the event | — |
+| `validate_domain()` | 6143 | Checks to see if user's IP in in the IP Domain specified by the /includes/blacklist | `$SELF_REGISTRATION_BLACKLIST` |
+| `validate_mcp_token()` | 6791 | Validates an MCP API token and returns the associated user login | — |
+| `weekday_name()` | 6205 | Returns either the full name or the abbreviation of the day | `$lang` |
 
 ## `includes/dbi4php.php`
 
