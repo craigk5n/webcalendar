@@ -57,6 +57,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Serbian translation placeholders are restored (surfaced in #515).
+  `translations/Serbian.txt` had been machine-transliterated into Cyrillic,
+  which also converted the literal `XXX`/`YYY`/`ZZZ`/`AAA` substitution tokens
+  that `translate()` fills in at runtime (into `КСКСКС`/`ГГГ`/`ЗЗЗ`/`ААА`), so
+  every Serbian string carrying a value — error messages, the timezone notice,
+  reminder text — displayed the mangled token instead of the value. All 96
+  affected lines are repaired, keyed off the English source so genuine
+  acronyms (`URL`, `SQL`, `CAPTCHA`) were left intact.
 - HTTP authentication (`use_http_auth`) works again (issue #829). Two defects
   broke it: `do_config()` declared the `$use_http_auth` global but never
   assigned it from the settings, so the HTTP-auth login path was never taken;

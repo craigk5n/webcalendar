@@ -58,7 +58,7 @@
 # Page: about.php
 #
 Title: ВебЦалендар
-version XXX: верзија КСКСКС
+version XXX: верзија XXX
 WebCalendar is a PHP application used to maintain a calendar for a single user or an internet / intranet group of users. It can also be configured as an event calendar.: ВебЦалендар је ПХП апликација која се користи за одржавање календара за једног корисника или Интернет / интранет групу корисника. Такође се може конфигурисати као календар догађаја.
 Credits: Кредити
 About: О томе
@@ -66,7 +66,7 @@ OK: У реду
 ########################################
 # Page: access.php
 #
-Database error XXX.: Грешка базе података: КСКСКС.
+Database error XXX.: Грешка базе података: XXX.
 DEFAULT CONFIGURATION: КОНФИГУРАЦИЈА ПО ЗАДАТКУ
 Go: Иди
 Save: сачувати
@@ -102,16 +102,16 @@ Previous: Претходна
 ########################################
 # Page: add_entry.php
 #
-Event XXX is already on your calendar.: Догађај КСКСКС је већ на вашем календару.
-Invalid entry id XXX.: Неважећи ИД уноса: „КСКСКС“.
-a XXX event may not be added to your calendar: Ово је КСКСКС догађај и можда неће бити додан у ваш календар.
+Event XXX is already on your calendar.: Догађај XXX је већ на вашем календару.
+Invalid entry id XXX.: Неважећи ИД уноса: „XXX“.
+a XXX event may not be added to your calendar: Ово је XXX догађај и можда неће бити додан у ваш календар.
 confidential: поверљиво
 private: приватни
-Error adding event XXX.: Грешка при додавању догађаја: КСКСКС.
+Error adding event XXX.: Грешка при додавању догађаја: XXX.
 ########################################
 # Page: admin.php
 #
-Invalid setting name XXX.: Неважеће име подешавања „КСКСКС“.
+Invalid setting name XXX.: Неважеће име подешавања „XXX“.
 Select: Изаберите
 Day: Дан
 Week: Недеља
@@ -147,14 +147,14 @@ Help: Помоћ
 System options: Опције система
 app-name-help: Одређује име апликације која ће се појавити на насловној траци прегледача за све странице и на страници за пријављивање. Вредност коју овде наведете тражиће се у датотеци превода, што вам омогућава да наведете различите наслове за различите језике.
 Application Name: Назив апликације
-Translated Name (XXX): Преведено име (КСКСКС)
+Translated Name (XXX): Преведено име (XXX)
 server-url-help: Наводи основни УРЛ за апликацију. Ово ће бити укључено приликом слања подсетника и обавештења путем е-поште.
 Server URL: УРЛ сервера
 home-url-help: Одређује почетни УРЛ за апликацију. Ово може бити апсолутно или релативно
 Home URL: Почетна УРЛ адреса
 language-help: Одређује који језик користити.
 Language: Језик
-Your browser default language is XXX.: Задани језик прегледача је „КСКСКС“.
+Your browser default language is XXX.: Задани језик прегледача је „XXX“.
 Allow user to use themes: Дозволи кориснику да користи теме
 themes-help: Омогућава масовно ажурирање поставки конфигурације. Мале налепнице су само корисничке преф.
 Themes: Теме
@@ -334,7 +334,7 @@ categories-enabled-help: Омогућава подршку за категори
 Categories enabled: Категорије су омогућене
 icon_upload-enabled-help: Ако је омогућено, корисници могу да отпремају иконе категорија
 Category Icon Upload enabled: Отпремање иконе категорије омогућено
-Requires XXX folder to exist.: (Потребан је КСКСКС директоријум да постоји.)
+Requires XXX folder to exist.: (Потребан је XXX директоријум да постоји.)
 display-tasks-help: Прикажите мали прозор задатка на месечном и дневном календару
 Display small task list: Прикажи малу листу задатака
 display-tasks-in-grid-help: Прикажите задатке у календарима заједно са догађајима
@@ -424,9 +424,9 @@ Administrative Tools: Административни алати
 ########################################
 # Page: ajax.php
 #
-Duplicate Name XXX: Дупликат имена: „КСКСКС“.
-Username XXX already exists.: Корисничко име „КСКСКС“ већ постоји.
-Email address XXX already exists.: Адреса е-поште „КСКСКС“ већ постоји.
+Duplicate Name XXX: Дупликат имена: „XXX“.
+Username XXX already exists.: Корисничко име „XXX“ већ постоји.
+Email address XXX already exists.: Адреса е-поште „XXX“ већ постоји.
 ########################################
 # Page: approve_entry.php
 #
@@ -434,14 +434,14 @@ Additional Comments (optional): Додатни коментари (опцион�
 Approve and Send: Одобри и пошаљи
 Approve and Exit: Одобри и изађи
 (Your comments will be emailed to the event creator.): (Ваши коментари ће се послати е-поштом творцу догађаја.)
-Hello, XXX.: Здраво, КСКСКС.
-XXX has approved an appointment and added comments.: Заказани састанак је одобрен, а КСКСКС је додао коментаре.
-Subject XXX: Предмет: „КСКСКС“.
-Description XXX: Опис: "КСКСКС".
-Date XXX: Датум: КСКСКС
-Time XXX: Време: КСКСКС
-Comments XXX: Коментари: КСКСКС
-Approved w/Comments by XXX.: Одобрено са коментарима: КСКСКС.
+Hello, XXX.: Здраво, XXX.
+XXX has approved an appointment and added comments.: Заказани састанак је одобрен, а XXX је додао коментаре.
+Subject XXX: Предмет: „XXX“.
+Description XXX: Опис: "XXX".
+Date XXX: Датум: XXX
+Time XXX: Време: XXX
+Comments XXX: Коментари: XXX
+Approved w/Comments by XXX.: Одобрено са коментарима: XXX.
 ########################################
 # Page: assistant_edit.php
 #
@@ -454,7 +454,7 @@ Unknown error.: Непозната грешка.
 ########################################
 # Page: availability.php
 #
-Program Error No XXX specified!: Грешка програма: Није наведен КСКСКС!
+Program Error No XXX specified!: Грешка програма: Није наведен XXX!
 user: корисник
 year: године
 month: месец дана
@@ -540,7 +540,7 @@ am: сам
 ########################################
 # Page: del_entry.php
 #
-XXX has canceled an appointment.: КСКСКС је отказао састанак.
+XXX has canceled an appointment.: XXX је отказао састанак.
 ########################################
 # Page: doc.php
 #
@@ -569,8 +569,8 @@ hour ahead of you: сат испред вас
 hour behind you: сат иза вас
 hours ahead of you: сати испред вас
 hours behind you: сати иза вас
-XXX is in a different timezone (ahead): (КСКСКС је у другој временској зони; ГГГ је испред вас. <бр> & нбсп; ЗЗЗ)
-XXX is in a different timezone (behind): (КСКСКС је у другој временској зони; ГГГ је иза вас. <бр> & нбсп; ЗЗЗ)
+XXX is in a different timezone (ahead): (XXX је у другој временској зони; YYY је испред вас. <бр> & нбсп; ZZZ)
+XXX is in a different timezone (behind): (XXX је у другој временској зони; YYY је иза вас. <бр> & нбсп; ZZZ)
 Time entered here is based on your Timezone.: Овде унето време заснива се на вашој временској зони.
 Edit Entry: Измена уноса
 Details: Детаљи
@@ -666,14 +666,14 @@ You are not authorized to edit this entry.: Нисте овлашћени за �
 ########################################
 # Page: edit_entry_handler.php
 #
-XXX has made a new appointment.: КСКСКС је заказао нови састанак.
-XXX has updated an appointment.: КСКСКС је ажурирао састанак.
+XXX has made a new appointment.: XXX је заказао нови састанак.
+XXX has updated an appointment.: XXX је ажурирао састанак.
 Security violation!: Кршење безбедности!
 You must enter the anti-spam text on the previous page.: Текст за заштиту од нежељене поште морате унети на претходну страницу.
 The following conflicts with the suggested time: Следећи сукоби са предложеним временом
 User removed from participants list.: Корисник је уклоњен са листе учесника.
-Please look on XXX to accept or reject this appointment.: Погледајте КСКСКС да бисте прихватили или одбили овај састанак.
-Please look on XXX to view this appointment.: Молимо погледајте КСКСКС да бисте видели овај састанак.
+Please look on XXX to accept or reject this appointment.: Погледајте XXX да бисте прихватили или одбили овај састанак.
+Please look on XXX to view this appointment.: Молимо погледајте XXX да бисте видели овај састанак.
 Scheduling Conflict: Заказивање сукоба
 Your suggested time of: Ваше предложено време од
 conflicts with the following existing calendar entries: неусаглашеност са следећим постојећим уносима у календар
@@ -736,7 +736,7 @@ Next 60 days: Следећих 60 дана
 Next 90 days: Следећих 90 дана
 Next 180 days: Следећих 180 дана
 Next 365 days: Следећих 365 дана
-Invalid report id XXX.: Неважећи ИД извештаја: „КСКСКС“.
+Invalid report id XXX.: Неважећи ИД извештаја: „XXX“.
 Unnamed Report: Извештај без назива
 Add Report: Додај извештај
 Edit Report: Измени извештај
@@ -756,8 +756,8 @@ Are you sure you want to delete this report?: Да ли сте сигурни д
 ########################################
 # Page: edit_report_handler.php
 #
-No such report id XXX.: Нема таквог ИД-а извештаја: „КСКСКС“.
-Variable XXX not found.: Променљива КСКСКС није пронађена.
+No such report id XXX.: Нема таквог ИД-а извештаја: „XXX“.
+Variable XXX not found.: Променљива XXX није пронађена.
 ########################################
 # Page: edit_template.php
 #
@@ -842,7 +842,7 @@ colors-help: Све боје треба навести у хексадецима
 #
 Report Bug: Пријави Баг
 Please include all the information below when reporting a bug.: Молимо вас да укључите све информације у наставку када пријављујете грешку.
-Also, please use English rather than XXX.: Такође, користите енглески, а не КСКСКС.
+Also, please use English rather than XXX.: Такође, користите енглески, а не XXX.
 ########################################
 # Page: help_docs.php
 #
@@ -956,7 +956,7 @@ Enable layers: Омогући слојеве
 Layer: Слој
 Layers are currently disabled.: Слојеви су тренутно онемогућени.
 Layers are currently enabled.: Слојеви су тренутно омогућени.
-Click to modify layers settings for XXX: Кликните овде да бисте изменили поставке слојева за КСКСКС календар.
+Click to modify layers settings for XXX: Кликните овде да бисте изменили поставке слојева за XXX календар.
 Disable Layers: Онемогући слојеве
 Add layer: Додај слој
 Add Layer: Додај слој
@@ -979,7 +979,7 @@ Reject Selected: Одбаци одабрано
 Reject: Одбити
 Uncheck All: Поништите све
 View this entry: Погледајте овај унос
-No unapproved entries for XXX.: Нема неодобрених уноса за: „КСКСКС“.
+No unapproved entries for XXX.: Нема неодобрених уноса за: „XXX“.
 Unapproved Entries: Неодобрени уноси
 Approve this entry?: Одобрити овај унос?
 Reject this entry?: Одбити овај унос?
@@ -992,22 +992,22 @@ You must enter a login and password.: Морате да унесете кори�
 Save login via cookies so I dont have to login next time.: Сачувајте пријаву путем колачића да не бих морао да се пријављујем следећи пут
 Login: Пријавите се
 public: јавно
-Access XXX calendar: Приступите календару КСКСКС
+Access XXX calendar: Приступите календару XXX
 cookies-note: Напомена: Ова апликација захтева да колачићи буду омогућени.
 ########################################
 # Page: login.php
 #
-Illegal characters in login XXX.: Незаконити знакови у пријави КСКСКС.
+Illegal characters in login XXX.: Незаконити знакови у пријави XXX.
 Invalid login: Неважећа лозинка
-Activity login failure: Корисничко име: „КСКСКС“, ИП: „ГГГ“.
-Error XXX: Грешка: „КСКСКС“.
+Activity login failure: Корисничко име: „XXX“, ИП: „YYY“.
+Error XXX: Грешка: „XXX“.
 You have been logged out.: Ви сте излоговани.
 Access public calendar: Приступ јавном календару
 Not yet registered? Register here!: Још нисте регистровани? Региструјте овде!
 ########################################
 # Page: minical.php
 #
-No such nonuser calendar XXX.: Нема таквог неупотребљивог календара: „КСКСКС“.
+No such nonuser calendar XXX.: Нема таквог неупотребљивог календара: „XXX“.
 This Calendar is not Public.: Овај календар није јаван.
 ########################################
 # Page: nonusers.php
@@ -1051,7 +1051,7 @@ Delete all events before: Избришите све догађаје раниј�
 Purge deleted only: Чишћење само избрисано
 Preview delete: Преглед брисања
 Are you sure you want to delete events for: Да ли сте сигурни да желите да избришете догађаје за
-Records deleted from XXX: Записи избрисани из „КСКСКС“.
+Records deleted from XXX: Записи избрисани из „XXX“.
 ########################################
 # Page: register.php
 #
@@ -1060,9 +1060,9 @@ Username already exists.: Корисничко име већ постоји.
 Email address already exists.: Емаил адреса већ постоји.
 New user via self-registration.: Нови корисник путем саморегистрације.
 A new WebCalendar account has been set up for you.: За вас је постављен нови налог ВебЦалендар.
-Your username is XXX.: Ваше корисничко име је: "КСКСКС".
-Your password is XXX.: Ваша лозинка је: „КСКСКС“.
-Please visit XXX to log in and start using your account!: Посетите „КСКСКС“ да бисте се пријавили и почели да користите свој налог!
+Your username is XXX.: Ваше корисничко име је: "XXX".
+Your password is XXX.: Ваша лозинка је: „XXX“.
+Please visit XXX to log in and start using your account!: Посетите „XXX“ да бисте се пријавили и почели да користите свој налог!
 You may change your password after logging in the first time.: Лозинку можете променити након првог пријављивања.
 If you received this email in error: Ако сте ову поруку е-поште добили грешком и нисте се пријавили за налог ВебЦалендар, можете занемарити ово обавештење или одговорити кратком белешком
 Administrator: Администратор
@@ -1080,8 +1080,8 @@ Submit: прихвати
 #
 Continue: Настави
 (Your comments will be emailed to the other participants.): (Ваши коментари ће се послати осталим учесницима е-поштом.)
-XXX has rejected an appointment.: КСКСКС је одбио састанак.
-Rejected by XXX.: КСКСКС одбио.
+XXX has rejected an appointment.: XXX је одбио састанак.
+Rejected by XXX.: XXX одбио.
 ########################################
 # Page: remotes.php
 #
@@ -1127,26 +1127,26 @@ New Search: Нова претрага
 # Page: security_audit.php
 #
 list potential security issues: Информације у наставку наводе потенцијалне проблеме са вашом инсталацијом ВебЦалендар који би могли бити измењени како би ваша инсталација била сигурнија.
-For questions about WebCalendar security see the forums: За питања о било ком безбедносном питању ВебЦалендар, користите форуме ВебЦалендар хостоване на ГитХуб.цом; <бр> КСКСКС
+For questions about WebCalendar security see the forums: За питања о било ком безбедносном питању ВебЦалендар, користите форуме ВебЦалендар хостоване на ГитХуб.цом; <бр> XXX
 View your current PHP settings: Погледајте тренутна ПХП подешавања
 Security Issue: Безбедност питање
 Status: Статус
 Default admin user password: Подразумевана лозинка администратора
 You should change the password of the default admin user.: Требали бисте променити лозинку подразумеваног административног корисника.
-File permissions XXX: Дозволе за датотеке: КСКСКС
+File permissions XXX: Дозволе за датотеке: XXX
 item XXX should not be writable: Следећа ставка не сме бити записивана: <тт>XXX</тт>
-File exists XXX: Датотека постоји: „КСКСКС“
+File exists XXX: Датотека постоји: „XXX“
 Because you have email disabled, you should remove this file.: Пошто сте онемогућили е-пошту, требало би да уклоните ову датотеку.
-File location XXX: Локација датотеке: „КСКСКС“
-remove XXX if not using: Ако не користите датотеку „КСКСКС“, требало би да је избришете. Или га барем преместите у нови директоријум.
-System Settings XXX: Системска подешавања: „КСКСКС“
+File location XXX: Локација датотеке: „XXX“
+remove XXX if not using: Ако не користите датотеку „XXX“, требало би да је избришете. Или га барем преместите у нови директоријум.
+System Settings XXX: Системска подешавања: „XXX“
 consider enabling UAC: Можда бисте требали размислити о омогућавању контроле приступа корисника да бисте поставили корисничке привилегије.
 recommend approving new public events: Препоручујемо да се пријаве за све јавне догађаје одобре.
 recommend using CAPTCHA: ЦАПТЦХА се препоручује за заштиту аутоматских пријава догађаја.
 Database cache directory location: Локација директорија кеша базе података
 db cache should be inaccessible: Кеш базе података треба да се налази у директоријуму којем се не може приступити са УРЛ-ом.
-PHP Settings XXX: ПХП подешавања: „КСКСКС“
-recommend setting XXX Off: Препоручена поставка за „КСКСКС“ је Искључено.
+PHP Settings XXX: ПХП подешавања: „XXX“
+recommend setting XXX Off: Препоручена поставка за „XXX“ је Искључено.
 recommend setting allow_url_fopen Off: Препоручена поставка за „аллов_урл_фопен“ је Искључена када даљински календари нису омогућени.
 ########################################
 # Page: select_user.php
@@ -1228,8 +1228,8 @@ Edit repeating entry for all dates: Измените понављајући ун
 Delete repeating event for all dates: Избриши понављајући догађај за све датуме
 Edit entry for this date: Измените унос за овај датум
 Delete entry only for this date: Избриши унос само за овај датум
-Delete entry from calendar of XXX: Избриши унос из календара КСКСКС
-This will delete the entry from your XXX calendar.: Овим ћете избрисати унос из свог КСКСКС календара.
+Delete entry from calendar of XXX: Избриши унос из календара XXX
+This will delete the entry from your XXX calendar.: Овим ћете избрисати унос из свог XXX календара.
 boss: шеф '
 This will delete the entry from your boss calendar.: Ово ће избрисати ставку из календара вашег шефа.
 This will delete the entry from your calendar.: Овим ћете избрисати унос из календара.
@@ -1269,8 +1269,8 @@ Invalid function id: Неважећи ИД функције
 #
 Could not find settings.php file...: Не могу да пронађем датотеку „сеттингс.пхп“. <бр> Копирајте „сеттингс.пхп.ориг“ у „сеттингс.пхп“ и уредите је за своју веб локацију.
 Incomplete settings.php file...: Непотпуна датотека "сеттингс.пхп" ...
-Could not find XXX defined in...: Није могуће пронаћи „КСКСКС“ дефинисану у датотеци „сеттингс.пхп“.
-You must define XXX in: Морате да дефинишете „КСКСКС“ у датотеци „сеттингс.пхп“.
+Could not find XXX defined in...: Није могуће пронаћи „XXX“ дефинисану у датотеци „сеттингс.пхп“.
+You must define XXX in: Морате да дефинишете „XXX“ у датотеци „сеттингс.пхп“.
 ########################################
 # Page: includes/date_formats.php
 #
@@ -1280,16 +1280,16 @@ LANGUAGE DEFINED: ДЕФИНИСАН ЈЕЗИК
 ########################################
 # Page: includes/dbi4php.php
 #
-Error connecting to database XXX: Грешка при повезивању са базом података: „КСКСКС“.
+Error connecting to database XXX: Грешка при повезивању са базом података: „XXX“.
 db_type not defined.: дб_типе није дефинисан.
-invalid db_type XXX: неважећи дб_типе "" КСКСКС ".
+invalid db_type XXX: неважећи дб_типе "" XXX ".
 Cache cleared from previous SQL!: Кеш меморија је избрисана из претходног СКЛ-а!
 Error executing query.: Грешка при извршавању упита.
-Unfortunately, XXX is not implemented for YYY: Нажалост, „КСКСКС“ није примењен за (ГГГ).
+Unfortunately, XXX is not implemented for YYY: Нажалост, „XXX“ није примењен за (YYY).
 Unknown ODBC error.: Непозната ОДБЦ грешка.
-Error opening cache dir XXX.: Грешка при отварању директорија кеш меморије „КСКСКС“.
+Error opening cache dir XXX.: Грешка при отварању директорија кеш меморије „XXX“.
 delete: избрисати
-Cache error Could not XXX file YYY.: Грешка у кешу: Није могуће КСКСКС датотека „ГГГ“.
+Cache error Could not XXX file YYY.: Грешка у кешу: Није могуће XXX датотека „YYY“.
 ########################################
 # Page: includes/formvars.php
 #
@@ -1299,9 +1299,9 @@ Invalid data format for: Неважећи формат података за
 # Page: includes/functions.php
 #
 Error Type not set for activity log!: Грешка: Тип није постављен за евиденцију активности!
-This event is XXX.: Овај догађај је КСКСКС.
+This event is XXX.: Овај догађај је XXX.
 Conf.: Цонф.
-exceeds limit of XXX events per day: прелази ограничење од КСКСКС догађаја дневно
+exceeds limit of XXX events per day: прелази ограничење од XXX догађаја дневно
 on: на
 All Attendees: Сви присутни
 Busy: Заузет
@@ -1335,7 +1335,7 @@ Task_Title: Наслов
 Due: Због
 Task Name: Назив задатка
 Task Due Date: Рок за извршење задатка
-You have XXX unapproved entries: Имате КСКСКС неодобрених уноса
+You have XXX unapproved entries: Имате XXX неодобрених уноса
 Changes successfully saved: Промене су успешно сачуване
 Event: Догађај
 Action: поступак
@@ -1388,12 +1388,12 @@ Add N hours to: Додајте Н сати
 Subtract N hours from: Одузми Н сати од
 same as: исто као
 server time: време сервера
-Cannot read timezone file XXX.: Није могуће прочитати датотеку временске зоне: КСКСКС.
-Your current GMT offset is XXX hours.: Тренутно помицање ГМТ-а је КСКСКС сати.
+Cannot read timezone file XXX.: Није могуће прочитати датотеку временске зоне: XXX.
+Your current GMT offset is XXX hours.: Тренутно помицање ГМТ-а је XXX сати.
 Unauthorized: Неовлашћено
-Error approving event XXX.: Грешка при одобравању догађаја: КСКСКС.
-Error deleting event XXX.: Грешка при брисању догађаја: КСКСКС.
-Error rejecting event XXX.: Грешка при одбацивању догађаја: КСКСКС.
+Error approving event XXX.: Грешка при одобравању догађаја: XXX.
+Error deleting event XXX.: Грешка при брисању догађаја: XXX.
+Error rejecting event XXX.: Грешка при одбацивању догађаја: XXX.
 Sunday: Недеља
 Monday: Понедељак
 Tuesday: Уторак
@@ -2051,8 +2051,8 @@ Database Name: Назив базе података
 Full Path (no backslashes): Пуна путања (без косих црта)
 The password contains illegal characters.: Лозинка садржи недозвољене знакове.
 Error you must specify a Single-User Login: Грешка, морате навести пријаву за једног корисника
-Could not find XXX.: Није могуће пронаћи КСКСКС.
-Could not find XXX in DOM.: Није могуће пронаћи КСКСКС у ДОМ-у.
+Could not find XXX.: Није могуће пронаћи XXX.
+Could not find XXX in DOM.: Није могуће пронаћи XXX у ДОМ-у.
 ########################################
 # Page: includes/menu/index.php
 #
@@ -2080,7 +2080,7 @@ You must manually create database: Морате ручно креирати ба
 Single-User: Сингле-Усер
 Test Settings: Тест Сеттингс
 Timezone Conversion Successful: Конверзија временске зоне је успела
-WebCalendar Installation Wizard Step XXX: Чаробњак за инсталацију ВебЦалендар, корак КСКСКС
+WebCalendar Installation Wizard Step XXX: Чаробњак за инсталацију ВебЦалендар, корак XXX
 Password Accepted: Лозинка прихваћена
 Successful Login: Успешно пријављивање
 Password Incorrect: Лозинка нетачна
@@ -2098,10 +2098,10 @@ Password has been set: Лозинка је постављена.
 Connection Successful...: Повезивање је успело Идите на следећу страницу да бисте наставили инсталацију.
 Correct your entries or click the Create New...: Исправите своје уносе или кликните на дугме Направи ново да бисте наставили са инсталацијом.
 Correct your entries and try again.: Исправите своје уносе и покушајте поново.
-XXX does not exist: КСКСКС не постоји
-XXX is not writable: КСКСКС није за писање
+XXX does not exist: XXX не постоји
+XXX is not writable: XXX није за писање
 Error Converting Timezone: Грешка при претварању временске зоне
-Error Unable to write to file XXX.: Грешка Није могуће уписати у датотеку КСКСКС.
+Error Unable to write to file XXX.: Грешка Није могуће уписати у датотеку XXX.
 Please change the file permissions of this file.: Молимо промените дозволе за датотеку.
 Please change includes dir permission: Промените дозволе за датотеке у директоријуму "инцлудес" како бисте другим корисницима омогућили писање.
 Your settings have been saved.: Ваша подешавања су сачувана.
@@ -2142,7 +2142,7 @@ Server: Сервер
 Connection Persistence: Упорност везе
 All your database tables appear to be up...: Изгледа да су све ваше табеле базе података ажурне. Можете да пређете на следећу страницу и довршите подешавање ВебЦалендара.
 This appears to be a new installation...: Чини се да је ово нова инсталација. Ако ово није тачно, вратите се на претходну страницу и исправите своја подешавања.
-This appears to be an upgrade...: Чини се да је ово надоградња са верзије & нбсп; КСКСКС & нбсп; на & нбсп; ГГГ.
+This appears to be an upgrade...: Чини се да је ово надоградња са верзије & нбсп; XXX & нбсп; на & нбсп; YYY.
 The database requires some data input...: База података захтева одређени унос података Кликните Ажурирај базу података да бисте довршили надоградњу.
 In this section we will perform...: У овом одељку извршићемо промене како бисмо вашу базу података довели на потребан ниво. Ако користите потпуно подржану базу података, овај корак ће се аутоматски извршити за вас. Ако није, потребан СКЛ се може приказати и требали бисте бити у могућности да га исечете и налепите у прозор упита сервера базе података.
 No database actions are required.: Нису потребне акције базе података.
@@ -2177,7 +2177,7 @@ Launch WebCalendar: Покрените ВебЦалендар
 ########################################
 # Page: install/install_functions.php
 #
-Error updating table XXX: Грешка при ажурирању табеле „КСКСКС“: ГГГ.
+Error updating table XXX: Грешка при ажурирању табеле „XXX“: YYY.
 Conversion Successful: Конверзија успешна
 Perl script required: Ваша претходна верзија ВебЦалендар захтева покретање ПЕРЛ скрипте за претварање података. Покрените /тоолс/упграде_то_0.9.7.пл, а затим се вратите на ову страницу да бисте наставили.
 previous version requires updating several tables: Ваша претходна верзија ВебЦалендар-а захтева ажурирање неколико табела базе података.
@@ -2200,39 +2200,39 @@ Remote Calendars not enabled: Удаљени календари нису омо�
 # Page: tools/send_reminders.php
 #
 could not find event id: нисам могао да пронађем ИД догађаја
-could not find event id XXX in database.: нисам могао да пронађем ИД догађаја КСКСКС у бази података.
+could not find event id XXX in database.: нисам могао да пронађем ИД догађаја XXX у бази података.
 task: задатак
-This is a reminder for the XXX detailed below.: Ово је подсетник за КСКСКС који је детаљно описан у наставку.
+This is a reminder for the XXX detailed below.: Ово је подсетник за XXX који је детаљно описан у наставку.
 Percentage Complete: Проценат завршен
 Reminder: Подсетник
 ########################################
 # Page: ws/event_mod.php
 #
-Unsupported action XXX.: Неподржана радња: КСКСКС.
+Unsupported action XXX.: Неподржана радња: XXX.
 No event id specified.: Није наведен ИД догађаја.
 Not authorized (not admin).: Није овлашћен (није админ).
 ########################################
 # Page: ws/get_events.php
 #
-Checking for events for XXX from date YYY to date ZZZ.: Провера догађаја за КСКСКС од датума ИИИ до датума ЗЗЗ.
-Found XXX events in time range.: Пронашли смо КСКСКС догађаја у временском опсегу.
-Event id=XXX YYY at ZZZ on AAA.: ИД догађаја = КСКСКС „ГГГ“ на ЗЗЗ на ААА.
+Checking for events for XXX from date YYY to date ZZZ.: Провера догађаја за XXX од датума YYY до датума ZZZ.
+Found XXX events in time range.: Пронашли смо XXX догађаја у временском опсегу.
+Event id=XXX YYY at ZZZ on AAA.: ИД догађаја = XXX „YYY“ на ZZZ на AAA.
 ########################################
 # Page: ws/get_reminders.php
 #
-Allowing XXX user to view other users calendar.: Омогућавање КСКСКС кориснику да види календар другог корисника.
-Error Email reminders disabled for user XXX.: Грешка: Подсетници е-поште онемогућени за корисника „КСКСКС“.
-Number of site_extras XXX.: Број додатака за сајт: КСКСКС.
+Allowing XXX user to view other users calendar.: Омогућавање XXX кориснику да види календар другог корисника.
+Error Email reminders disabled for user XXX.: Грешка: Подсетници е-поште онемогућени за корисника „XXX“.
+Number of site_extras XXX.: Број додатака за сајт: XXX.
 Reminder set for event.: Подсетник постављен за догађај.
-Mins Before XXX.: Минс бефоре: КСКСКС.
-Event time is XXX.: Време догађаја је: КСКСКС.
-Remind time is XXX.: Подсетник је: КСКСКС.
-Reminders for user XXX, login YYY.: Подсетници за корисника „КСКСКС“, пријава „ГГГ“.
+Mins Before XXX.: Минс бефоре: XXX.
+Event time is XXX.: Време догађаја је: XXX.
+Remind time is XXX.: Подсетник је: XXX.
+Reminders for user XXX, login YYY.: Подсетници за корисника „XXX“, пријава „YYY“.
 ########################################
 # Page: ws/get_unapproved.php
 #
-Getting unapproved for user XXX.: Неодобрење за корисника „КСКСКС“.
-Event id=XXX YYY already sent.: Ид догађаја = КСКСКС „ГГГ“ је већ послат.
+Getting unapproved for user XXX.: Неодобрење за корисника „XXX“.
+Event id=XXX YYY already sent.: Ид догађаја = XXX „YYY“ је већ послат.
 ########################################
 # Page: ws/login.php
 #
@@ -2242,13 +2242,13 @@ No login required for HTTP authentication.: Није потребна прија
 # Page: ws/user_mod.php
 #
 Invalid characters in login: Неважећи знакови у пријави.
-Username XXX does not exist.: Корисничко име „КСКСКС“ не постоји.
+Username XXX does not exist.: Корисничко име „XXX“ не постоји.
 You cannot remove admin rights from yourself!: Не можете уклонити администраторска права са себе!
 Unknown error saving user: Непозната грешка при чувању корисника.
 ########################################
 # Page: ws/ws.php
 #
-No participants found for event id XXX.: Није пронађен ниједан учесник за ИД догађаја: КСКСКС.
+No participants found for event id XXX.: Није пронађен ниједан учесник за ИД догађаја: XXX.
 Db error Could not find event id XXX.: Дб грешка: Не могу да пронађем ИД догађаја XXX.
 Error Could not find event id XXX in database.: Грешка: Не могу да пронађем ИД догађаја XXX у бази података.
 Aug: Avg
