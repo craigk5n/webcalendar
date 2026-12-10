@@ -595,6 +595,10 @@ class WebCalendar {
         }
       }
     }
+    if ( is_string ( $login ) && strcasecmp ( $login, WEBCAL_NO_OWNER ) === 0 ) {
+      $login = '';
+      $session_not_found = true;
+    }
   }
   /**
    * Initializations from includes/connect.php.

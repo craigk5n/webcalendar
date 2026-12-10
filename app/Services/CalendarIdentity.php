@@ -61,6 +61,7 @@ final class CalendarIdentity
   private function isUser(string $username): bool
   {
     return !in_array($username, ['__public__', '__default__'], true)
+      && strcasecmp($username, WEBCAL_NO_OWNER) !== 0
       && !str_starts_with($username, $GLOBALS['NONUSER_PREFIX']);
   }
 }

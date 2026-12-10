@@ -41,6 +41,8 @@ $admin_can_disable_user = true;
 function user_valid_login ( $login, $password, $silent=false, &$credential_proof=null ) {
   global $error;
   $credential_proof = null;
+  if ( strcasecmp ( $login, WEBCAL_NO_OWNER ) === 0 )
+    return false;
   $ret = $enabled = false;
 
   $sql = 'SELECT cal_login, cal_enabled, cal_passwd FROM webcal_user WHERE cal_login = ?';
@@ -218,9 +220,17 @@ function user_load_variables ( $login, $prefix ) {
  */
 function user_add_user ( $user, $password, $firstname,
   $lastname, $email, $admin, $enabled='Y' ) {
-  global $error;
+  global $error, $NONUSER_PREFIX;
 
-  if ( $user == '__public__' ) {
+  // Reject reserved and nonuser (resource-calendar) logins centrally, so
+  // neither self-registration nor admin creation can take over a nonuser
+  // calendar or a pseudo-login. Covers __public__, __system__, the nonuser
+  // prefix, and any login already present in webcal_nonuser_cals.
+  if ( $user == '__public__' || $user == '__system__'
+    || strcasecmp ( $user, WEBCAL_NO_OWNER ) === 0
+    || ( ! empty ( $NONUSER_PREFIX )
+      && strncmp ( $user, $NONUSER_PREFIX, strlen ( $NONUSER_PREFIX ) ) === 0 )
+    || nonuser_load_variables ( $user, 'nuchk_' ) ) {
     $error = translate ( 'Invalid user login', true);
     return false;
   }
@@ -323,6 +333,10 @@ function user_update_user_password ( $user, $password ) {
     $error = db_error();
     return false;
   }
+  // Revoke every remember-me token for this account so a stolen or stale
+  // persistent-login cookie cannot outlive a password change or reset.
+  dbi_execute ( 'DELETE FROM webcal_user_pref
+    WHERE cal_login = ? AND cal_setting LIKE \'REMEMBER_TOKEN_%\'', [$user] );
   return true;
 }
 
@@ -383,6 +397,11 @@ function user_delete_user ( $user ) {
   // Delete user participation from events
   dbi_execute ( 'DELETE FROM webcal_entry_user WHERE cal_login = ?',
     [$user] );
+  // Oracle treats an empty string as NULL, and both columns are NOT NULL.
+  dbi_execute ( 'UPDATE webcal_nonuser_cals SET cal_admin = ?
+    WHERE cal_admin = ?', [WEBCAL_NO_OWNER, $user] );
+  dbi_execute ( 'UPDATE webcal_entry SET cal_create_by = ?
+    WHERE cal_create_by = ?', [WEBCAL_NO_OWNER, $user] );
   // Delete preferences
   dbi_execute ( 'DELETE FROM webcal_user_pref WHERE cal_login = ?',
     [$user] );

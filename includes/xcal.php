@@ -689,7 +689,7 @@ function export_alarm_ical ( $id, $date, $description, $task_complete = true ) {
 function export_get_event_entry( $id = 'all', $attachment = false ) {
   global $cat_filter, $DISPLAY_UNAPPROVED, $enddate, $include_deleted,
   $include_layers, $layers, $login, $moddate, $startdate,
-  $type, $user, $USER_REMOTE_ACCESS, $use_all_dates;
+  $type, $user, $USER_REMOTE_ACCESS, $use_all_dates, $browser_calendar_export;
 
   $sql_params = [];
   $sql = 'SELECT we.cal_id, we.cal_name, we.cal_priority, we.cal_date,
@@ -743,6 +743,34 @@ function export_get_event_entry( $id = 'all', $attachment = false ) {
     }
     $sql .= ' ) ';
   } //end if $id=all
+
+  // When a non-admin exports another user's calendar (permitted only via a
+  // UAC view grant, enforced in export_handler.php), return only that user's
+  // public events plus events the requester already participates in -- never
+  // the target's private or confidential items.
+  if ( ! empty ( $user ) && $user != $login && empty ( $GLOBALS['is_admin'] ) ) {
+    $sql .= " AND ( weu.cal_login = ? OR we.cal_access = 'P' )";
+    $sql_params[] = $login;
+  }
+
+  if ( $browser_calendar_export && empty ( $GLOBALS['is_admin'] ) ) {
+    $calendars = $user && $user !== $login ? [$user]
+      : ( $include_layers && $layers ? array_column( $layers, 'cal_layeruser' ) : [] );
+    $visible = ['weu.cal_login = ?'];
+    $sql_params[] = $login;
+    foreach ( array_unique( $calendars ) as $calendar ) {
+      if ( $calendar === $login || calendar_has_time_only_access( $calendar ) )
+        continue;
+      foreach ( ['E', 'M', 'T', 'N', 'J', 'O'] as $eventType ) {
+        if ( calendar_grant_allows( access_user_calendar( 'view', $calendar, $login, $eventType, 'P' ) ) ) {
+          $visible[] = "( weu.cal_login = ? AND we.cal_type = ? AND we.cal_access = 'P' )";
+          array_push( $sql_params, $calendar, $eventType );
+        }
+      }
+    }
+    $sql .= ' AND ( ' . implode( ' OR ', $visible ) . ' )';
+  }
+
   // Which participation statuses the export accepts. del_entry.php deletes an
   // event by setting cal_status to 'D' rather than removing the row, so the
   // Export page's "Include deleted entries" checkbox is a question about this
@@ -1357,10 +1385,14 @@ function import_data ( $data, $overwrite, $type, $silent=false ) {
     // NOTE:(cek) commented out 'publish'. Will not work if event
     // was originally created from importing.
     if ( ! empty( $Entry['UID'] ) ) {
+      // Only an active participant (accepted or waiting) may match an
+      // existing event for update; a declined or removed participant must not
+      // be able to rewrite another user's event via an import UID match.
       $res = dbi_execute( 'SELECT wid.cal_id
         FROM webcal_import_data wid, webcal_entry_user weu WHERE '
         // . "cal_import_type = 'publish' AND "
         . 'wid.cal_id = weu.cal_id AND weu.cal_login = ?
+    AND weu.cal_status IN ( \'A\', \'W\' )
     AND cal_external_id = ?', [$login, $Entry['UID']] );
       if ( $res ) {
         if ( $row = dbi_fetch_row ( $res ) ) {
@@ -2036,6 +2068,19 @@ function webcal_validate_remote_url($url, &$err = '') {
     return false;
   }
   foreach ($ips as $ip) {
+    // Normalize IPv4-mapped/compatible (::ffff:0:0/96, ::/96) and NAT64
+    // (64:ff9b::/96) IPv6 forms to the embedded IPv4, so that a value like
+    // ::ffff:127.0.0.1 is range-checked as 127.0.0.1 rather than slipping
+    // through as a "public" IPv6 address (SSRF bypass).
+    $packed = @inet_pton($ip);
+    if ($packed !== false && strlen($packed) === 16) {
+      $pfx = substr($packed, 0, 12);
+      if ($pfx === str_repeat("\0", 10) . "\xff\xff"
+          || $pfx === str_repeat("\0", 12)
+          || $pfx === "\x00\x64\xff\x9b" . str_repeat("\0", 8)) {
+        $ip = inet_ntop(substr($packed, 12));
+      }
+    }
     if (!filter_var(
       $ip,
       FILTER_VALIDATE_IP,

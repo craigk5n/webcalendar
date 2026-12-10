@@ -31,6 +31,8 @@ require_once __DIR__ . '/../app/Helpers/DateDisplay.php';
 
 use WebCalendar\Helpers\DateDisplay;
 
+const WEBCAL_NO_OWNER = ':deleted-owner:';
+
 $tzInitSet = false;
 
 /**
@@ -1512,8 +1514,8 @@ function display_small_tasks ( $cat_id ) {
         <td colspan="2">' . $link . ' title="' . $priorityStr . '">'
      . $E->getPriority() . '</a></td>
         <td class="name" colspan="2" style="inline-size: 50%">&nbsp;' . $link . ' title="'
-     . translate( 'Task Name' ) . ': ' . $E->getName() . '">'
-     . substr( $E->getName(), 0, 15 )
+     . translate( 'Task Name' ) . ': ' . htmlspecialchars( $E->getName(), ENT_QUOTES ) . '">'
+     . htmlspecialchars( substr( $E->getName(), 0, 15 ), ENT_QUOTES )
      . ( strlen( $E->getName() ) > 15 ? '...' : '' ) . '</a></td>
         <td colspan="2">' . $link . ' title="' . translate ( 'Task Due Date' )
      . '">'
@@ -4161,21 +4163,19 @@ function load_global_settings() {
 
   if ( empty ( $SERVER_URL ) &&
       ( ! empty ( $HTTP_HOST ) && ! empty ( $REQUEST_URI ) ) ) {
+    // Never derive-and-persist SERVER_URL from the request: the Host header
+    // and URI are unauthenticated client input, and persisting them lets one
+    // request poison the URL used in everyone's emails, feeds and redirects.
+    // Use a per-request fallback only, from a host validated as a bare
+    // hostname[:port], and do not write it to webcal_config (the admin sets
+    // SERVER_URL in the wizard / Admin > Settings).
     $ptr = strrpos ( $REQUEST_URI, '/' );
-    if ( $ptr > 0 ) {
+    if ( $ptr > 0
+        && preg_match ( '/^[A-Za-z0-9.-]+(:[0-9]{1,5})?$/', $HTTP_HOST ) ) {
       $SERVER_URL = 'http://' . $HTTP_HOST
        . ( ! empty ( $SERVER_PORT ) && $SERVER_PORT != 80
         ? ':' . $SERVER_PORT : '' )
        . substr ( $REQUEST_URI, 0, $ptr + 1 );
-
-      // Clear any existing row first. cal_setting is the primary key, so a
-      // bare INSERT silently fails when the row is present but empty, which
-      // is reachable now that admin.php stores a cleared field as '' rather
-      // than deleting the row (#734).
-      dbi_execute ( 'DELETE FROM webcal_config WHERE cal_setting = ?',
-        ['SERVER_URL'] );
-      dbi_execute ( 'INSERT INTO webcal_config ( cal_setting, cal_value )
-        VALUES ( ?, ? )', ['SERVER_URL', $SERVER_URL] );
     }
   }
 
@@ -4220,6 +4220,10 @@ function load_nonuser_preferences ( $nonuser ) {
       $row = $rows[$i];
       $setting = $row[0];
       $value = $row[1];
+      // A stored preference must never override a security-relevant system
+      // setting for the session.
+      if ( is_system_only_setting ( $setting ) )
+        continue;
       // $sys_setting = 'sys_' . $setting;
       // save system defaults
       // ** Don't override ones set by load_user_prefs.
@@ -4254,9 +4258,10 @@ function load_nonuser_preferences ( $nonuser ) {
  *                       ('H' = header, 'S' = stylesheet, 'T' = trailer)
  */
 function load_template ( $login, $type ) {
-  global $ALLOW_EXTERNAL_HEADER, $ALLOW_USER_HEADER;
+  global $ALLOW_EXTERNAL_HEADER, $ALLOW_USER_HEADER, $ALLOW_EXTERNAL_HEADER_PHP;
 
   $found = false;
+  $fromSystem = false;
   $ret = '';
 
   // First, check for a user-specific template.
@@ -4268,6 +4273,7 @@ function load_template ( $login, $type ) {
       $row = $rows[0];
       $ret .= $row[0];
       $found = true;
+      // A per-user template is user-controlled; it is never treated as a file.
     }
   }
 
@@ -4278,6 +4284,7 @@ function load_template ( $login, $type ) {
       $row = $rows[0];
       $ret .= $row[0];
       $found = true;
+      $fromSystem = true;
     }
   }
 
@@ -4292,6 +4299,7 @@ function load_template ( $login, $type ) {
       if ( ! empty ( $row ) ) {
         $ret .= $row[0];
         $found = true;
+        $fromSystem = true;
       }
     }
   }
@@ -4301,14 +4309,24 @@ function load_template ( $login, $type ) {
   $file = preg_replace ('/^\s*/', '', $ret);
   $file = preg_replace ('/\s*$/', '', $file);
 
-  if ( $found &&
-    ( ! empty ( $ALLOW_EXTERNAL_HEADER ) && $ALLOW_EXTERNAL_HEADER == 'Y' ) &&
-      file_exists ( $file ) ) {
-// Craig. Why not just do $ret = file_get_contents ( $file ) here?
-    ob_start();
-    include "$file";
-    $ret = ob_get_contents();
-    ob_end_clean();
+  // Optional external header/script/trailer file. Only the admin-authored
+  // __system__ template may name an external file -- template_external_file()
+  // enforces that, which closes the finding #22 user-controlled include; a
+  // per-user template stays literal content. The file is READ by default, and
+  // executed as PHP (include) only when the admin has also turned on the
+  // separate ALLOW_EXTERNAL_HEADER_PHP setting.
+  if ( $found ) {
+    $safe = template_external_file ( $file, $fromSystem, $ALLOW_EXTERNAL_HEADER );
+    if ( $safe !== false ) {
+      if ( ! empty ( $ALLOW_EXTERNAL_HEADER_PHP ) && $ALLOW_EXTERNAL_HEADER_PHP == 'Y' ) {
+        ob_start();
+        include $safe;
+        $ret = ob_get_contents();
+        ob_end_clean();
+      } else {
+        $ret = file_get_contents ( $safe );
+      }
+    }
   }
 
   return $ret;
@@ -4445,6 +4463,13 @@ function load_user_preferences ( $guest = '' ) {
 
       if ( $ALLOW_COLOR_CUSTOMIZATION == 'N' &&
         isset ( $colors[$setting] ) )
+        continue;
+
+      // A user preference must never override a security-relevant system
+      // setting (UAC_ENABLED, ALLOW_VIEW_OTHER, ...) for the session. Skipping
+      // it here also neutralizes any such row already written to
+      // webcal_user_pref.
+      if ( is_system_only_setting ( $setting ) )
         continue;
 
       // $sys_setting = 'sys_' . $setting;
@@ -6042,6 +6067,8 @@ function update_status ( $status, $user, $id, $type = 'E' ) {
  * @return bool  True if the user is the administrator for the nonuser calendar.
  */
 function user_is_nonuser_admin ( $login, $nonuser ) {
+  if ( $login === WEBCAL_NO_OWNER )
+    return false;
   $rows = dbi_get_cached_rows ( 'SELECT cal_admin FROM webcal_nonuser_cals
   WHERE cal_login = ?
     AND cal_admin = ?', [$nonuser, $login] );
@@ -7677,5 +7704,249 @@ function mcp_run_stdio_loop($in, $out, $tools) {
       fwrite($out, json_encode($response) . "\n");
     }
   }
+}
+
+/**
+ * Resolve a category icon request to a safe file inside the icon directory.
+ *
+ * category_handler.php copied file_get_contents( 'wc-icons/' . $urlname )
+ * with $urlname an unfiltered POST field, so '../includes/settings.php' read
+ * a file outside wc-icons/ into the category blob. Reduce the name to its
+ * basename (so no directory component survives), require a .gif/.png
+ * extension, and confirm the realpath sits inside the icon directory.
+ *
+ * @param string $urlname request value (any path component is discarded)
+ * @param string $iconDir the wc-icons directory (relative or absolute)
+ *
+ * @return string|bool absolute real path to the icon, or false if unsafe
+ */
+function category_icon_safe_path ( $urlname, $iconDir ) {
+  $name = basename ( (string) $urlname );
+
+  if ( $name === '' || strpos ( $name, "\0" ) !== false
+    || ! preg_match ( '/\.(gif|png)$/i', $name ) )
+    return false;
+
+  $base = realpath ( $iconDir );
+  $real = realpath ( rtrim ( $iconDir, '/' ) . '/' . $name );
+
+  if ( $base === false || $real === false || ! is_file ( $real ) )
+    return false;
+
+  if ( strpos ( $real, $base . DIRECTORY_SEPARATOR ) !== 0 )
+    return false;
+
+  return $real;
+}
+
+/**
+ * Whether $login may edit/delete/repoint a remote (nonuser) calendar.
+ *
+ * Only an admin, or the calendar's own cal_admin, may touch an existing
+ * nonuser calendar. edit_remotes_handler.php and users_ajax.php's
+ * save_remote_calendar() previously acted on any calendar id with no owner
+ * check. $calAdmin is the loaded cal_admin (null/'' when the calendar does
+ * not exist, which is never allowed for a non-admin).
+ *
+ * @param bool        $isAdmin
+ * @param string|null $calAdmin the calendar's cal_admin, or null if absent
+ * @param string      $login    the acting user
+ */
+function remote_calendar_edit_allowed ( $isAdmin, $calAdmin, $login ) {
+  if ( $isAdmin )
+    return true;
+
+  return ! empty ( $calAdmin ) && $calAdmin !== WEBCAL_NO_OWNER && $calAdmin === $login;
+}
+
+/**
+ * Resolve whose preferences pref.php will edit, enforcing that the
+ * authorization subject equals the write subject.
+ *
+ * pref.php set $prefuser from GET 'user' but authorized with a global
+ * $is_nonuser_admin that init computed from a POST-preferred 'user', so a
+ * nonuser-admin of one calendar could edit (and mint the MCP token of) an
+ * unrelated account. The caller must pass $isNonuserAdminOfRequested computed
+ * against $requestedUser itself.
+ *
+ * @param string $requestedUser             the GET 'user' value
+ * @param string $login                     the acting user
+ * @param bool   $isAdmin
+ * @param bool   $isNonuserAdminOfRequested  user_is_nonuser_admin($login,$requestedUser)
+ *
+ * @return string|bool login whose prefs to edit, or false if unauthorized
+ */
+function pref_resolve_target ( $requestedUser, $login, $isAdmin,
+  $isNonuserAdminOfRequested ) {
+  if ( empty ( $requestedUser ) || $requestedUser == $login )
+    return $login;
+
+  if ( $isAdmin || $isNonuserAdminOfRequested )
+    return $requestedUser;
+
+  return false;
+}
+
+/**
+ * Resolve the (cal_login, cal_other_user) pair for an access.php grant.
+ *
+ * webcal_access_user keys permissions as cal_login (the accessor) dot
+ * cal_other_user (the calendar owner). An admin may name both. A non-admin
+ * may only change access TO THEIR OWN calendar, so the owner is forced to
+ * $login and only the grantee ('otheruser') is taken from the request;
+ * access.php previously took both from POST, letting an attacker forge a row
+ * granting themselves access to any victim's calendar.
+ *
+ * @param bool   $isAdmin
+ * @param string $guser     the 'guser' POST value (accessor, admin only)
+ * @param string $otheruser the 'otheruser' POST value (the grantee)
+ * @param string $login     the acting user
+ *
+ * @return array [cal_login, cal_other_user]
+ */
+function access_grant_pair ( $isAdmin, $guser, $otheruser, $login ) {
+  if ( $isAdmin )
+    return [$guser, $otheruser];
+
+  return [$otheruser, $login];
+}
+
+/**
+ * Whether $login may edit the custom template (header/script/trailer) owned
+ * by $user.
+ *
+ * The caller supplies the UAC facts so this stays a pure decision: the
+ * __system__ template needs admin (UAC off) or the SYSTEM_SETTINGS function
+ * (UAC on); a per-user template may be edited by its owner, an admin, or a
+ * nonuser-admin of that user. edit_template.php previously gated __system__
+ * with assert() (a no-op in production) and left per-user templates with no
+ * owner check at all.
+ *
+ * @param string $user             template owner ('__system__' or a login)
+ * @param string $login            the acting user
+ * @param bool   $isAdmin
+ * @param bool   $uacEnabled        access_is_enabled()
+ * @param bool   $hasSystemSettings access_can_access_function(ACCESS_SYSTEM_SETTINGS)
+ * @param bool   $isNonuserAdmin    user_is_nonuser_admin($login, $user)
+ */
+function template_edit_allowed ( $user, $login, $isAdmin, $uacEnabled,
+  $hasSystemSettings, $isNonuserAdmin ) {
+  if ( $user == '__system__' )
+    return $uacEnabled ? (bool) $hasSystemSettings : (bool) $isAdmin;
+
+  return $user == $login || (bool) $isAdmin || (bool) $isNonuserAdmin;
+}
+
+/**
+ * Resolve an external header/trailer/stylesheet file to a real path, or false.
+ *
+ * The finding #22 LFI/RCE was that load_template() include()d a DB-stored path
+ * a non-admin could control -- a per-user template, or the __system__ template
+ * whose write-guard was a no-op assert() -- reachable even from the
+ * unauthenticated login page. Two independent boundaries fix that:
+ * edit_template.php now restricts who may set the __system__ template
+ * (template_edit_allowed()), and this resolver returns a path only for the
+ * admin-authored __system__ template ($fromSystem) and only when
+ * ALLOW_EXTERNAL_HEADER is on. A per-user template path never resolves, so its
+ * text always stays literal content.
+ *
+ * Whether the returned file is then read or executed as PHP is the caller's
+ * decision, gated by the separate ALLOW_EXTERNAL_HEADER_PHP admin setting.
+ *
+ * @param string $file                candidate path from the template text
+ * @param bool   $fromSystem          text came from the __system__ template
+ * @param string $allowExternalHeader the ALLOW_EXTERNAL_HEADER setting
+ *
+ * @return string|bool absolute real path, or false if not an allowed file
+ */
+function template_external_file ( $file, $fromSystem, $allowExternalHeader ) {
+  // Only the admin-authored site-wide template may name an external file.
+  if ( ! $fromSystem )
+    return false;
+  if ( empty ( $allowExternalHeader ) || $allowExternalHeader != 'Y' )
+    return false;
+
+  $file = trim ( (string) $file );
+  if ( $file === '' || strpos ( $file, "\0" ) !== false )
+    return false;
+
+  $real = realpath ( $file );
+  if ( $real === false || ! is_file ( $real ) )
+    return false;
+
+  return $real;
+}
+
+/**
+ * Whether a setting is outside the supported user preferences.
+ * Internal preference-table records are not user preferences.
+ *
+ * @param string $name the setting name
+ */
+function is_system_only_setting ( $name ) {
+  static $userPreferences = null;
+  $userPreferences ??= array_flip ( [
+    'LANGUAGE', 'TIMEZONE', 'DATE_FORMAT', 'DATE_FORMAT_MY', 'DATE_FORMAT_MD',
+    'DATE_FORMAT_TASK', 'DEFAULT_VISIBILITY', 'TIME_FORMAT', 'WEEK_START',
+    'WEEKEND_START', 'WORK_DAY_START_HOUR', 'WORK_DAY_END_HOUR', 'STARTVIEW',
+    'FONTS', 'DISPLAY_SM_MONTH', 'DISPLAY_WEEKENDS', 'DISPLAY_LONG_DAYS',
+    'DISPLAY_MINUTES', 'DISPLAY_END_TIMES', 'DISPLAY_ALL_DAYS_IN_MONTH',
+    'DISPLAY_WEEKNUMBER', 'DISPLAY_TASKS', 'DISPLAY_TASKS_IN_GRID',
+    'DISPLAY_MOON_PHASES', 'DISPLAY_UNAPPROVED', 'TIMED_EVT_LEN', 'CATEGORY_VIEW',
+    'DISABLE_CROSSDAY_EVENTS', 'DISPLAY_DESC_PRINT_DAY', 'ENTRY_SLOTS',
+    'TIME_SLOTS', 'AUTO_REFRESH', 'AUTO_REFRESH_TIME', 'LAYERS_STATUS',
+    'EMAIL_HTML', 'EMAIL_ATTACH_ICS', 'EMAIL_REMINDER', 'EMAIL_EVENT_ADDED',
+    'EMAIL_EVENT_UPDATED', 'EMAIL_EVENT_DELETED', 'EMAIL_EVENT_REJECTED',
+    'EMAIL_EVENT_CREATE', 'EMAIL_ASSISTANT_EVENTS', 'APPROVE_ASSISTANT_EVENT',
+    'DISPLAY_CREATED_BYPROXY', 'USER_REMOTE_ACCESS', 'USER_PUBLISH_ENABLED',
+    'USER_PUBLISH_RW_ENABLED', 'USER_RSS_ENABLED', 'FREEBUSY_ENABLED',
+    'BGCOLOR', 'H2COLOR', 'TEXTCOLOR', 'MYEVENTS', 'TABLEBG', 'THBG', 'THFG',
+    'CELLBG', 'TODAYCELLBG', 'HASEVENTSBG', 'WEEKENDBG', 'OTHERMONTHBG',
+    'WEEKNUMBER', 'POPUP_BG', 'POPUP_FG',
+  ] );
+
+  return ! isset ( $userPreferences[$name] );
+}
+
+/**
+ * Constrain a return_path to a safe, same-origin relative page reference.
+ *
+ * nulogin.php put return_path straight into a Location header, so an external
+ * value produced an open redirect. Only a relative local page name (with an
+ * optional query string) is allowed; anything with a scheme, a
+ * protocol-relative or backslash prefix, a leading slash, or a CR/LF/null
+ * falls back to index.php.
+ *
+ * @param string $path the requested return_path
+ *
+ * @return string a safe relative path, or 'index.php'
+ */
+function safe_return_path ( $path ) {
+  $path = (string) $path;
+
+  if ( $path === ''
+    || preg_match ( '#[\r\n\0]#', $path )
+    || preg_match ( '#^[a-zA-Z][a-zA-Z0-9+.-]*:#', $path ) // scheme:
+    || $path[0] === '/'                                    // /, //, /\
+    || $path[0] === '\\' )
+    return 'index.php';
+
+  return $path;
+}
+
+/**
+ * Make a string safe to place inside an XML CDATA section.
+ *
+ * The one sequence that cannot appear in CDATA is the terminator ']]>'. A
+ * value containing it (e.g. an event name or description in an RSS feed)
+ * would otherwise close the CDATA early and let the rest be parsed as markup.
+ * Split the terminator across two CDATA sections so the text is preserved.
+ *
+ * @param string $text the raw value
+ *
+ * @return string value safe to embed between <![CDATA[ and ]]>
+ */
+function cdata_escape ( $text ) {
+  return str_replace ( ']]>', ']]]]><![CDATA[>', (string) $text );
 }
 ?>

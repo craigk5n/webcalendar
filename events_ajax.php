@@ -44,23 +44,27 @@ $WebCalendar->setLanguage();
 
 load_user_layers();
 
-$debug = getValue ( 'debug' );
-$debug = ! empty ( $debug );
+// Debug output (print_r of raw Event objects) is restricted to admins; it
+// otherwise disclosed other users' private/confidential event fields.
+$debug = ( $is_admin && ! empty ( getValue ( 'debug' ) ) );
 $action = getValue ( 'action' );
 if ( empty ( $action ) )
   $action = 'get';
 $user    = getValue ( 'user', '[A-Za-z0-9_\.=@,\-]*', true );
-if ( ! empty ( $user ) ) {
-  // Make sure this user has permission to view the other user's calendar
-  if ( ! access_user_calendar( 'view', $user ) ) {
-     // Not allowed.
-     $user = $login;
+if ( ! empty ( $user ) && $user != $login ) {
+  // Make sure this user may view the other user's calendar.
+  $acc = access_user_calendar( 'view', $user );
+  if ( ! ( $is_admin || calendar_grant_allows( $acc ) ) ) {
      ajax_send_error ( translate('Not authorized') );
      exit;
   }
 }
 if ( empty ( $user ) )
   $user = $login;
+if ( ! $is_admin && calendar_has_time_only_access( $user ) ) {
+  ajax_send_error ( translate('Not authorized') );
+  exit;
+}
 $get_unapproved = true;
 
 $format = getValue ( 'format' );
@@ -92,13 +96,14 @@ if ( $readonly == 'Y' || $is_nonuser ) {
 } else if ( $is_admin ) {
   $can_edit = true;
 } else if ( $login == '__public__' ) {
-  // Is public allowed to add events?
-  if ( $PUBLIC_ACCESS_CAN_ADD == 'Y' )
-    $can_edit = true;
+  // Public submissions must go through edit_entry_handler.php, which enforces
+  // the CAPTCHA and the PUBLIC_ACCESS_ADD_NEEDS_APPROVAL moderation queue;
+  // this endpoint would otherwise write an approved event directly.
+  $can_edit = false;
 }
 // Allow user access control to override permissions
 if ( $can_edit && access_is_enabled () ) {
-  if ( ! access_user_calendar ( 'edit', $user, $login ) )
+  if ( ! calendar_grant_allows( access_user_calendar ( 'edit', $user, $login ) ) )
     $can_edit = false;
 }
 
@@ -114,6 +119,11 @@ if ( $action == 'get' ) {
   $events = read_events ( $user, $startTime, $endTime );
   if ( $DISPLAY_TASKS_IN_GRID == 'Y' )
     $tasks = read_tasks ( $user, $enddate );
+  if ( ! $is_admin ) {
+    $events = array_values( array_filter( $events, 'ajax_calendar_event_visible' ) );
+    $repeated_events = array_values( array_filter( $repeated_events, 'ajax_calendar_event_visible' ) );
+    $tasks = array_values( array_filter( $tasks, 'ajax_calendar_event_visible' ) );
+  }
   // Gather the category IDs for each
   for ( $i = 0; $i < count ( $events ); $i++ ) {
     $id = $events[$i]->getID();
@@ -162,14 +172,8 @@ if ( $action == 'get' ) {
   $task_list = query_events ( $user, false, '', '', true );
 
   foreach ( $task_list as $E ) {
-    // Check UAC.
-    $task_owner = $E->getLogin();
-    if ( access_is_enabled() ) {
-      $can_access = access_user_calendar ( 'view', $task_owner, '',
-        $E->getCalType(), $E->getAccess() );
-      if ( $can_access == 0 )
-        continue;
-    }
+    if ( ! $is_admin && ! ajax_calendar_event_visible( $E ) )
+      continue;
     $tasks[] = $E;
     $id = $E->getID();
     $ids[$id] = $id;
@@ -187,8 +191,32 @@ if ( $action == 'get' ) {
   }
   ajax_send_objects ( $objects, $sendPlainText );
 } else if ( $action == 'eventinfo' ) {
-  // TODO: enforce user access control here...
   $id = getIntValue ( 'id' );
+  // Authorize: only an admin, the creator, a participant, or someone with UAC
+  // view access to the creator's calendar may read an event's participants,
+  // comments and attachments.
+  $evinfo = dbi_execute ( 'SELECT cal_create_by, cal_type, cal_access
+    FROM webcal_entry WHERE cal_id = ?', [$id] );
+  $ev_create_by = $ev_type = $ev_access = '';
+  if ( $evinfo ) {
+    if ( $r = dbi_fetch_row ( $evinfo ) ) {
+      $ev_create_by = $r[0];
+      $ev_type = $r[1];
+      $ev_access = $r[2];
+    }
+    dbi_free_result ( $evinfo );
+  }
+  $ev_allowed = $ev_type !== '' && ( $is_admin || $ev_create_by === $login
+    || user_is_participant( $id, $login ) );
+  if ( ! $ev_allowed && ! empty ( $ev_create_by ) && $ev_create_by !== WEBCAL_NO_OWNER
+      && ! calendar_has_time_only_access( $ev_create_by )
+      && ( access_is_enabled() || $ev_access === 'P' ) )
+    $ev_allowed = calendar_grant_allows( access_user_calendar ( 'view', $ev_create_by, $login,
+      $ev_type, $ev_access ) );
+  if ( ! $ev_allowed ) {
+    ajax_send_error ( translate('Not authorized') );
+    exit;
+  }
   $res = dbi_execute ( 'SELECT cal_login, cal_status
   FROM webcal_entry_user
   WHERE cal_id = ?', [$id] );
@@ -356,9 +384,17 @@ if ( $action == 'get' ) {
   ajax_send_error ( translate('Unknown error.') );
 }
 
-// For each event in our list, also set the local time for the current
-// user. This way, the client-side javascript will not need to worry
-// about converting times between timezones.
+function ajax_calendar_event_visible( $event ): bool {
+  global $login;
+  $calendar = $event->getLogin();
+  return $calendar === $login
+    || ( ! empty( $calendar ) && ! calendar_has_time_only_access( $calendar )
+      && ( access_is_enabled() || $event->getAccess() === 'P' )
+      && calendar_grant_allows( access_user_calendar( 'view', $calendar, $login,
+        $event->getCalType(), $event->getAccess() ) ) );
+}
+
+// Send local times so the client does not have to convert timezones.
 function setLocalTimes ( $eventList )
 {
   for ( $i = 0; $i < count ( $eventList ); $i++ ) {
