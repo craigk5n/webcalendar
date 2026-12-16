@@ -150,7 +150,8 @@ if ( $is_nonuser_admin ) {
   }
 }
 
-$_SESSION['webcal_tmp_login'] = 'SheIsA1Fine!';
+// Show the system default colors here too.
+$_SESSION['webcal_tmp_login'] = CSS_DEFAULTS_LOGIN;
 
 print_header();
 

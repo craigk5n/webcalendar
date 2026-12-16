@@ -55,6 +55,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   while the code that actually ships stayed at 7.0.2; this is the change that
   reaches a running install. (#832, #834)
 
+- The placeholder login that makes the admin pages render the system default
+  colors is now a named constant, `CSS_DEFAULTS_LOGIN`, instead of two joke
+  strings that read like leftover credentials. It never was one.
+
+### Security
+
+- **Stored cross-site scripting through an unterminated tag in an event
+  description or comment.** With `ALLOW_HTML_DESCRIPTION` on, which is the
+  default, text was only sanitized when it held both `<` and `>`. A value such
+  as `<svg/onload=...` with no closing `>` was written to the page as is, and
+  the browser completed the tag from the markup after it. Any user who could
+  put an event on another user's calendar could run script in that user's
+  session as soon as they opened the month, week or day view. Event pages,
+  popups, reports and comments now share one formatter, `format_rich_text()`.
+- **Stored cross-site scripting through event names** in the scheduling
+  conflict list and in the day links of `minical.php`, through custom event
+  fields (site extras) in popups and reports, and through display names in the
+  conflict list, the timebar view and self-registration.
+- **Stored cross-site scripting in the activity log RSS feed.**
+  `rss_activity_log.php` wrote descriptions into the XML as live markup, so a
+  namespaced `<svg onload>` ran in the browser of an administrator reading the
+  feed. Descriptions are now always CDATA.
+- **Layers could show a calendar the user is not allowed to view.** Saving a
+  layer accepted any login as its source, which bypassed both User Access
+  Control and "user sees only his groups". The source must now be a calendar
+  offered in the layer dialog. User Access Control is also applied when a
+  calendar is displayed, which covers layers that already exist. Layers saved
+  earlier to get around the group restriction are not removed.
+- **Category icons of private categories were readable by any user** through
+  `getIcon.php`. Only the owner, the owner's assistants and administrators can
+  fetch them now; global categories are unaffected.
+- **Category icon uploads are checked by content**, not by the type the client
+  claims, and icons are served with `X-Content-Type-Options: nosniff`.
+
 ### Fixed
 
 - Serbian translation placeholders are restored (surfaced in #515).

@@ -118,7 +118,7 @@ if ( ! $error ) {
   $select = translate ( 'Select' ) . '...';
 
   // Allow css_cache of webcal_config values.
-  $_SESSION['webcal_tmp_login'] = 'blahblahblah';
+  $_SESSION['webcal_tmp_login'] = CSS_DEFAULTS_LOGIN;
 
   $editStr = '<button name="" type="button" '
     . "onclick=\"window.open('edit_template.php?type=%s','cal_template','"

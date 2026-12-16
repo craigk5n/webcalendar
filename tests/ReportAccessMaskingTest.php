@@ -59,7 +59,7 @@ final class ReportAccessMaskingTest extends TestCase
   public function test_event_to_text_sanitizes_html_and_escapes_fields(): void
   {
     self::assertNotNull($this->fn);
-    self::assertStringContainsString('sanitize_html', $this->fn,
+    self::assertStringContainsString('format_rich_text', $this->fn,
       'HTML descriptions must be sanitized (stored XSS).');
     self::assertMatchesRegularExpression(
       '/htmlspecialchars\s*\(\s*\$event->getLocation/',

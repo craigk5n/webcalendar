@@ -134,7 +134,7 @@ exit;
  * Generate the activity log.
 */
 function rss_activity_log ( $sys, $entries ) {
-  global $ALLOW_HTML_DESCRIPTION, $login;
+  global $login;
 
   $sql_params = [];
 
@@ -194,14 +194,11 @@ function rss_activity_log ( $sys, $entries ) {
       "<item>\n" . '  <title><![CDATA[' . $subject . ': '
       . htmlspecialchars( $l_ename ) . ']]></title>' . "\n  <link>"
       . getServerUrl() . 'view_entry.php?id=' . $l_eid . "</link>\n"
-      . '  <description>';
-    if ( $ALLOW_HTML_DESCRIPTION == 'Y' ) {
-      $x = str_replace ( '&', '&amp;', $l_description );
-      $x = str_replace ( '&amp;amp;', '&amp;', $x );
-      $ret .= $x;
-    } else
-      $ret .= '<![CDATA[' . $l_description  . ']]>';
-    $ret .= '</description>';
+      . '  <description>'
+      // Always CDATA: raw markup here would be live XML, and a namespaced
+      // <svg onload> in a feed runs script in the browser of the admin.
+      . '<![CDATA[' . cdata_escape ( $l_description ) . ']]>'
+      . '</description>';
     $ret .= "\n"
     // . '  <category><![CDATA[' . $category . ']]></category>' . "\n"
     /* RSS 2.0 date format Wed, 02 Oct 2002 13:00:00 GMT */

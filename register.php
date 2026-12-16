@@ -148,6 +148,14 @@ if (empty($error) && !empty($control)) {
   if ($user != addslashes($user))
     $error = str_replace('XXX', htmlentities($user), $illegalCharStr);
 
+  // Same rule as users_ajax.php: names are shown to other users, so no markup.
+  if (strip_tags($ufirstname) !== $ufirstname
+      || addslashes($ufirstname) !== $ufirstname)
+    $error = translate('Invalid first name.');
+  elseif (strip_tags($ulastname) !== $ulastname
+      || addslashes($ulastname) !== $ulastname)
+    $error = translate('Invalid last name.');
+
   // Check to make sure user doesn't already exist.
   checks($user, 'login');
 

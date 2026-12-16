@@ -10,7 +10,7 @@ function updateIconBlob($catId, $iconData, $iconMimeType) {
   dbi_update_blob(
       'webcal_categories',
       'cat_icon_blob',
-      "cat_id = $catId",
+      'cat_id = ' . (int) $catId,
       $iconData
   );
 
@@ -111,20 +111,15 @@ if (empty($error) && !empty($delete)) {
   if (empty($delIcon) && (!empty($ENABLE_ICON_UPLOADS) && $ENABLE_ICON_UPLOADS == 'Y' || $is_admin)) {
     // Save icon if uploaded.
     if (!empty($file['tmp_name'])) {
-        if (($file['type'] == 'image/gif' || $file['type'] == 'image/png')
-            && $file['size'] <= $icon_max_size) {
-            // Get binary data of the icon.
-            $iconData = file_get_contents($file['tmp_name']);
-            // Update the icon data and MIME type in the database.
-            updateIconBlob($id, $iconData, $file['type']);
-        } else if ($file['size'] > $icon_max_size) {
+        // Trust the file's content, not the type the client claims.
+        $iconMimeType = category_icon_mime($file['tmp_name']);
+        if ($file['size'] > $icon_max_size) {
             $error = translate('File size exceeds maximum.');
-        } else if (
-            $file['type'] != 'image/gif' &&
-            $file['type'] != 'image/png'
-        ) {
-            $error = translate('File is not a GIF or PNG image') . ': '
-                . $file['type'];
+        } else if ($iconMimeType === false) {
+            $error = translate('File is not a GIF or PNG image');
+        } else {
+            updateIconBlob($id, file_get_contents($file['tmp_name']),
+                $iconMimeType);
         }
     }
     // Copy icon if local file specified. Confine it to wc-icons/: the name

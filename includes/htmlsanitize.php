@@ -131,6 +131,27 @@ function sanitize_html($html) {
 }
 
 /**
+ * Format a stored description or comment for output when HTML is allowed.
+ *
+ * Text holding both '<' and '>' is treated as HTML and sanitized. Anything
+ * else is plain text, but may still hold a '<': an unterminated tag such as
+ * "<svg/onload=..." is closed by the '>' of whatever markup follows it on the
+ * page, so a lone '<' has to be escaped too. Existing entities are left alone.
+ *
+ * @param string|null $text    Untrusted text.
+ * @param bool        $linkify Turn URLs in plain text into links.
+ * @return string HTML safe to emit as element content.
+ */
+function format_rich_text($text, $linkify = false) {
+  $text = (string) $text;
+  if (strpos($text, '<') !== false && strpos($text, '>') !== false) {
+    return sanitize_html($text);
+  }
+  $text = str_replace('<', '&lt;', $text);
+  return nl2br($linkify ? activate_urls($text) : $text);
+}
+
+/**
  * Recursively sanitize the children of $node in place.
  */
 function webcal_sanitize_walk($node, $allowed, $dangerous) {
