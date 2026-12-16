@@ -114,20 +114,8 @@ else {
 // Create list of users for edit layer dialog.
 $userlist = [];
 if ($single_user == 'N') {
-  $otherlist = $userlist = get_my_users('', 'view');
-  if ($NONUSER_ENABLED == 'Y') {
-    // Restrict NUC list if groups are enabled.
-    $nonusers = get_my_nonusers($login, true, 'view');
-    $userlist = ($NONUSER_AT_TOP == 'Y'
-      ? array_merge($nonusers, $userlist)
-      : array_merge($userlist, $nonusers));
-  }
-  if ($REMOTES_ENABLED == 'Y') {
-    $remotes = get_nonuser_cals($login, true);
-    $userlist = ($NONUSER_AT_TOP == 'Y'
-      ? array_merge($remotes, $userlist)
-      : array_merge($userlist, $remotes));
-  }
+  $otherlist = get_my_users('', 'view');
+  $userlist = get_layer_sources();
 
   $num_users = $osize = $size = 0;
   $others = $users = '';

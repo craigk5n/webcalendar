@@ -13,6 +13,11 @@
 // not go through init.php (e.g. upcoming.php).
 require_once __DIR__ . '/htmlsanitize.php';
 
+// Not a credential. A placeholder login with no saved preferences, put in
+// $_SESSION['webcal_tmp_login'] so that css_cacher.php renders the system
+// default colors rather than those of the administrator.
+define ( 'CSS_DEFAULTS_LOGIN', '__system_defaults__' );
+
 /* Functions start here. All non-function code should be above this.
  *
  * Note to developers:
@@ -407,7 +412,7 @@ function check_for_conflicts ( $dates, $duration, $eventstart,
 
           if ( $single_user != 'Y' ) {
             user_load_variables ( $row[0], 'conflict_' );
-            $conflicts .= $GLOBALS['conflict_fullname'] . ': ';
+            $conflicts .= htmlspecialchars ( $GLOBALS['conflict_fullname'] ) . ': ';
           }
           $conflicts .= ( $row[5] == 'C' && $row[0] != $login && !
             $is_assistant && ! $is_nonuser_admin
@@ -417,7 +422,7 @@ function check_for_conflicts ( $dates, $duration, $eventstart,
               ? '( ' . $privateStr . ')'
               : '<a href="view_entry.php?id=' . $row[4]
                . ( $row[0] != $login ? '&amp;user=' . $row[0] : '' )
-               . '">' . $row[3] . '</a>' ) )
+               . '">' . htmlspecialchars ( $row[3] ) . '</a>' ) )
            . ( $duration2 == 1440 && $time2 == 0
             ? ' (' . $allDayStr . ')'
             : ' (' . display_time ( $row[7] . $time2 )
@@ -464,7 +469,7 @@ function check_for_conflicts ( $dates, $duration, $eventstart,
             <li>';
             if ( $single_user != 'Y' ) {
               user_load_variables( $row->getLogin(), 'conflict_' );
-              $conflicts .= $GLOBALS['conflict_fullname'] . ': ';
+              $conflicts .= htmlspecialchars ( $GLOBALS['conflict_fullname'] ) . ': ';
             }
             $conflicts .= ( $row->getAccess() == 'C'
               && $row->getLogin() != $login && ! $is_assistant
@@ -476,7 +481,7 @@ function check_for_conflicts ( $dates, $duration, $eventstart,
                 : '<a href="view_entry.php?id=' . $row->getID()
                  . ( ! empty ( $user ) && $user != $login
                   ? '&amp;user=' . $user : '' )
-                 . '">' . $row->getName() . '</a>' ) )
+                 . '">' . htmlspecialchars ( $row->getName() ) . '</a>' ) )
              . ' (' . display_time( $row->getDate() . $time2 )
              . ( $duration2 > 0
               ? '-' . display_time( $row->getDate()
@@ -1397,7 +1402,8 @@ function display_small_month ( $thismonth, $thisyear, $showyear,
             : 'nulogin.php?login=' . $user . '&amp;return_path=day.php' )
            . '&amp;date=' . $dateYmd . '"'
            . ( empty ( $MINI_TARGET ) ? '' : ' target="' . $MINI_TARGET . '"' )
-           . ( empty ( $title ) ? '' : ' title="' . $title . '"' );
+           . ( empty ( $title ) ? '' : ' title="'
+             . htmlspecialchars ( $title, ENT_QUOTES ) . '"' );
         else
           $ret .= 'day.php?' . $u_url . 'date=' . $dateYmd . '"';
 
@@ -4408,6 +4414,10 @@ function load_user_layers ( $user = '', $force = 0 ) {
 
   if ( empty ( $ALLOW_VIEW_OTHER ) || $ALLOW_VIEW_OTHER != 'Y' )
     return; // Not allowed to view others' calendars, so cannot use layers.
+
+  // upcoming.php, rss.php and bin/webcal.php load layers without access.php.
+  require_once __DIR__ . '/access.php';
+
   if ( $force || ( ! empty ( $LAYERS_STATUS ) && $LAYERS_STATUS != 'N' ) ) {
     $rows = dbi_get_cached_rows ( 'SELECT cal_layerid, cal_layeruser, cal_color,
       cal_dups FROM webcal_user_layers WHERE cal_login = ? ORDER BY cal_layerid',
@@ -4415,6 +4425,13 @@ function load_user_layers ( $user = '', $force = 0 ) {
     if ( $rows ) {
       for ( $i = 0, $cnt = count ( $rows ); $i < $cnt; $i++ ) {
         $row = $rows[$i];
+        // Skip a layer whose calendar UAC does not let them view. $force is
+        // how the layer editor loads them, and it must still list such a
+        // layer or the user could never delete it.
+        if ( ! $force && access_is_enabled()
+            && ! access_user_calendar ( 'view', $row[1], $user ) )
+          continue;
+
         $layers[$row[0]] = [
           'cal_layerid' => $row[0],
           'cal_layeruser' => $row[1],
@@ -6455,10 +6472,7 @@ function build_entry_popup ( $popupid, $user, $description, $time,
       $str = unhtmlentities (
         str_replace ( '&amp;amp;', '&amp;',
           str_replace ( '&', '&amp;', $description ) ) );
-      // If there is no HTML found, then go ahead and replace
-      // the line breaks ("\n") with the HTML break ("<br>").
-      $ret .= ( strstr ( $str, '<' ) && strstr ( $str, '>' )
-        ? sanitize_html ( $str ) : nl2br ( $str ) );
+      $ret .= format_rich_text ( $str );
     } else
       // HTML not allowed in description, escape everything.
       $ret .= nl2br ( htmlspecialchars ( $description ) );
@@ -6510,11 +6524,11 @@ function format_site_extras ( $extras, $filter = '' ) {
           $data = date_to_str($extras[$extra_name]['cal_date']);
       } elseif (($extra_type == EXTRA_TEXT || $extra_type == EXTRA_MULTILINETEXT)
         && !empty($extras[$extra_name]['cal_data'])) {
-        $data = nl2br($extras[$extra_name]['cal_data']);
+        $data = nl2br(htmlspecialchars($extras[$extra_name]['cal_data'], ENT_QUOTES));
       } elseif ($extra_type == EXTRA_RADIO && !empty($extra_arg1[$extras[$extra_name]['cal_data']])) {
         $data .= $extra_arg1[$extras[$extra_name]['cal_data']];
       } elseif (!empty($extras[$extra_name]['cal_data'])) {
-        $data .= $extras[$extra_name]['cal_data'];
+        $data .= htmlspecialchars($extras[$extra_name]['cal_data'], ENT_QUOTES);
       }
 
       $ret[$extra_name] = ['name' => $name, 'data' => $data];
@@ -7770,6 +7784,79 @@ function category_icon_safe_path ( $urlname, $iconDir ) {
     return false;
 
   return $real;
+}
+
+/**
+ * Determine the type of a category icon from its content.
+ *
+ * The Content-Type sent with an upload is chosen by the client, so it says
+ * nothing about what the file holds.
+ *
+ * @param string $path path to the uploaded file
+ *
+ * @return string|bool 'image/gif' or 'image/png', or false for anything else
+ */
+function category_icon_mime ( $path ) {
+  if ( ! is_file ( $path ) || ! filesize ( $path ) )
+    return false;
+
+  $info = @getimagesize ( $path );
+  $mime = ( $info === false ? '' : $info['mime'] );
+
+  return ( in_array ( $mime, ['image/gif', 'image/png'], true )
+    ? $mime : false );
+}
+
+/**
+ * Whether a user may fetch the icon of a category.
+ *
+ * Mirrors load_user_categories(): global categories are visible to everyone,
+ * private ones to their owner, the owner's assistants and admins.
+ *
+ * @param string|null $owner       the category's cat_owner (empty if global)
+ * @param string      $login       the requesting user
+ * @param bool        $isAdmin
+ * @param bool        $isAssistant user_is_assistant ( $login, $owner )
+ */
+function category_icon_is_viewable ( $owner, $login, $isAdmin, $isAssistant ) {
+  return ( empty ( $owner ) || $owner === $login || $isAdmin || $isAssistant );
+}
+
+/**
+ * Gets the calendars the current user may choose as the source of a layer.
+ *
+ * Used both to fill the dialog in layers.php and to check what it posts.
+ *
+ * @return array  Array of users, as returned by {@link get_my_users()}
+ */
+function get_layer_sources() {
+  global $login, $NONUSER_AT_TOP, $NONUSER_ENABLED, $REMOTES_ENABLED;
+
+  $sources = get_my_users ( '', 'view' );
+  $others = [];
+  // Restrict NUC list if groups are enabled.
+  if ( $NONUSER_ENABLED == 'Y' )
+    $others[] = get_my_nonusers ( $login, true, 'view' );
+
+  if ( $REMOTES_ENABLED == 'Y' )
+    $others[] = get_nonuser_cals ( $login, true );
+
+  foreach ( $others as $cals ) {
+    $sources = ( $NONUSER_AT_TOP == 'Y'
+      ? array_merge ( $cals, $sources ) : array_merge ( $sources, $cals ) );
+  }
+  return $sources;
+}
+
+/**
+ * Whether a posted layer source is one of the calendars the user may pick.
+ *
+ * @param string $source  login of the calendar to overlay
+ * @param array  $sources result of {@link get_layer_sources()}
+ */
+function layer_source_is_allowed ( $source, $sources ) {
+  return in_array ( (string) $source,
+    array_map ( 'strval', array_column ( $sources, 'cal_login' ) ), true );
 }
 
 /**

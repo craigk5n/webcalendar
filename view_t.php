@@ -186,7 +186,7 @@ function print_entry_timebar ( $event, $date ) {
           <a class="entry" id="' . $linkid . '" href="view_entry.php?id='
      . $id . '&amp;date=' . ( $tempClone ? $tempClone: $date )
      . ( strlen ( $user ) > 0 ? '&amp;user=' . $user : '' ) . '">' : '' ) . '['
-   . $GLOBALS['tempfullname']
+   . htmlspecialchars ( $GLOBALS['tempfullname'] )
    . ']&nbsp;' . build_entry_label ( $event, 'eventinfo-' . $linkid, $can_access,
     ( $event->isAllDay()
       ? translate( 'All day event' )

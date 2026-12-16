@@ -434,11 +434,7 @@ if ( ! empty ( $ALLOW_HTML_DESCRIPTION ) && $ALLOW_HTML_DESCRIPTION == 'Y' ) {
   $str = $description;
   // $str = str_replace ( '&', '&amp;', $description );
   $str = str_replace ( '&amp;amp;', '&amp;', $str );
-  // If there is no HTML found, then go ahead and replace
-  // the line breaks ("\n") with the HTML break.
-  echo ( strstr ( $str, '<' ) && strstr ( $str, '>' )
-  ? sanitize_html ( $str ) // found some html — sanitize it server-side (XSS-3)
-  : nl2br ( activate_urls ( $str ) ) );
+  echo format_rich_text ( $str, true );
 } else {
   echo nl2br ( activate_urls ( htmlspecialchars ( $description ) ) );
 }
@@ -918,11 +914,7 @@ if ( Doc::commentsEnabled() && ! $is_private && ! $is_confidential ) {
     if ( ! empty ( $ALLOW_HTML_DESCRIPTION ) && $ALLOW_HTML_DESCRIPTION == 'Y' ) {
       $str = $cmt->getData();
       $str = str_replace ( '&amp;amp;', '&amp;', $str );
-      // If there is no HTML found, then go ahead and replace
-      // the line breaks ("\n") with the HTML break.
-      $comment_text .= ( strstr ( $str, '<' ) && strstr ( $str, '>' )
-      ? sanitize_html ( $str ) // found some html — sanitize it server-side (XSS-3)
-      : nl2br ( activate_urls ( $str ) ) );
+      $comment_text .= format_rich_text ( $str, true );
     } else {
       $comment_text .= nl2br ( activate_urls (
         htmlspecialchars( $cmt->getData() ) ) );

@@ -76,9 +76,9 @@ if ( $action == 'enable' || $action == 'disable' ) {
   }
   ajax_send_object ( 'layers', $ret_layers, $sendPlainText );
 } else if ( $action == 'save' ) {
-  // TODO: we should do some additional checking here to make
-  // sure someone isn't asking for a layer they are not authorized to view.
-  if ( $ALLOW_VIEW_OTHER != 'Y' ) {
+  // The source must be a calendar this user could have picked in layers.php.
+  if ( $ALLOW_VIEW_OTHER != 'Y' || ! layer_source_is_allowed (
+      getPostValue ( 'source' ), get_layer_sources() ) ) {
     $error = print_not_auth (7);
   } else {
     save_layer ( $layer_user,
@@ -91,8 +91,7 @@ if ( $action == 'enable' || $action == 'disable' ) {
   else
     ajax_send_error ( $error );
 } else if ( $action == 'delete' ) {
-  // TODO: we should so some additional checking here to make
-  // sure someone isn't asking for a layer they are not authorized to view.
+  // delete_layer() only matches rows owned by $layer_user.
   if ( $ALLOW_VIEW_OTHER != 'Y' ) {
     $error = print_not_auth (7);
   } else {

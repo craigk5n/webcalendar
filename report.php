@@ -136,12 +136,7 @@ function event_to_text ( $event, $date ) {
       //fix any broken special characters
       $str = preg_replace( "/&amp;(#[0-9]+|[a-z]+);/i", "&$1;", $str );
       $description_str = str_replace ( '&amp;amp;', '&amp;', $str );
-      if ( strstr ( $description_str, '<' ) && strstr ( $description_str, '>' ) ) {
-        // Found some HTML -- sanitize it to prevent stored XSS.
-        $description_str = sanitize_html ( $description_str );
-      } else
-        // No HTML found. Add line breaks.
-        $description_str = nl2br ( $description_str );
+      $description_str = format_rich_text ( $description_str );
     } else
       $description_str = nl2br (
         activate_urls ( htmlspecialchars ( $tempDesc ) ) );
