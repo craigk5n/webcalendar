@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+### Changed
+
+### Fixed
+
+### Removed
+
+## [v1.9.30] - 2026-12-16
+
+### Added
+
 - Event cancellation. An event's owner (or an editor) can cancel a
   non-repeating event from its view page: it stays on the calendar shown with
   a strikethrough instead of being deleted, and exports as iCalendar
@@ -125,8 +135,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   address. Separately, exporting an event with no description no longer emits
   a PHP 8.1+ deprecation (a NULL description is now coalesced before
   `preg_replace()`). (Spotted in #811.)
-
-### Removed
 
 ## [v1.9.29] - 2026-11-13
 
