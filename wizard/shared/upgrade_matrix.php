@@ -1,6 +1,6 @@
 <?php
 //Program Version for this release; use bump_version.sh to update this.
-$PROGRAM_VERSION = 'v1.9.30';
+$PROGRAM_VERSION = 'v1.9.31';
 
 //array element[0] = sql insertion testy
 //array element[1] = sql delete to clean up

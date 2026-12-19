@@ -757,4 +757,8 @@ SQL,
 ALTER TABLE webcal_entry ADD COLUMN cal_canceled CHAR(1) DEFAULT 'N';
 SQL
   ],
+  [
+    'version' => 'v1.9.31',
+    'default-sql' => ''
+  ],
 ];
