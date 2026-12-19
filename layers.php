@@ -123,7 +123,7 @@ if ($single_user == 'N') {
   for ($i = 0, $cnt = count($userlist); $i < $cnt; $i++) {
     if ($userlist[$i]['cal_login'] != $layer_user) {
       $users .= '<option value="' . $userlist[$i]['cal_login'] . '"' .
-        '>' . $userlist[$i]['cal_fullname'] . '</option>';
+        '>' . htmlspecialchars($userlist[$i]['cal_fullname'], ENT_QUOTES) . '</option>';
     }
   }
 
@@ -131,7 +131,7 @@ if ($single_user == 'N') {
     if ($otherlist[$i]['cal_login'] != $layer_user) {
       $osize++;
       $others .= '<option value="' . $otherlist[$i]['cal_login'] . '">'
-        . $otherlist[$i]['cal_fullname'] . '</option>';
+        . htmlspecialchars($otherlist[$i]['cal_fullname'], ENT_QUOTES) . '</option>';
     }
   }
   // TODO: handle $otherlist like 1.2 code

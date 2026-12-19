@@ -71,9 +71,9 @@ $userStr = ( empty ( $user ) ? '' : '&amp;user=' . $user );
 if ( $single_user == 'N' ) {
   if ( ! empty ( $user ) ) {
     user_load_variables ( $user, 'user_' );
-    $fullnameStr = $user_fullname;
+    $fullnameStr = htmlspecialchars ( $user_fullname, ENT_QUOTES );
   } else
-    $fullnameStr = $fullname;
+    $fullnameStr = htmlspecialchars ( $fullname, ENT_QUOTES );
 }
 $asstModeStr = ( $is_assistant
   ? '      <span class="asstmode">-- '

@@ -228,7 +228,8 @@ function print_header ( $includes = '', $HeadX = '', $BodyX = '',
   $ret .= $ASSETS;
 
   if( ! $disableUTIL )
-    $js_ar[] = 'js/util.js';
+    // Versioned so a cached copy never lacks a function a page relies on.
+    $js_ar[] = 'js/util.js?' . filemtime( 'includes/js/util.js' );
 
   if( ! empty( $js_ar ) )
     foreach( $js_ar as $j ) {

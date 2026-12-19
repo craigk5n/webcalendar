@@ -41,7 +41,7 @@ function print_user_list() {
               <option value="' . $l . '"'
        . ( $l == $login && ! $is_assistant && ! $is_nonuser_admin
         ? ' selected' : '' )
-       . '>' . $userlist[$i]['cal_fullname'] . '</option>';
+       . '>' . htmlspecialchars ( $userlist[$i]['cal_fullname'], ENT_QUOTES ) . '</option>';
     }
 
     if ( $size > 50 )

@@ -133,7 +133,7 @@ for ( $i = 0, $cnt = count ( $nulist ); $i < $cnt; $i++ ) {
   if ( $nulist[$i]['cal_is_public'] == 'Y' )
     echo '
     <a class="nav" href="nulogin.php?login=' . $nulist[$i]['cal_login'] . '">'
-     . str_replace ( 'XXX', $nulist[$i]['cal_fullname'],
+     . str_replace ( 'XXX', htmlspecialchars ( $nulist[$i]['cal_fullname'], ENT_QUOTES ),
       translate ( 'Access XXX calendar' ) ) . '</a><br>';
 }
 

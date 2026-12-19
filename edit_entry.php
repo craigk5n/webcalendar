@@ -513,7 +513,7 @@ if ($is_assistant || $is_admin && !empty($user)) {
     $TZ_notice = str_replace(
       'XXX',
       [
-        $tempfullname,
+        htmlspecialchars($tempfullname, ENT_QUOTES),
         // TODO show hh:mm instead of abs.
         $abs_diff . ' ' . translate('hour'
           . ($abs_diff == 1 ? '' : 's')),
@@ -688,7 +688,7 @@ $tabI = 0;
                       user_load_variables($overall_percent[$i][0], 'percent');
                     ?>
                       <tr>
-                        <td><?php echo $percentfullname; ?></td>
+                        <td><?php echo htmlspecialchars($percentfullname, ENT_QUOTES); ?></td>
                         <td><?php echo $overall_percent[$i][1]; ?></td>
                       </tr>
                       <?php
@@ -851,7 +851,8 @@ $tabI = 0;
                 . (!empty($extras[$extra_name]['cal_data']) &&
                   ($userlist[$j]['cal_login'] == $extras[$extra_name]['cal_data'])
                   ? $selected : '')
-                . '>' . $userlist[$j]['cal_fullname'] . '</option>';
+                . '>' . htmlspecialchars($userlist[$j]['cal_fullname'], ENT_QUOTES)
+                . '</option>';
             }
             echo '</select>';
           } elseif ($extra_type == EXTRA_SELECTLIST) {
@@ -922,7 +923,7 @@ $tabI = 0;
       $myusers = $nonusers = $users = $grouplist = '';
 
       for ($i = 0; $i < $usercnt; $i++) {
-        $f = $userlist[$i]['cal_fullname'];
+        $f = htmlspecialchars($userlist[$i]['cal_fullname'], ENT_QUOTES);
         $l = $userlist[$i]['cal_login'];
         $q = (!empty($selectedStatus[$l]) && $selectedStatus[$l] == 'W'
           ? ' (?)' : '');
@@ -965,7 +966,7 @@ $tabI = 0;
         $mynonusers = get_my_nonusers($real_user, true);
         for ($i = 0, $cnt = count($mynonusers); $i < $cnt; $i++) {
           $l = $mynonusers[$i]['cal_login'];
-          $n = $mynonusers[$i]['cal_fullname'];
+          $n = htmlspecialchars($mynonusers[$i]['cal_fullname'], ENT_QUOTES);
           $q = (!empty($selectedStatus[$l]) && $selectedStatus[$l] == 'W'
             ? ' (?)' : '');
           $nonusers .= '<option value="' . $l . '"> ' . $n . '</option>';

@@ -231,7 +231,7 @@ Color: Farbe
 Duplicates: Duplikate
 Remote Calendars: Externe Kalender (Remote)
 Calendar ID: Kalender ID
-Public Access: &Ouml;ffentlicher Zugang
+Public Access: Öffentlicher Zugang
 Events: Termine
 Add Remote Calendar: Externen Kalender hinzuf&uuml;gen
 word characters only: K&ouml;nnen nur Buchstaben und Ziffern sein (a-zA-Z_0-9)

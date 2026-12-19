@@ -141,10 +141,12 @@ final class WizardApiAuthTest extends TestCase
   {
     $body = SourceText::phpFunction($this->index(), 'generateSettingsFile');
     $this->assertNotNull($body, 'generateSettingsFile() must exist');
+    // The check lives in WizardState::renderSettingsFile(), shared with
+    // wizard/headless.php; ReportedIssuesV1930Test exercises it.
     $this->assertStringContainsString(
-      'isSafeSettingValue',
+      'WizardState::renderSettingsFile',
       $body,
-      'generateSettingsFile() must validate each value before writing'
+      'generateSettingsFile() must use the validating renderer'
     );
   }
 }

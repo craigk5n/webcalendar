@@ -36,7 +36,7 @@ if ( ( $ALLOW_VIEW_OTHER != 'Y' && ! $is_admin ) ||
       continue;
     echo '
         <option value="' . $userlist[$i]['cal_login'] . '">'
-     . $userlist[$i]['cal_fullname'] . '</option>';
+     . htmlspecialchars ( $userlist[$i]['cal_fullname'], ENT_QUOTES ) . '</option>';
   }
 
   echo '

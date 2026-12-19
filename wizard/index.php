@@ -629,31 +629,9 @@ function routeAfterAuth(WizardState $state, WizardValidator $validator): string
  */
 function generateSettingsFile(WizardState $state): string
 {
-  $settings = $state->getSettingsArray();
-  $date = date('D, d M Y H:i:s T');
-
-  $content = "<?php\n";
-  $content .= "/* updated using WebCalendar " . PROGRAM_VERSION
-    . " via wizard/index.php on " . $date . "\n";
-
-  foreach ($settings as $key => $value) {
-    if ($value === null) {
-      continue;
-    }
-    if (is_bool($value)) {
-      $content .= $key . ": " . ($value ? 'true' : 'false') . "\n";
-    } else {
-      // Reject values that could break out of the /* ... */ settings block
-      // and inject executable PHP into settings.php.
-      if (!WizardState::isSafeSettingValue($value)) {
-        throw new InvalidArgumentException("Unsafe characters in setting '$key'");
-      }
-      $content .= $key . ": " . $value . "\n";
-    }
-  }
-
-  $content .= "# end settings.php */\n?>\n";
-  return $content;
+  return WizardState::renderSettingsFile($state->getSettingsArray(),
+    'updated using WebCalendar ' . PROGRAM_VERSION
+    . ' via wizard/index.php on ' . date('D, d M Y H:i:s T'));
 }
 
 /**

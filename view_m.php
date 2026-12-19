@@ -124,7 +124,8 @@ for ( $j = 0; $j < $viewusercnt; $j += $USERS_PER_TABLE ) {
     $user = $viewusers[$i];
     user_load_variables ( $user, 'temp' );
     echo '
-        <th style="width:' . $tdw . '%;">' . $tempfullname . '</th>';
+        <th style="width:' . $tdw . '%;">'
+     . htmlspecialchars ( $tempfullname, ENT_QUOTES ) . '</th>';
   } //end for
   echo '
       </tr>';

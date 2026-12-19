@@ -64,7 +64,7 @@ echo '
       <span class="titleweek">(' . translate ( 'Week' ) . ' '
    . date ( 'W', $wkstart + 86400 ) . ')</span>' : '' ) . '
       <span class="user">' . ( $single_user == 'N' ? '<br>
-      ' . $user_fullname : '' ) . ( $is_nonuser_admin ? '<br>-- '
+      ' . htmlspecialchars ( $user_fullname, ENT_QUOTES ) : '' ) . ( $is_nonuser_admin ? '<br>-- '
    . translate ( 'Admin mode' ) . ' --' : '' ) . ( $is_assistant ? '<br>-- '
    . translate ( 'Assistant mode' ) . ' --' : '' ) . '</span>'
  . ( $CATEGORIES_ENABLED == 'Y' ? '<br><br>'

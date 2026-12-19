@@ -283,8 +283,8 @@ print_header ( [], '', 'onload="load_users();"' );
 		            <?php if (!$is_admin) { ?>
 			            if (myLogin == u.login) {
 		            <?php } ?>
-                    tbody += '<tr><td>' + u.login + '</td><td>' + (u.firstname == null ? '' : u.firstname) +
-                        '</td><td>' + (u.lastname == null ? '' : u.lastname) + '</td><td>' + (u.email == null ? '' : u.email) +
+                    tbody += '<tr><td>' + escapeHtml(u.login) + '</td><td>' + escapeHtml(u.firstname) +
+                        '</td><td>' + escapeHtml(u.lastname) + '</td><td>' + escapeHtml(u.email) +
                         '</td><td>' +
                         (u.is_admin == 'Y' ? '<img class="button-icon-inverse" src="images/bootstrap-icons/check-circle.svg">' : '') +
                         '</td><td>' + user_menu(u.login) + '</td></tr>\n';

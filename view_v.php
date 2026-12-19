@@ -110,7 +110,8 @@ for ( $j = 0; $j < 7; $j += $DAYS_PER_TABLE ) {
     user_load_variables ( $user, 'temp' );
     $body .= '
       <tr>
-        <th class="weekday" style="width:' . $tdw . '%;">' . $tempfullname . '</th>';
+        <th class="weekday" style="width:' . $tdw . '%;">'
+     . htmlspecialchars ( $tempfullname, ENT_QUOTES ) . '</th>';
     for ( $date = $wkstart; $date <= $wkend;
      $date = bump_local_timestamp( $date, 0, 0, 0, 0, 1, 0 ) ) {
       $is_weekend = is_weekend( $date );

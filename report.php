@@ -174,7 +174,7 @@ function event_to_text ( $event, $date ) {
 
   // Get user's fullname.
   user_load_variables ( $tempLog, 'report_' );
-  $fullname = $GLOBALS['report_fullname'];
+  $fullname = htmlspecialchars ( $GLOBALS['report_fullname'], ENT_QUOTES );
 
   // Replace all variables in the event template.
   $text = str_replace (

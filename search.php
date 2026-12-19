@@ -156,7 +156,7 @@ if ($show_others) {
     echo '
               <option value="' . $users[$i]['cal_login'] . '"'
      . ( $users[$i]['cal_login'] == $login ? ' selected' : '' )
-     . '>' . $users[$i]['cal_fullname'] . '</option>';
+     . '>' . htmlspecialchars ( $users[$i]['cal_fullname'], ENT_QUOTES ) . '</option>';
   }
 
   echo '</select>'

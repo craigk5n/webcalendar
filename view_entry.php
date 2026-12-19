@@ -553,7 +553,7 @@ if ($CATEGORIES_ENABLED == 'Y' && !empty($category)) {
 
 // Display who originally created event
 // useful if assistant or Admin
-$proxy_fullname = '';
+$proxy_str = '';
 if ( ! empty ( $DISPLAY_CREATED_BYPROXY ) && $DISPLAY_CREATED_BYPROXY == 'Y' ) {
   $res = dbi_execute ( 'SELECT cal_login FROM webcal_entry_log
 WHERE webcal_entry_log.cal_entry_id = ? AND webcal_entry_log.cal_type = \'C\'',
@@ -562,8 +562,9 @@ WHERE webcal_entry_log.cal_entry_id = ? AND webcal_entry_log.cal_type = \'C\'',
     $row3 = dbi_fetch_row ( $res );
     if ( $row3 ) {
       user_load_variables ( $row3[0], 'proxy_' );
-      $proxy_fullname = ( $createby_fullname == $proxy_fullname
-      ? '' : ' ( ' . translate ( 'by' ) . ' ' . $proxy_fullname . ' )' );
+      $proxy_str = ( $createby_fullname == $proxy_fullname
+      ? '' : ' ( ' . translate ( 'by' ) . ' '
+       . htmlspecialchars ( $proxy_fullname, ENT_QUOTES ) . ' )' );
     }
     dbi_free_result ( $res );
   }
@@ -582,14 +583,16 @@ if ($single_user == 'N' && !empty($createby_fullname)) {
   } else {
     $can_email = access_user_calendar ( 'email', $create_by );
   }
-  $pubAccStr = ($row[0] == '__public__') ? translate('Public Access') : $createby_fullname;
+  $pubAccStr = ($row[0] == '__public__') ? translate('Public Access')
+    : htmlspecialchars ( $createby_fullname, ENT_QUOTES );
   if (strlen($email_addr) && $can_email != 'N') {
-    echo '<a href="mailto:' . $email_addr . '?subject=' . $subject . '">'
+    echo '<a href="mailto:' . htmlspecialchars ( $email_addr, ENT_QUOTES )
+     . '?subject=' . $subject . '">'
     . $pubAccStr . '</a>';
   } else {
     echo $pubAccStr;
   }
-  echo $proxy_fullname;
+  echo $proxy_str;
 }
 echo '</div><div class="w-100"></div></div>' . "\n";
 
@@ -722,9 +725,10 @@ FROM webcal_entry_user WHERE cal_id = ?'
     <tr>
       <td style="inline-size: 30%">';
       if ( strlen ( $tempemail ) && $can_email != 'N' ) {
-        echo '<a href="mailto:' . $tempemail . '?subject=' . $subject
+        echo '<a href="mailto:' . htmlspecialchars ( $tempemail, ENT_QUOTES )
+         . '?subject=' . $subject
          . '">&nbsp;' . htmlspecialchars ( $tempfullname, ENT_QUOTES ) . '</a>';
-        $allmails[] = $tempemail;
+        $allmails[] = htmlspecialchars ( $tempemail, ENT_QUOTES );
       } else
         echo '&nbsp;' . htmlspecialchars ( $tempfullname, ENT_QUOTES );
 
@@ -746,9 +750,10 @@ FROM webcal_entry_user WHERE cal_id = ?'
       echo '
   ';
       if ( strlen ( $tempemail ) > 0 && $can_email != 'N' ) {
-        echo '<a href="mailto:' . $tempemail . '?subject=' . $subject . '">'
+        echo '<a href="mailto:' . htmlspecialchars ( $tempemail, ENT_QUOTES )
+         . '?subject=' . $subject . '">'
          . htmlspecialchars ( $tempfullname, ENT_QUOTES ) . '</a>';
-        $allmails[] = $tempemail;
+        $allmails[] = htmlspecialchars ( $tempemail, ENT_QUOTES );
       } else
         echo htmlspecialchars ( $tempfullname, ENT_QUOTES );
 
@@ -777,9 +782,10 @@ FROM webcal_entry_user WHERE cal_id = ?'
       echo '
   ';
       if ( strlen ( $tempemail ) > 0 && $can_email != 'N' ) {
-        echo '<a href="mailto:' . $tempemail . '?subject=' . $subject . '">'
+        echo '<a href="mailto:' . htmlspecialchars ( $tempemail, ENT_QUOTES )
+         . '?subject=' . $subject . '">'
          . htmlspecialchars ( $tempfullname, ENT_QUOTES ) . '</a>';
-        $allmails[] = $tempemail;
+        $allmails[] = htmlspecialchars ( $tempemail, ENT_QUOTES );
       } else
         echo htmlspecialchars ( $tempfullname, ENT_QUOTES );
 
@@ -793,7 +799,8 @@ FROM webcal_entry_user WHERE cal_id = ?'
       echo '
   <del>'
         . ( strlen ( $tempemail ) > 0 && $can_email !== 'N'
-          ? '<a href="mailto:' . $tempemail . '?subject=' . $subject . '">'
+          ? '<a href="mailto:' . htmlspecialchars ( $tempemail, ENT_QUOTES )
+         . '?subject=' . $subject . '">'
             . htmlspecialchars ( $tempfullname, ENT_QUOTES ) . '</a>'
           : htmlspecialchars ( $tempfullname, ENT_QUOTES ) )
         . '</del> (' . translate ( 'Rejected' ) . ')<br>';
@@ -1091,7 +1098,8 @@ if ( $can_edit && $event_status != 'D' && ! $is_nonuser && $readonly != 'Y' ) {
   } else {
     if ( ! empty( $user ) && $user != $login && ! $is_assistant ) {
       user_load_variables( $user, 'temp_' );
-      $delete_str = str_replace( 'XXX', $temp_fullname,
+      $delete_str = str_replace( 'XXX',
+        htmlspecialchars ( $temp_fullname, ENT_QUOTES ),
         translate( 'Delete entry from calendar of XXX' ) );
     } else {
       $delete_str = $deleteEntryStr;

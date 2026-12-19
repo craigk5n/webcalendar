@@ -97,7 +97,7 @@ if ( $do_purge ) {
     echo '<option value="' . $userlist[$i]['cal_login'] . '"';
     if ( $login == $userlist[$i]['cal_login'] )
       echo ' selected';
-    echo '>' . $userlist[$i]['cal_fullname'] . "</option>\n";
+    echo '>' . htmlspecialchars ( $userlist[$i]['cal_fullname'], ENT_QUOTES ) . "</option>\n";
   }
 ?>
 <option value="ALL"><?php echo $allStr ?></option>

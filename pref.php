@@ -230,7 +230,7 @@ print_header();
  etranslate ( 'Preferences' );
  if ( $is_nonuser_admin || ( $is_admin && substr ( $prefuser, 0, 5 ) == '_NUC_' ) ) {
   nonuser_load_variables ( $user, 'nonuser' );
-  echo ': ' . $nonuserfullname . "\n";
+  echo ': ' . htmlspecialchars ( $nonuserfullname, ENT_QUOTES ) . "\n";
  }
 $qryStr = ( ! empty ( $_SERVER['QUERY_STRING'] ) ? '?' . $_SERVER['QUERY_STRING'] : '' );
 $formaction = substr ($self, strrpos($self, '/') + 1) . $qryStr;
@@ -293,7 +293,7 @@ if ( $NONUSER_ENABLED == 'Y' || $PUBLIC_ACCESS == 'Y' ) {
           }
           for ($i = 0, $cnt = count($nulist); $i < $cnt; $i++) {
             echo '<a class="dropdown-item" href="pref.php?user=' . $nulist[$i]['cal_login'] . '">' .
-            $nulist[$i]['cal_fullname'] . "</a>\n";
+            htmlspecialchars ( $nulist[$i]['cal_fullname'], ENT_QUOTES ) . "</a>\n";
           }
         ?>
       </div>

@@ -106,11 +106,11 @@ function generate_password()
   $pass = '';
   $pass_length = 8;
   $salt = 'abchefghjkmnpqrstuvwxyz0123456789';
-  srand((float) microtime() * 1000000);
-  $i = 0;
-  while ($i < $pass_length) {
-    $pass .= substr($salt, rand() % 33, 1);
-    $i++;
+  // CSPRNG: the old microtime() seed had about a million values, so the
+  // emailed password could be recovered offline.
+  $max = strlen($salt) - 1;
+  for ($i = 0; $i < $pass_length; $i++) {
+    $pass .= $salt[random_int(0, $max)];
   }
   return $pass;
 }
