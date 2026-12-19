@@ -326,11 +326,11 @@ if (!ini_get('allow_url_fopen')) { ?>
                     var tooltip = u.layercount == 0 ? 'data-toggle="tooltip" data-placement="bottom" title="<?php echo $noTooltip; ?>"' : '';
                     var warning = u.layercount == 0 ? '<img class="button-icon-inverse" src="images/bootstrap-icons/exclamation-triangle-fill.svg">' : '';
                     var id = u.login.substring(0, 5) == '<?php echo $NONUSER_PREFIX; ?>' ? u.login.substring(5) : u.login;
-                    tbody += '<tr><td ' + tooltip + '>' + warning + id +
-                        '</td><td>' + (u.fullname == null ? '' : u.fullname) + '</td><td>' + (u.admin == null ? '' : u.admin) +
+                    tbody += '<tr><td ' + tooltip + '>' + warning + escapeHtml(id) +
+                        '</td><td>' + escapeHtml(u.fullname) + '</td><td>' + escapeHtml(u.admin) +
                         <?php if (!empty($PUBLIC_ACCESS) && $PUBLIC_ACCESS == 'Y') { ?> '</td><td>' + (u.public == 'Y' ? '<img class="button-icon-inverse" src="images/bootstrap-icons/check-circle.svg">' : '') +
                         <?php } ?> '</td><td>' + u.eventcount + '</td><td>' + u.lastupdated + '</td><td>' + u.lastchecked + '</td><td>' +
-                        (u.url == null ? '' : u.url) +
+                        escapeHtml(u.url) +
                         '</td><td>' + user_menu(u.login, u.layercount == 0) + '</td></tr>\n';
                 }
                 $('#user-tbody').html(tbody);

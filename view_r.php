@@ -221,7 +221,7 @@ for ( $i = 0; $i < $viewusercnt; $i++ ) {
   $e_save[$i] = $events;
   user_load_variables ( $viewusers[$i], 'temp' );
   $uheader .= '<th class="small" style="inline-size: ' . $uwf . ';">' .
-    $tempfullname . "</th>\n";
+    htmlspecialchars ( $tempfullname, ENT_QUOTES ) . "</th>\n";
   //echo "$viewusers[$i]: loaded " . count ( $events ) . " events<br>\n";
 }
 $num_users = $viewusercnt;

@@ -487,4 +487,36 @@ class WizardState
   {
     return !preg_match('/\*\/|<\?|\?>|[\r\n]/', (string) $value);
   }
+
+  /**
+   * Render settings as the "key: value" block that includes/config.php reads.
+   *
+   * Shared by the web wizard and wizard/headless.php so both apply the same
+   * isSafeSettingValue() check: a value that could close the comment block
+   * would otherwise become live PHP in settings.php.
+   *
+   * @param array  $settings key => value, as getSettingsArray() returns
+   * @param string $header   text for the opening comment line
+   * @throws InvalidArgumentException when a value is unsafe
+   */
+  public static function renderSettingsFile(array $settings, string $header): string
+  {
+    if (!self::isSafeSettingValue($header)) {
+      throw new InvalidArgumentException('Unsafe characters in settings header');
+    }
+    $content = "<?php\n/* " . $header . "\n";
+    foreach ($settings as $key => $value) {
+      if ($value === null) {
+        continue;
+      }
+      if (is_bool($value)) {
+        $value = $value ? 'true' : 'false';
+      }
+      if (!self::isSafeSettingValue($key) || !self::isSafeSettingValue($value)) {
+        throw new InvalidArgumentException("Unsafe characters in setting '$key'");
+      }
+      $content .= $key . ": " . $value . "\n";
+    }
+    return $content . "# end settings.php */\n?>\n";
+  }
 }

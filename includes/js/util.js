@@ -1,3 +1,11 @@
+// HTML-escape a value before concatenating it into markup. Names, emails and
+// URLs come from users or an external directory, so never insert them raw.
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
 function openHelp() {
  window.open ( 'help_index.php', 'cal_help','dependent,menubar,scrollbars,height=500,width=600,innerHeight=520,outerWidth=620' );
 }

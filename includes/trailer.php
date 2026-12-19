@@ -240,7 +240,7 @@ if ( access_can_access_function ( ACCESS_TRAILER ) ) {
     if ( $readonly != 'Y' )
       $tret .= '<br><span class="prefix">' . $currentUserStr . ':</span>&nbsp;'
        . ( strlen ( $login ) && $login != '__public__'
-        ? $fullname . '&nbsp;(<a href="'
+        ? htmlspecialchars ( $fullname, ENT_QUOTES ) . '&nbsp;(<a href="'
          . $logout_url . '">' . $logoutStr
         : // For public user (who did not actually login).
         $publicStr . '&nbsp;(<a href="' . $login_url
@@ -273,7 +273,7 @@ if ( access_can_access_function ( ACCESS_TRAILER ) ) {
     $groups = '';
     for ( $i = 0, $cnt = count ( $grouplist ); $i < $cnt; $i++ ) {
       $l = $grouplist[$i]['cal_login'];
-      $f = $grouplist[$i]['cal_fullname'];
+      $f = htmlspecialchars ( $grouplist[$i]['cal_fullname'], ENT_QUOTES );
       // don't display current $user in group list
       if ( ! empty ( $user ) && $user == $l )
         continue;

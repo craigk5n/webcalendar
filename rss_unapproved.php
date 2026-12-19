@@ -130,7 +130,7 @@ echo '<?xml version="1.0" encoding="' . $charset . '"?>
   <channel>
     <title><![CDATA[' . $appStr . ']]></title>
     <link>' . getServerUrl() . '</link>
-    <description><![CDATA[' . $descr . ']]></description>
+    <description><![CDATA[' . cdata_escape ( $descr ) . ']]></description>
     <language>' . $lang . '</language>
     <generator>WebCalendar ' . $PROGRAM_VERSION
  . '</generator>

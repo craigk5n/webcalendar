@@ -731,7 +731,8 @@ EOT;
       user_load_variables ( $participants[$i], 'user_' );
 
       // Exchange space for &nbsp; to keep from breaking.
-      $user_nospace = preg_replace ( '/\s/', '&nbsp;', $user_fullname );
+      $user_nospace = preg_replace ( '/\s/', '&nbsp;',
+        htmlspecialchars ( $user_fullname, ENT_QUOTES ) );
     } else
       $user_nospace = preg_replace ( '/\s/', '&nbsp;', $allAttendeesStr );
 
@@ -1228,7 +1229,8 @@ function display_navigation ( $name, $show_arrows = true, $show_cats = true ) {
   return $ret . '</span>
           <span class="user">'
   // Display current calendar's user (if not in single user).
-  . ( $single_user == 'N' ? '<br>' . $user_fullname : '' )
+  . ( $single_user == 'N' ? '<br>'
+    . htmlspecialchars ( $user_fullname, ENT_QUOTES ) : '' )
    . ( $is_nonuser_admin ||
     ( $is_admin && ! empty ( $user ) && $user == '__public__' )
     ? '<br>-- ' . translate ( 'Admin mode' ) . ' --' : '' )
@@ -1852,11 +1854,13 @@ function event_get_external_users ( $event_id, $use_mailto = 0 ) {
       $row = $rows[$i];
 
       // Remove [\d] if duplicate name.
-      $ret .= trim ( preg_replace ( '/\[[\d]]/', '', $row[0] ) );
+      $ret .= htmlspecialchars (
+        trim ( preg_replace ( '/\[[\d]]/', '', $row[0] ) ), ENT_QUOTES );
       if ( strlen ( $row[1] ) ) {
         $row_one = htmlentities ( " <$row[1]>" );
         $ret .= ( $use_mailto
-          ? ' <a href="mailto:' . "$row[1]\">$row_one</a>" : $row_one );
+          ? ' <a href="mailto:' . htmlspecialchars ( $row[1], ENT_QUOTES )
+            . "\">$row_one</a>" : $row_one );
       }
       $ret .= "\n";
     }
@@ -1986,7 +1990,7 @@ function generate_application_name ( $custom = true ) {
     $APPLICATION_NAME = 'Title';
 
   return ( $custom && ! empty ( $fullname ) && $APPLICATION_NAME == 'myname'
-    ? $fullname
+    ? htmlspecialchars ( $fullname, ENT_QUOTES )
     : ( $APPLICATION_NAME == 'Title' || $APPLICATION_NAME == 'myname'
       ? ( function_exists ( 'translate' ) ? translate ( 'Title' ) : 'Title' )
       : htmlspecialchars ( $APPLICATION_NAME ) ) );

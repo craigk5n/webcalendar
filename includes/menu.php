@@ -251,7 +251,7 @@ view any of the standard D/M/W/Y pages, that will force us to use the view.
     }
     $xurl = str_replace('&amp;', '&', $xurl);
     $tmp = [];
-    $tmp['name'] = $f;
+    $tmp['name'] = htmlspecialchars($f, ENT_QUOTES);
     $tmp['url'] = $xurl;
     $groups[] = $tmp;
   }
@@ -461,7 +461,8 @@ if (empty($thisday))
             // Nonuser Admin Settings
             if ($is_nonuser_admin) {
               echo '<div class="dropdown-divider"></div>';
-              echo '<h6 class="dropdown-header">' . translate('Settings for') . ' ' . $user_fullname . '</h6>';
+              echo '<h6 class="dropdown-header">' . translate('Settings for') . ' '
+                . htmlspecialchars($user_fullname, ENT_QUOTES) . '</h6>';
               if ($single_user != 'Y' && $readonly != 'Y') {
                 if (
                   !access_is_enabled() ||

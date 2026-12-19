@@ -11,6 +11,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+### Security
+
+- **Any user could run script in another user's session through their own
+  email address or the name of an external participant.** The address was
+  written as is into the admin user list and into `mailto:` links on the event
+  page, and the participant name into the event page and the edit form. Both
+  are now escaped.
+- **Any user allowed to add remote calendars could run script on the login
+  page**, for visitors who are not logged in, by giving a public remote
+  calendar a name containing markup. This needs remote calendars and public
+  access turned on.
+- **Display names are escaped on every page that shows them.** Names typed into
+  WebCalendar's user forms are checked, but names from LDAP or another
+  directory, and the names of remote and resource calendars, were printed raw
+  in about 50 views, including the public calendar list on the login page.
+- **Any logged-in user could create and rename remote calendars even with
+  remote calendars turned off**, through `edit_remotes_handler.php`, which
+  lacked the `REMOTES_ENABLED` and import-permission check the rest of the
+  remote calendar code applies. It now has it, and it refuses names containing
+  markup.
+- **Self-registration passwords were predictable.** With
+  `SELF_REGISTRATION_FULL` on, the emailed password came from a generator
+  seeded with about a million possible values, so it could be recovered
+  offline. It now uses `random_int()`.
+- **The headless installer could write executable PHP into
+  `includes/settings.php`.** A value containing `*/` closed the comment the
+  settings live in. `wizard/headless.php` now applies the same check as the web
+  installer, before it touches the database.
+
 ### Fixed
 
 ### Removed

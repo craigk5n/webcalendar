@@ -22,6 +22,19 @@ $reload = getPostValue ( 'reload' );
 $nlayer = getPostValue ( 'nlayer' );
 $nlayercolor = getPostValue ( 'layercolor' );
 
+// Same gate users_ajax.php applies to its remote calendar actions: without
+// it any logged-in user could create remote calendars with REMOTES_ENABLED
+// off.
+if ( $REMOTES_ENABLED != 'Y'
+  || ( access_is_enabled() && ! access_can_access_function ( ACCESS_IMPORT ) ) )
+  die_miserable_death ( print_not_auth() );
+
+// Names are shown on many pages; refuse markup outright (output is escaped
+// too).
+if ( strip_tags ( (string) $nfirstname ) !== (string) $nfirstname
+  || strip_tags ( (string) $nlastname ) !== (string) $nlastname )
+  die_miserable_death ( translate ( 'Invalid entry' ) );
+
 // Authorization: every operation except creating a brand-new calendar (Add)
 // acts on an existing nonuser calendar, so the caller must be an admin or
 // that calendar's cal_admin. A non-admin may only ever set themselves as the

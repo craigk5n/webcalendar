@@ -238,7 +238,7 @@ if ( ! empty ( $CUSTOM_HEADER ) && $CUSTOM_HEADER == 'Y' ) {
   <div class="col-12 col-sm-8 col-md-6 col-lg-4">
   <form id="login-form" class="form" action="login.php" method="post">
     <div class="text-center">
-      <h3><?php echo htmlentities($appStr); ?> Login</h3>
+      <h3><?php echo $appStr; ?> Login</h3>
     </div>
   <?php if ( ! empty ( $message )) { ?>
     <div class="alert alert-info" role="alert">
@@ -277,7 +277,7 @@ if ( ! empty ( $CUSTOM_HEADER ) && $CUSTOM_HEADER == 'Y' ) {
         if ( $cals[$i]['cal_is_public'] == 'Y' ) {
           echo '<li id="form_' . $cals[$i]['cal_login'] . '" class="form-group">' .
             '<a class="nav" href="nulogin.php?login=' . $cals[$i]['cal_login'] . '">'
-            . str_replace ( 'XXX', $cals[$i]['cal_fullname'], $accessStr )
+            . str_replace ( 'XXX', htmlspecialchars ( $cals[$i]['cal_fullname'], ENT_QUOTES ), $accessStr )
             . '</a></li>';
         }
       }

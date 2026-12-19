@@ -145,7 +145,8 @@ function list_unapproved ( $user ) {
 
       $ret .= ( $count == 0 ? '
       <tr>
-        <td colspan="5"><h3>' . $temp_fullname . '&nbsp;' . $rssLink . '</h3></td>
+        <td colspan="5"><h3>'
+         . htmlspecialchars ( $temp_fullname, ENT_QUOTES ) . '&nbsp;' . $rssLink . '</h3></td>
       </tr>' : '' ) . '
       <tr ' . ( $count % 2 == 0 ? '' : 'class="odd"' ) . '>
         <td class="alignright" style="inline-size: 5%"><input type="checkbox" name="'
@@ -193,7 +194,7 @@ function list_unapproved ( $user ) {
     $noret .= '
       <tr>
         <td colspan="5" class="nounapproved">'
-    . str_replace ( 'XXX', $temp_fullname,
+    . str_replace ( 'XXX', htmlspecialchars ( $temp_fullname, ENT_QUOTES ),
       translate ( 'No unapproved entries for XXX.' ) ) .
       '&nbsp;' . $rssLink . '</td>
       </tr>';

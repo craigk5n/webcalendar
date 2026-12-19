@@ -186,6 +186,19 @@ if (!$skipSettingsFile && file_exists($settingsPath) && !isset($options['force']
   exit(1);
 }
 
+// Render settings.php before touching the database, so a value that would
+// break out of its comment block stops the install instead of reaching disk.
+$settingsContent = '';
+if (!$skipSettingsFile) {
+  try {
+    $settingsContent = generateSettingsContent($state);
+  } catch (InvalidArgumentException $e) {
+    echo "ERROR: " . $e->getMessage() . "\n";
+    echo "Values may not contain '*/', '<?', '?>' or line breaks.\n";
+    exit(1);
+  }
+}
+
 echo "WebCalendar Headless Installer\n";
 echo "==============================\n\n";
 
@@ -284,8 +297,6 @@ if ($skipSettingsFile) {
     . ($useEnv ? "environment variables" : "existing settings.php") . ")\n";
 } else {
   echo "\nStep 5: Saving settings...\n";
-  $settingsContent = generateSettingsContent($state);
-
   // Ensure includes directory exists
   $includesDir = dirname($settingsPath);
   if (!is_dir($includesDir)) {
@@ -322,26 +333,9 @@ exit(0);
  */
 function generateSettingsContent(WizardState $state): string
 {
-  $settings = $state->getSettingsArray();
-  $date = date('D, d M Y H:i:s T');
-
-  $content = "<?php\n";
-  $content .= "/* updated using WebCalendar " . PROGRAM_VERSION
-    . " via wizard/headless.php on " . $date . "\n";
-
-  foreach ($settings as $key => $value) {
-    if ($value === null) {
-      continue;
-    }
-    if (is_bool($value)) {
-      $content .= $key . ": " . ($value ? 'true' : 'false') . "\n";
-    } else {
-      $content .= $key . ": " . $value . "\n";
-    }
-  }
-
-  $content .= "# end settings.php */\n?>\n";
-  return $content;
+  return WizardState::renderSettingsFile($state->getSettingsArray(),
+    'updated using WebCalendar ' . PROGRAM_VERSION
+    . ' via wizard/headless.php on ' . date('D, d M Y H:i:s T'));
 }
 
 /**

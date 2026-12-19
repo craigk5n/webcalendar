@@ -20,7 +20,7 @@ echo '
 $assistStr = translate ( 'Assistants' );
 if ( $is_nonuser_admin ) {
   nonuser_load_variables ( $user, 'nonuser' );
-  echo $nonuserfullname . ' ' . $assistStr . '<br><span class="dblHyphens">
+  echo htmlspecialchars ( $nonuserfullname, ENT_QUOTES ) . ' ' . $assistStr . '<br><span class="dblHyphens">
       ' . translate ( 'Admin mode' ) . '</span>';
 } else
   echo translate ( 'Your assistants' );
@@ -50,7 +50,7 @@ for ( $i = 0, $cnt = count ( $users ); $i < $cnt; $i++ ) {
   echo '
               <option value="' . $u . '"'
    . ( ! empty ( $assistantuser[$u] ) ? ' selected' : '' ) . '>'
-   . $users[$i]['cal_fullname'] . '</option>';
+   . htmlspecialchars ( $users[$i]['cal_fullname'], ENT_QUOTES ) . '</option>';
 }
 
 echo "</select>\n";

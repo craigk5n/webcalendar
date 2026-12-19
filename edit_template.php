@@ -132,7 +132,7 @@ else
 
 if ( $user != '__system__' ) {
   user_load_variables ( $user, 'temp_' );
-  echo ' [' . $temp_fullname . ']';
+  echo ' [' . htmlspecialchars ( $temp_fullname, ENT_QUOTES ) . ']';
 }
 
 echo '</h2>' . ( ! empty ( $error ) ? print_error ( $error ) : '

@@ -182,7 +182,8 @@ if( $is_admin ) {
   // If we are here... we must need to print out a list of users.
   echo '
     <h2>' . translate( 'User Access Control' )
-   . ( empty( $user_fullname ) ? '' : ': ' . $user_fullname ) . '</h2>
+   . ( empty( $user_fullname ) ? '' : ': '
+     . htmlspecialchars ( $user_fullname, ENT_QUOTES ) ) . '</h2>
     ' . display_admin_link( false ) . '
     <form action="access.php" method="post" name="SelectUser">';
   print_form_key();
@@ -197,14 +198,14 @@ if( $is_admin ) {
     echo '
         <option value="' . $i['cal_login'] .
       ( $guser === $i['cal_login'] ? '" selected>' : '">' ) .
-      $i['cal_fullname'] . '</option>';
+      htmlspecialchars ( $i['cal_fullname'], ENT_QUOTES ) . '</option>';
   }
 
   foreach ( $nonuserlist as $i ) {
     echo '
         <option value="' . $i['cal_login'] .
       ( $guser === $i['cal_login'] ? '" selected>' : '">' ) .
-      $i['cal_fullname'] . ' ' .
+      htmlspecialchars ( $i['cal_fullname'], ENT_QUOTES ) . ' ' .
       ( $i['cal_is_public'] === 'Y' ? '*' : '' ) . '</option>';
   }
 
@@ -312,7 +313,7 @@ if( ! empty( $guser ) || ! $is_admin ) {
         <option value="' . $i['cal_login'] .
           ( ! empty ( $otheruser ) && $otheruser === $i['cal_login']
             ? '" selected>' : '">' ) .
-          $i['cal_fullname'] . '</option>';
+          htmlspecialchars ( $i['cal_fullname'], ENT_QUOTES ) . '</option>';
     }
 
     echo $goStr;
@@ -337,7 +338,7 @@ if( ! empty( $otheruser ) ) {
             <th class="boxtop boxright boxbottom" colspan="3" style="inline-size: 20%">'
           . translate ( 'View Event' )
         : 'boxtop boxbottom boxleft" style="inline-size: 25%">'
-          . $otheruser_fullname . '</th>
+          . htmlspecialchars ( $otheruser_fullname, ENT_QUOTES ) . '</th>
             <th class="boxtop boxbottom" style="inline-size: 15%">' . $typeStr . '</th>
             <th class="boxtop boxbottom" colspan="3" style="inline-size: 15%">'
           . translate ( 'View' ) . '</th>

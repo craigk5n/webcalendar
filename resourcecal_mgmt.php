@@ -111,7 +111,7 @@ print_header ( [], '', 'onload="load_users();"' );
                             $userlist = user_get_users();
                             for ( $i = 0, $cnt = count ($userlist); $i < $cnt; $i++ ) {
                                 if ($userlist[$i]['cal_login'] != '__public__' ) {
-                                    echo '<option value="' . $userlist[$i]['cal_login'] . '">' . $userlist[$i]['cal_fullname']
+                                    echo '<option value="' . $userlist[$i]['cal_login'] . '">' . htmlspecialchars ( $userlist[$i]['cal_fullname'], ENT_QUOTES )
                                     . '</option>';
                                 }
                             }
@@ -255,8 +255,8 @@ print_header ( [], '', 'onload="load_users();"' );
                         eventcount: u.eventcount
                     };
                     var id = u.login.substring(0, 5) == '<?php echo $NONUSER_PREFIX; ?>' ? u.login.substring(5) : u.login;
-                    tbody += '<tr><td>' + id +
-                        '</td><td>' + (u.fullname == null ? '' : u.fullname) + '</td><td>' + (u.admin == null ? '' : u.admin) +
+                    tbody += '<tr><td>' + escapeHtml(id) +
+                        '</td><td>' + escapeHtml(u.fullname) + '</td><td>' + escapeHtml(u.admin) +
                         <?php if (!empty($PUBLIC_ACCESS) && $PUBLIC_ACCESS == 'Y') { ?> '</td><td>' + (u.public == 'Y' ? '<img class="button-icon-inverse" src="images/bootstrap-icons/check-circle.svg">' : '') +
                         <?php } ?> '</td><td>' + u.eventcount + '</td><td>' +
                         user_menu(u.login) + '</td></tr>\n';
