@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+### Fixed
+
+### Removed
+
+## [v1.9.31] - 2026-12-19
+
 ### Security
 
 - **Any user could run script in another user's session through their own
@@ -39,10 +45,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `includes/settings.php`.** A value containing `*/` closed the comment the
   settings live in. `wizard/headless.php` now applies the same check as the web
   installer, before it touches the database.
-
-### Fixed
-
-### Removed
 
 ## [v1.9.30] - 2026-12-16
 
