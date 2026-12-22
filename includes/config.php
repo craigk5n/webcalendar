@@ -189,9 +189,9 @@ function do_config($callingFromInstall=false)
   $possible_settings = $config_possible_settings;
 
   // When changing PROGRAM VERSION, also change it in includes/default_config.php
-  $PROGRAM_VERSION = 'v1.9.31';
+  $PROGRAM_VERSION = 'v1.9.32';
   // Update PROGRAM_DATE with official release data
-  $PROGRAM_DATE = '19 Dec 2026';
+  $PROGRAM_DATE = '22 Dec 2026';
 
   $PROGRAM_NAME = 'WebCalendar ' . "$PROGRAM_VERSION ($PROGRAM_DATE)";
   $PROGRAM_URL = 'http://k5n.us/wp/webcalendar/';
