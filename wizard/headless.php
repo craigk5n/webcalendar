@@ -54,7 +54,7 @@ require_once __DIR__ . '/WizardState.php';
 require_once __DIR__ . '/WizardValidator.php';
 require_once __DIR__ . '/WizardDatabase.php';
 
-const PROGRAM_VERSION = 'v1.9.31';
+const PROGRAM_VERSION = 'v1.9.32';
 
 // Parse command line arguments
 $options = getopt('', [

@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+### Fixed
+
+### Removed
+
+## [v1.9.32] - 2026-12-22
+
 ### Security
 
 - **Anyone could read any user's style preferences, and a user's stylesheet
@@ -22,10 +28,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   CSS that X wrote into the administrator's own page. `css_cacher.php` now
   renders only the requester's own style, and every preference is filtered to
   characters that cannot leave its CSS declaration.
-
-### Fixed
-
-### Removed
 
 ## [v1.9.31] - 2026-12-19
 

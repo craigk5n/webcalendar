@@ -761,4 +761,8 @@ SQL
     'version' => 'v1.9.31',
     'default-sql' => ''
   ],
+  [
+    'version' => 'v1.9.32',
+    'default-sql' => ''
+  ],
 ];
