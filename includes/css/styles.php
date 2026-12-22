@@ -133,6 +133,18 @@
 
 defined( '_ISVALID' ) or die( 'You cannot access this file directly!' );
 
+// Every value below comes from user preferences and is printed into CSS, so
+// strip anything that could leave its declaration (see css_safe_value()).
+foreach ( ['BGCOLOR', 'BGREPEAT', 'CAPTIONS', 'CELLBG', 'FONTS', 'H2COLOR',
+  'HASEVENTSBG', 'MINICALFONT', 'MINICALWIDTH', 'MYEVENTS', 'OTHERMONTHBG',
+  'POPUP_BG', 'POPUP_FG', 'TABLEBG', 'TEXTCOLOR', 'THBG', 'THFG',
+  'TODAYCELLBG', 'WEEKENDBG', 'WEEKNUMBER'] as $cssPref ) {
+  if ( isset ( $GLOBALS[$cssPref] ) )
+    $GLOBALS[$cssPref] = css_safe_value ( $GLOBALS[$cssPref] );
+}
+if ( isset ( $GLOBALS['BGIMAGE'] ) )
+  $GLOBALS['BGIMAGE'] = css_safe_url ( $GLOBALS['BGIMAGE'] );
+
 /* CSS Variables (Custom Properties) are currently available in all modern browsers. Even IE > 9!
 
   See http://caniuse.com/#search=css%20variables
@@ -282,7 +294,7 @@ if ( $CATEGORIES_ENABLED === 'Y' ) {
     if ( $catId == 0 || $catId == -1 )
       continue;
 
-    $color = $cat['cat_color'];
+    $color = css_safe_value ( $cat['cat_color'] );
     $fg = '#000000';
 
     if ( $catId < 0 )

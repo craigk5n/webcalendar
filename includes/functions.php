@@ -7912,6 +7912,56 @@ function pref_resolve_target ( $requestedUser, $login, $isAdmin,
 }
 
 /**
+ * Pick whose style preferences css_cacher.php renders.
+ *
+ * Takes the identities the request has proved, most specific first, and never
+ * a login named in the URL: that let anyone read any user's preferences and
+ * let pref.php?user=X load X's stylesheet into an administrator's page.
+ *
+ * @param string $tmpLogin    $_SESSION['webcal_tmp_login'], set server-side
+ * @param string $sessionLogin $_SESSION['webcal_login']
+ * @param string $httpLogin   login the web server authenticated, if HTTP auth
+ * @param string $singleLogin single-user login, if single-user mode
+ *
+ * @return string
+ */
+function css_cacher_user ( $tmpLogin, $sessionLogin, $httpLogin,
+  $singleLogin ) {
+  foreach ( [$tmpLogin, $sessionLogin, $httpLogin, $singleLogin] as $l ) {
+    if ( is_string ( $l ) && $l !== '' )
+      return $l;
+  }
+  return '__public__';
+}
+
+/**
+ * Make a preference value safe to print as a CSS value.
+ *
+ * Keeps what colors, lengths and font lists need and drops anything that could
+ * end the declaration or open a block, string, comment or escape.
+ *
+ * @param mixed $value
+ *
+ * @return string
+ */
+function css_safe_value ( $value ) {
+  return preg_replace ( '/[^A-Za-z0-9#%.,()\/ _+-]/', '',
+    is_scalar ( $value ) ? (string) $value : '' );
+}
+
+/**
+ * Make a preference value safe to print inside url( '...' ) in CSS.
+ *
+ * @param mixed $value
+ *
+ * @return string
+ */
+function css_safe_url ( $value ) {
+  return preg_replace ( '/[^A-Za-z0-9._~:\/?#@!$&+,=%-]/', '',
+    is_scalar ( $value ) ? (string) $value : '' );
+}
+
+/**
  * Resolve the (cal_login, cal_other_user) pair for an access.php grant.
  *
  * webcal_access_user keys permissions as cal_login (the accessor) dot

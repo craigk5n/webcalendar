@@ -14,11 +14,11 @@ dozen globals. Half the functions indexed here declare at least one.
 
 ## `includes/functions.php`
 
-174 functions.
+177 functions.
 
 | Function | Line | Purpose | Globals |
 |---|---:|---|---|
-| `access_grant_pair()` | 7931 | Resolve the (cal_login, cal_other_user) pair for an access | — |
+| `access_grant_pair()` | 7981 | Resolve the (cal_login, cal_other_user) pair for an access | — |
 | `activate_urls()` | 63 | Looks for URLs in the given text, and makes them into links | — |
 | `activity_log()` | 105 | Adds something to the activity log for an event | — |
 | `add_dstfree_time()` | 168 | Get the corrected timestamp after adding or subtracting ONE_HOUR to compensate for DST | — |
@@ -32,7 +32,7 @@ dozen globals. Half the functions indexed here declare at least one.
 | `category_icon_is_viewable()` | 7825 | Whether a user may fetch the icon of a category | — |
 | `category_icon_mime()` | 7803 | Determine the type of a category icon from its content | — |
 | `category_icon_safe_path()` | 7774 | Resolve a category icon request to a safe file inside the icon directory | — |
-| `cdata_escape()` | 8074 | Make a string safe to place inside an XML CDATA section | — |
+| `cdata_escape()` | 8124 | Make a string safe to place inside an XML CDATA section | — |
 | `check_for_conflicts()` | 344 | Checks for conflicts | `$is_assistant, $is_nonuser_admin, $jumpdate, $LIMIT_APPTS_NUMBER, $LIMIT_APPTS, $repeated_events, $single_user_login, $single_user` |
 | `check_mcp_rate_limit()` | 6950 | Checks if a user has exceeded the MCP rate limit | — |
 | `clean_html()` | 506 | Replaces unsafe characters with HTML encoded equivalents | — |
@@ -40,6 +40,9 @@ dozen globals. Half the functions indexed here declare at least one.
 | `clean_whitespace()` | 532 | Removes whitespace from the specified text | — |
 | `clean_word()` | 543 | Removes non-word characters from the specified text | — |
 | `combine_and_sort_events()` | 557 | Combines the repeating and nonrepeating event arrays and sorts them | — |
+| `css_cacher_user()` | 7928 | Pick whose style preferences css_cacher | — |
+| `css_safe_url()` | 7959 | Make a preference value safe to print inside url( ' | — |
+| `css_safe_value()` | 7947 | Make a preference value safe to print as a CSS value | — |
 | `daily_matrix()` | 584 | Draws a daily outlook style availability grid showing events that are approved and awaiting approval | `$CELLBG, $ENTRY_SLOTS, $events, $repeated_events, $TABLEBG, $THBG, $THFG, $thismonth, $thisyear, $TIME_FORMAT, $TODAYCELLBG, $user_fullname, $WORK_DAY_END_HOUR, $WORK_DAY_START_HOUR` |
 | `date_selection()` | 828 | Generate HTML for a date selection for use in a form | — |
 | `date_to_epoch()` | 850 | Converts a date to a timestamp | — |
@@ -112,7 +115,7 @@ dozen globals. Half the functions indexed here declare at least one.
 | `is_mcp_available()` | 6940 | Checks if MCP SDK dependencies are available | — |
 | `is_mcp_enabled()` | 6877 | _(undocumented)_ | — |
 | `is_mcp_write_enabled()` | 6925 | Check if MCP write access is enabled | — |
-| `is_system_only_setting()` | 8016 | Whether a setting name is an administrator-only system setting that a user preference (webcal_user_pref) must… | — |
+| `is_system_only_setting()` | 8066 | Whether a setting name is an administrator-only system setting that a user preference (webcal_user_pref) must… | — |
 | `is_weekend()` | 4036 | Determine if date is a weekend | `$WEEKEND_START` |
 | `isLeapYear()` | 4066 | Is this a leap year? | — |
 | `isSecure()` | 6681 | Is the current connection using HTTPS rather than HTTP? | — |
@@ -163,7 +166,7 @@ dozen globals. Half the functions indexed here declare at least one.
 | `reminder_web_trigger_presented_token()` | 6890 | Reads the reminder web-trigger token presented with an HTTP request | — |
 | `remote_calendar_edit_allowed()` | 7879 | Whether $login may edit/delete/repoint a remote (nonuser) calendar | — |
 | `rgb2html()` | 6660 | _(undocumented)_ | — |
-| `safe_return_path()` | 8049 | Constrain a return_path to a safe, same-origin relative page reference | — |
+| `safe_return_path()` | 8099 | Constrain a return_path to a safe, same-origin relative page reference | — |
 | `send_doctype()` | 5806 | This just sends the DOCTYPE used in a lot of places in the code | `$charset, $lang, $LANGUAGE` |
 | `send_http_login()` | 5830 | Sends an HTTP login request to the browser and stops execution | `$lang_file` |
 | `send_no_cache_header()` | 5863 | Sends HTTP headers that tell the browser not to cache this page | — |
@@ -175,8 +178,8 @@ dozen globals. Half the functions indexed here declare at least one.
 | `sort_events()` | 5966 | Sorts the combined event arrays by timestamp then name | — |
 | `sort_events_insensitive()` | 5987 | Sorts the combined event arrays by timestamp then name (case insensitive) | — |
 | `sort_users()` | 6005 | Sort user array based on $USER_SORT_ORDER | `$USER_SORT_ORDER` |
-| `template_edit_allowed()` | 7956 | Whether $login may edit the custom template (header/script/trailer) owned by $user | — |
-| `template_external_file()` | 7986 | Resolve an external header/trailer/stylesheet file to a real path, or false | — |
+| `template_edit_allowed()` | 8006 | Whether $login may edit the custom template (header/script/trailer) owned by $user | — |
+| `template_external_file()` | 8036 | Resolve an external header/trailer/stylesheet file to a real path, or false | — |
 | `time_to_minutes()` | 6028 | Converts a time format HHMMSS (like 130000 for 1PM) into number of minutes past midnight | — |
 | `times_overlap()` | 6042 | Checks to see if two events overlap | — |
 | `update_import_check_date()` | 3016 | _(undocumented)_ | — |
