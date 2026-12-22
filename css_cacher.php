@@ -18,16 +18,19 @@ session_name(getSessionName());
 @session_start();
 $empTmp = ( ! empty( $_SESSION['webcal_tmp_login'] ) );
 
-// If calling script uses 'guest', we must also.
-$GLOBALS['user'] = ! empty( $_GET['login'] )
-  ? $_GET['login']
-  : ( ! empty( $_REQUEST['login'] )
-    ? $_REQUEST['login']
-    : ( $empTmp
-      ? $_SESSION['webcal_tmp_login']
-      : ( empty( $_SESSION['webcal_login'] )
-        ? '__public__'
-        : $_SESSION['webcal_login'] ) ) );
+// Whose style to render. Only the requester's own: a login one of this
+// session's pages chose server-side (webcal_tmp_login, set by pref.php and
+// admin.php after their own authorization checks), the session's login, the
+// login the web server authenticated (HTTP auth), the single-user login, or
+// the public defaults. The 'login' parameter stays in the URL as a cache key
+// but no longer picks the user: honoring it let anyone, logged in or not,
+// read any user's style preferences.
+$GLOBALS['user'] = css_cacher_user( $empTmp
+  ? $_SESSION['webcal_tmp_login'] : '',
+  $_SESSION['webcal_login'] ?? '',
+  ! empty( $use_http_auth )
+    ? ( $_SERVER['PHP_AUTH_USER'] ?? $_SERVER['REMOTE_USER'] ?? '' ) : '',
+  ( $single_user ?? 'N' ) === 'Y' ? ( $single_user_login ?? '' ) : '' );
 load_user_preferences( $GLOBALS['user'] );
 
 unset( $_SESSION['webcal_tmp_login'] );

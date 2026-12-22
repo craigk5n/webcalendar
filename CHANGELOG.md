@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+### Security
+
+- **Anyone could read any user's style preferences, and a user's stylesheet
+  could be loaded into an administrator's page.** `css_cacher.php` rendered
+  the preferences of whatever login the URL named, without checking who was
+  asking, and printed them into CSS unescaped. That let visitors who were not
+  logged in read colors and fonts and tell which accounts had customised
+  them; when an administrator opened `pref.php?user=X`, it also loaded the
+  CSS that X wrote into the administrator's own page. `css_cacher.php` now
+  renders only the requester's own style, and every preference is filtered to
+  characters that cannot leave its CSS declaration.
+
 ### Fixed
 
 ### Removed
