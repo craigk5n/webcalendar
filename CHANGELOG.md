@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Removed
 
+## [v1.9.33] - 2026-12-23
+
 ### Security
 
 - CSRF and page-access checks no longer trust `PHP_SELF`. With PATH_INFO,
