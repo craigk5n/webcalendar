@@ -16,6 +16,8 @@
  * @package WebCalendar
  */
 
+require_once __DIR__ . '/formvars.php'; // webcal_script_name()
+
 /*
    The following define statements are based on this matrix
           PUBLIC   CONFIDENTIAL   PRIVATE
@@ -405,7 +407,6 @@ function access_can_access_function( $function, $user = '' ) {
  * @return bool True if user can access the page.
  *
  * @global string  $access_user     The user we're trying to access.
- * @global string  $PHP_SELF        The page currently being viewed by the user.
  * @global string  $login           The username of the currently logged-in user.
  * @global array   $page_lookup     Rules for access.
  * @global array   $page_lookup_ex  Exceptions to our rules.
@@ -413,7 +414,7 @@ function access_can_access_function( $function, $user = '' ) {
  */
 function access_can_view_page( $page = '', $user = '' ) {
   global $access_user, $is_admin, $login,
-  $page_lookup, $page_lookup_ex, $PHP_SELF;
+  $page_lookup, $page_lookup_ex;
 
   if( ! access_is_enabled() )
     return true;
@@ -423,8 +424,10 @@ function access_can_view_page( $page = '', $user = '' ) {
 
   assert( ! empty( $user ) );
 
-  if( empty( $page ) && ! empty( $PHP_SELF ) )
-    $page = $PHP_SELF;
+  // Not $PHP_SELF: its PATH_INFO lets /import.php/month.php pass as
+  // month.php. See webcal_script_name().
+  if( empty( $page ) )
+    $page = webcal_script_name();
 
   assert( ! empty( $page ) );
 
