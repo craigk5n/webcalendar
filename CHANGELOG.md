@@ -15,6 +15,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Removed
 
+### Security
+
+- CSRF and page-access checks no longer trust `PHP_SELF`. With PATH_INFO,
+  a request like `/del_entry.php/login.php` made the CSRF gate treat
+  `del_entry.php` as the exempt `login.php` and skip the token check on
+  every protected endpoint, and `/import.php/month.php` passed the user
+  access control check as `month.php`. Both checks now use the script that
+  actually runs (`webcal_script_name()`), and the form token is compared
+  with `hash_equals()`. Reported by Rahul Parmar.
+
 ## [v1.9.32] - 2026-12-22
 
 ### Security

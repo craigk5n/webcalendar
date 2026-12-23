@@ -21,10 +21,29 @@
 function preventHacking_helper($matches) {
   return chr(hexdec($matches[1]));
 }
+
+/**
+ * Name of the PHP file that is actually running, e.g. "del_entry.php".
+ *
+ * Do not use basename($_SERVER['PHP_SELF']) for security decisions: PHP_SELF
+ * carries PATH_INFO, so for /del_entry.php/login.php its basename is
+ * "login.php" while del_entry.php is what runs.
+ */
+function webcal_script_name(): string {
+  foreach ( ['SCRIPT_FILENAME', 'SCRIPT_NAME'] as $key ) {
+    if ( ! empty ( $_SERVER[$key] ) && is_string ( $_SERVER[$key] ) )
+      return basename ( $_SERVER[$key] );
+  }
+  $self = (string) ( $_SERVER['PHP_SELF'] ?? '' );
+  $info = (string) ( $_SERVER['PATH_INFO'] ?? '' );
+  if ( $info !== '' && substr ( $self, -strlen ( $info ) ) === $info )
+    $self = substr ( $self, 0, -strlen ( $info ) );
+  return basename ( $self );
+}
+
 function preventHacking ( $name, $instr ) {
   global $CSRF_PROTECTION;
-  $phpSelf = $_SERVER['PHP_SELF'];
-  $script = basename($phpSelf);
+  $script = webcal_script_name();
 
   $bannedTags = [
     'APPLET', 'BODY', 'EMBED', 'FORM', 'HEAD',
@@ -51,7 +70,8 @@ function preventHacking ( $name, $instr ) {
            . translate('Invalid form request'));
       }
       $formKey = $_REQUEST['csrf_form_key'];
-      if ($formKey == $_SESSION['csrf_form_key'] && !empty($_SESSION['csrf_form_key'])) {
+      if (is_string($formKey) && is_string($_SESSION['csrf_form_key'])
+        && hash_equals($_SESSION['csrf_form_key'], $formKey)) {
         // Okay to proceed
   //echo "FORM KEY: $formKey \n"; exit;
       } else {

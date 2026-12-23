@@ -7,6 +7,8 @@
  * @package WebCalendar
  */
 
+require_once __DIR__ . '/../formvars.php'; // webcal_script_name()
+
 /**
  * The WebCalendar.
  *
@@ -393,7 +395,7 @@ class WebCalendar {
     if ( empty ( $PHP_SELF ) )
       $PHP_SELF = ''; // This happens when running send_reminders.php from CL.
 
-    if ( ! strstr ( $PHP_SELF, 'login.php' ) && ! empty ( $GLOBALS['login'] ) )
+    if ( webcal_script_name() !== 'login.php' && ! empty ( $GLOBALS['login'] ) )
       $GLOBALS['login'] = '';
 
     // Define an array to use to jumble up the key: $offsets
@@ -752,14 +754,14 @@ class WebCalendar {
     $is_nonuser = false;
 
     if ( empty ( $login ) && $use_http_auth ) {
-      if ( strstr ( $PHP_SELF, "login.php" ) ) {
+      if ( webcal_script_name() === 'login.php' ) {
         // Ignore since login.php will redirect to index.php.
       } else
         send_http_login();
     } else
     if ( ! empty ( $login ) ) {
       // They are already logged in ($login is set in validate.php).
-      if ( strstr ( $PHP_SELF, 'login.php' ) ) {
+      if ( webcal_script_name() === 'login.php' ) {
         // Ignore since login.php will redirect to index.php.
       } else
       if ( $login == '__public__' ) {
