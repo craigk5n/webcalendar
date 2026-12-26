@@ -54,7 +54,7 @@ print_header ( $INC, '', 'onload="toggleDateRange();"' );
 
 <form action="search_handler.php" method="GET" id="searchformentry" name="searchformentry" style="margin-left: 13px;">
 
-  <input type="hidden" name="advanced" value="' . $show_advanced . '">
+  <input type="hidden" name="advanced" value="<?php echo $show_advanced ? '1' : '0';?>">
   <table class="table table-responsive">
     <tr>
       <td><label for="keywordsadv"><?php etranslate('Keywords');?>:&nbsp;</label></td>
@@ -171,25 +171,28 @@ echo '</table><button class="btn btn-primary" type="submit">'
 ?>
 
 <script>
-// Custom handler since our AJAX query does not match the format expected by
-// the autocomplate handler.
-$('#querytext').autoComplete({
+// bootstrap-autocomplete.js is loaded with defer, so it is not there yet
+// while the page is parsed. Deferred scripts run before DOMContentLoaded.
+document.addEventListener('DOMContentLoaded', function () {
+  // Custom resolver since our AJAX reply does not match the format the
+  // autocomplete handler expects.
+  $('#querytext').autoComplete({
     resolver: 'custom',
+    // Matches are event names. The library inserts its default rendering
+    // with .html(), so hand it escaped text instead.
+    formatResult: function (item) {
+      return { text: item, html: $('<div>').text(item).html() };
+    },
     events: {
-        search: function (qry, callback) {
-            // let's do a custom ajax call
-            var terms = $('#querytext').val();
-            $.ajax(
-                'autocomplete_ajax.php?q=' + terms).done(function (res) {
-                console.log("Query results: " + res);
-                var parsed = JSON.parse(res);
-                console.log(parsed.status);
-                callback(parsed.matches)
-            });
-        }
+      search: function (qry, callback) {
+        $.ajax('autocomplete_ajax.php', { data: { q: qry }, dataType: 'json' })
+          .done(function (res) {
+            callback(res && res.matches ? res.matches : []);
+          });
+      }
     }
+  });
 });
-
 </script>
 
 <?php
