@@ -58,7 +58,8 @@ $res = dbi_execute ( 'SELECT cal_name FROM webcal_entry WHERE cal_id = ?',
   [$id] );
 if ( $res ) {
   if ( $row = dbi_fetch_row ( $res ) )
-    $event_name = $row[0];
+    $event_name = htmlspecialchars ( $row[0], ENT_QUOTES | ENT_SUBSTITUTE,
+      'UTF-8' );
   else
     // No such event
     $error = translate ( 'Invalid entry id.' );

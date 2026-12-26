@@ -13,7 +13,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The search page's keyword autocomplete never showed suggestions: it was set
+  up before its deferred library loaded, and then parsed a reply jQuery had
+  already parsed.
+- Every search counted as advanced: `search.php` sent its `advanced` field
+  as literal PHP text, so the "new search" link always opened the advanced
+  form.
+
 ### Removed
+
+### Security
+
+- `set_entry_cat.php` printed the event name without escaping, so an event
+  named with markup ran script for any participant who opened its Set
+  Category page. The search autocomplete, now working, also inserted
+  matching event names as HTML. Both now render the name as text. Reported
+  by Ugur Celik.
 
 ## [v1.9.33] - 2026-12-23
 
