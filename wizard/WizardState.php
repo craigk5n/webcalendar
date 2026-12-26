@@ -66,7 +66,7 @@ class WizardState
     }
 
     if (empty($this->programVersion)) {
-      $this->programVersion = 'v1.9.33'; // Fallback
+      $this->programVersion = 'v1.9.34'; // Fallback
     }
   }
   

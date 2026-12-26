@@ -13,14 +13,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+### Removed
+
+## [v1.9.34] - 2026-12-26
+
+### Fixed
+
 - The search page's keyword autocomplete never showed suggestions: it was set
   up before its deferred library loaded, and then parsed a reply jQuery had
   already parsed.
 - Every search counted as advanced: `search.php` sent its `advanced` field
   as literal PHP text, so the "new search" link always opened the advanced
   form.
-
-### Removed
 
 ### Security
 

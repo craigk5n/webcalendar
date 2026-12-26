@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "17797461f07ac6894f741f64f004fb3f",
+    "content-hash": "eef8fe7c7b4a146c5706c5eda3cdd3eb",
     "packages": [
         {
             "name": "components/jquery",
