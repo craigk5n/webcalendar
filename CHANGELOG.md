@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   not run on PHP 8 (`ws_init()` loaded the configuration in function scope),
   and carried unfixed SQL injection and authorization holes that would have
   become live had it been revived. Use `mcp.php` instead.
+- Legacy Java client library (`java/`) for the removed `ws/` API. Never
+  shipped in releases.
 
 ## [v1.9.34] - 2026-12-26
 
