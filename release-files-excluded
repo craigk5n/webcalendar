@@ -64,6 +64,7 @@ CHANGELOG.md
 CONTRIBUTING.md
 TODO
 SECURITY_AUDIT_STATUS.md
+THREAT-MODEL.md
 AGENT_ROADMAP.md
 
 # --- Developer utilities not part of the shipped app ---
