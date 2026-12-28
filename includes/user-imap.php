@@ -484,7 +484,7 @@ function user_delete_user ( $user ) {
  * @return array Array of user info
  */
 function user_get_users ( $publicOnly=false ) {
-  global $PUBLIC_ACCESS, $PUBLIC_ACCESS_FULLNAME, $USER_SORT_ORDER;
+  global $PUBLIC_ACCESS, $PUBLIC_ACCESS_FULLNAME;
 
   $count = 0;
   $ret = [];
@@ -498,8 +498,7 @@ function user_get_users ( $publicOnly=false ) {
        'cal_password' => '',
        'cal_fullname' => $PUBLIC_ACCESS_FULLNAME];
   if ( $publicOnly ) return $ret;
-  $order1 = empty ( $USER_SORT_ORDER ) ?
-    'cal_lastname, cal_firstname,' : "$USER_SORT_ORDER,";
+  $order1 = user_sort_order_sql() . ',';
   $res = dbi_execute ( 'SELECT cal_login, cal_lastname, cal_firstname, ' .
     'cal_is_admin, cal_email, cal_passwd FROM webcal_user ' .
     "ORDER BY $order1 cal_login" );

@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 ### Fixed
+- SQL injection through the user-name sort order: any logged-in user could
+  store a `USER_SORT_ORDER` preference that was concatenated into ORDER BY.
+  It is now an admin-only setting, and only the two orders Admin > Settings
+  offers ever reach SQL.
 
 ### Removed
 - Legacy XML web-services API (`ws/`). It was never shipped in releases, had
