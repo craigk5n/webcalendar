@@ -5,7 +5,7 @@
 WebCalendar is a multi-user PHP calendar served by Apache or nginx with PHP 8.1+, backed by MySQL,
 PostgreSQL or SQLite3. One installation serves one organization or household: its users share one
 database and see each other's calendars as the access settings allow. It may be reachable from the
-internet (assumed). Optional parts: an MCP server (`mcp.php`), XML web services (`ws/`), public
+internet (assumed). Optional parts: an MCP server (`mcp.php`), public
 publishing feeds, remote calendar subscriptions and email reminders. `tests/`, `docker/`, `.github/`,
 `bin/` seed/reset commands and the files in `release-files-excluded` do not ship.
 
@@ -23,8 +23,8 @@ publishing feeds, remote calendar subscriptions and email reminders. `tests/`, `
   Trusted for: their own calendar, plus what user access control and `webcal_access_user` grant.
 - P4 Assistant or non-user calendar admin: a user who acts on a boss's or resource calendar. Controls:
   as P3. Trusted for: the calendars that grant it, and no others.
-- P5 Token holder: a user acting through `mcp.php` with an API token or through `ws/`. Controls: tool
-  and web-service arguments. Trusted for: the same as the user the token or login belongs to; writes
+- P5 Token holder: a user acting through `mcp.php` with an API token. Controls: tool
+  arguments. Trusted for: the same as the user the token or login belongs to; writes
   through MCP only when `MCP_WRITE_ACCESS=Y`.
 - P6 Administrator (`cal_is_admin='Y'`): Trusted for: every calendar, every account, Admin >
   Settings, and the HTML of the site-wide templates it edits (custom script/stylesheet, header,
@@ -55,7 +55,7 @@ publishing feeds, remote calendar subscriptions and email reminders. `tests/`, `
 - W5 An anonymous visitor includes a file, reads `settings.php`, writes settings, or drives the
   installer on an installed calendar. Where: S4, S9.
 - W6 Server-side request forgery through remote calendar URLs. Where: S6.
-- W7 An MCP or web-service call that does more than the same user could do in the web UI. Where: S7, S8.
+- W7 An MCP call that does more than the same user could do in the web UI. Where: S8.
 
 ## Not wanted
 - N1 Denial of service, unless trivially exploitable. Reason: out of scope. Source: SECURITY.md.
@@ -165,14 +165,12 @@ publishing feeds, remote calendar subscriptions and email reminders. `tests/`, `
     `includes/xcal.php` `webcal_validate_remote_url`.
 - sinks: `curl_download`, `import_data` event writes, later HTML output of imported fields (S2)
 
-### S7 Web services and AJAX endpoints
-- paths: `ws/*.php`, `*_ajax.php`, `ajax.php`, `includes/ajax.php`
-- reached by: P1, P3, P5
+### S7 AJAX endpoints
+- paths: `*_ajax.php`, `ajax.php`, `includes/ajax.php`
+- reached by: P1, P3
 - input: JSON and form parameters
 - invariants:
-  - I17 `ws/` serves data only to a validated session, and another user's events only when that
-    user's calendar allows it. Enforced: `ws/ws.php` `ws_init`, `ws/login.php` `user_valid_login`,
-    `ws/get_events.php`.
+  - I17 (retired: covered the `ws/` web services, since removed.)
 - sinks: event and user reads and writes, JSON output
 
 ### S8 MCP server

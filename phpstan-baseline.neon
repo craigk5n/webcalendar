@@ -198,9 +198,3 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: week_details.php
-
-		-
-			message: '#^Undefined variable\: \$DISABLE_ACCESS_FIELD$#'
-			identifier: variable.undefined
-			count: 1
-			path: ws/ws.php
