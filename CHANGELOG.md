@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 ### Removed
+- Legacy XML web-services API (`ws/`). It was never shipped in releases, had
+  not run on PHP 8 (`ws_init()` loaded the configuration in function scope),
+  and carried unfixed SQL injection and authorization holes that would have
+  become live had it been revived. Use `mcp.php` instead.
 
 ## [v1.9.34] - 2026-12-26
 

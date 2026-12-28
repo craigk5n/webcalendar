@@ -75,7 +75,6 @@ includes/site_extras.php.modified
 wc-icons/example.gif
 
 # --- Legacy components not shipped since the 1.9.x reboot ---
-# java/: old Java client library. ws/: legacy XML web-services API it talked
-# to (unmaintained, unreviewed for security — deliberately not shipped).
+# java/: old Java client library for the legacy XML web-services API (ws/),
+# which was removed from the repository.
 java/**
-ws/**
